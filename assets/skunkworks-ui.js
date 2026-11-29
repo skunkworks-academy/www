@@ -544,14 +544,25 @@
     }
 
     function isPortalAccount(account) {
-      return isPortalWorkspace(account) && typeof account.signOut === "function";
+      return (isPortalWorkspace(account) || isPropertyAccount(account)) && typeof account.signOut === "function";
+    }
+
+    function isPropertySession(account) {
+      var runtime = window.SKUNKWORKS_ACADEMY_PROPERTY_SESSION;
+      return !!(account && account.source === "property-session" && runtime && typeof runtime.owns === "function" && runtime.owns(account));
+    }
+
+    function isPropertyAccount(account) {
+      return isPropertySession(account) && account.authenticated === true;
     }
 
     function safeAccountUrl(value) {
       if (typeof value !== "string" || !value.trim()) return "";
       try {
         var target = new URL(value, window.location.origin);
-        if (target.origin !== window.location.origin || !/^https?:$/.test(target.protocol) || target.username || target.password) return "";
+        var property = isPropertyAccount(window.SKUNKWORKS_ACADEMY_NAV_ACCOUNT);
+        var canonicalProfile = property && (target.href === "https://portal.skunkworksacademy.com/?account=profile" || target.href === "https://portal.skunkworksacademy.com/?account=settings");
+        if ((!canonicalProfile && target.origin !== window.location.origin) || !/^https?:$/.test(target.protocol) || target.username || target.password) return "";
         return target.href;
       } catch (_error) { return ""; }
     }
@@ -689,6 +700,7 @@
         accountToggle.title = displayName;
         setAccountLink(profileLink, account.profileUrl);
         setAccountLink(settingsLink, account.settingsUrl);
+        accountSignOut.textContent = isPropertyAccount(account) ? "Sign out of this site" : "Sign out";
         removeAccountHandler();
         accountName.hidden = true;
         signIn.hidden = true;
@@ -701,6 +713,21 @@
 
       if (!account || typeof account !== "object") {
         resetSignIn();
+        return;
+      }
+
+      if (isPropertySession(account)) {
+        resetSignIn();
+        if (account.status === "checking") {
+          signIn.textContent = "Checking session…";
+          signIn.removeAttribute("href");
+          signIn.setAttribute("aria-label", "Checking Academy session");
+        } else if (account.status === "unavailable") {
+          setAccountAction("Retry sign-in", "Session service unavailable; retry connection", function () { window.SKUNKWORKS_ACADEMY_PROPERTY_SESSION.refresh(); });
+        } else {
+          signIn.href = safeAccountUrl(account.loginUrl) || SIGN_IN_URL;
+          signIn.setAttribute("aria-label", "Sign in and return to this Academy page");
+        }
         return;
       }
 

@@ -338,3 +338,11 @@ The identity-contract phase is complete when:
 - static-host BFF prerequisites are assigned;
 - `/session`, origin, CSRF, logout and replay contracts are approved;
 - no production authentication behavior changed in this documentation-only phase.
+
+## 21. Shared shell integration (implementation, default disabled)
+
+The canonical navigation runtime can load `assets/academy-property-session.js` when a participating HTTPS property explicitly declares `<meta name="swa-identity-shell-session" content="enabled">`. Do not add this marker to production until that property's same-origin BFF routes, registration, storage, privacy and staging checks pass. Portal keeps its existing bridge until its separate migration. A static site without those routes stays on the previous sign-in experience.
+
+The consumer queries only the current origin's /session with same-origin credentials, no-store and redirect rejection. It accepts JSON with a no-store response, validates session expiry, renders the account menu through the shared shell and rechecks on focus, visibility and a bounded interval. It retains no tokens, subject or role claims in browser storage. The CSRF synchronizer stays in module memory for the local POST logout. An unavailable or malformed session response fails closed and presents a retry rather than claiming a sign-in or sign-out. Login uses a local /auth/login return path with only bounded allow-listed query fields. Profile/settings links are fixed canonical portal URLs, not supplied by the session response.
+
+This phase does NOT enable automatic bootstrap, global logout, portal migration or entitlement enforcement. Local sign-out is labelled as such; coordinated revocation needs server/IdP implementation. To achieve frictionless cross-property navigation, implement bounded top-level OIDC silent bootstrap with interaction-required fallback and loop prevention, then stage on Jobs and expand to the remaining registered properties. Never add a shared domain cookie or cross-origin token handoff as a workaround.
