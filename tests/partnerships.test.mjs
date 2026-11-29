@@ -49,17 +49,25 @@ test('Google for Education is prominent without asserting an unverified programm
   assert.match(partners, /Google Workspace for Education/);
 });
 
-test('Linux Foundation learning resources are linked without claiming authorized partnership status', () => {
-  assert.match(home, /href="\/partners\/#linux-foundation"/);
-  assert.match(partners, /id="linux-foundation"/);
+test('Linux Foundation uses the requested pinned PNG in both Academy cards without implying partner accreditation', () => {
+  const image = 'https://raw.githubusercontent.com/skunkworks-academy/linux-foundation/132771d2bc822c060c9b8c80805c8c451657b7fd/D59973B5-EC3C-455B-85B4-976E364CD3CF.PNG';
+  assert.ok(home.includes('href="/partners/#linux-foundation"'));
+  assert.ok(partners.includes('id="linux-foundation"'));
   for (const markup of [home, partners]) {
-    assert.match(markup, /Training &amp; certification resources/);
-    assert.match(markup, /The Linux Foundation/);
+    assert.ok(markup.includes('Training &amp; certification resources'));
+    assert.ok(markup.includes(`src="${image}" alt="The Linux Foundation logo"`));
+    assert.ok(markup.includes('class="swa-partner__art swa-partner__art--linux-foundation"'));
+    assert.doesNotMatch(markup, /swa-partner__nameplate|swa-partner__art--text|lf-stacked-knockout\.svg|Linux_Foundation_logo\.png/);
+    assert.ok(markup.includes('academy-partnerships.css?v=2026.11.29.1'));
   }
-  assert.match(partners, /https:\/\/training\.linuxfoundation\.org\/learning-paths\//);
-  assert.match(partners, /https:\/\/training\.linuxfoundation\.org\/certification-catalog\//);
-  assert.match(partners, /do not imply Skunkworks holds an Authorized Training Partner designation/);
-  assert.match(styles, /\.swa-partner__nameplate/);
+  assert.ok(partners.includes('https://github.com/skunkworks-academy/linux-foundation/blob/132771d2bc822c060c9b8c80805c8c451657b7fd/D59973B5-EC3C-455B-85B4-976E364CD3CF.PNG'));
+  assert.ok(partners.includes('does not imply accreditation, sponsorship or endorsement'));
+  assert.ok(partners.includes('do not imply Skunkworks holds an Authorized Training Partner designation'));
+  assert.ok(partners.includes('https://training.linuxfoundation.org/learning-paths/'));
+  assert.ok(partners.includes('https://training.linuxfoundation.org/certification-catalog/'));
+  assert.ok(styles.includes('.swa-partner__art--linux-foundation img'));
+  assert.match(styles, /object-fit:\s*contain/);
+  assert.match(styles, /\.swa-partner__art \{[\s\S]*?background:\s*#ffffff/);
 });
 
 test('GitHub is discoverable via the existing logo and official educational pathways, without unverified designation', () => {

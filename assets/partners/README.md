@@ -58,3 +58,20 @@ changes. No membership start or expiry date is inferred from the agreement templ
   marketing rollout; no new partnership mark is created here.
 - GitHub Classroom retired on 28 August 2026; do not present it as an active course
   delivery product: https://docs.github.com/en/education/manage-coursework-with-github-classroom/get-started-with-github-classroom/about-github-classroom
+
+## Linux Foundation partner/resource illustration (29 November 2026)
+
+- Artwork selected by Skunkworks: [PNG file](https://github.com/skunkworks-academy/linux-foundation/blob/132771d2bc822c060c9b8c80805c8c451657b7fd/D59973B5-EC3C-455B-85B4-976E364CD3CF.PNG) in
+  `skunkworks-academy/linux-foundation`, pinned at commit `132771d2bc822c060c9b8c80805c8c451657b7fd`.
+- Source blob SHA: `94fa95599f3b92676312a4237372cec3424f6793`; size: 40,723 bytes. Production pages use a
+  commit-pinned raw GitHub URL so later changes to `main` do not silently
+  alter artwork. The image remains hosted in the source repository rather than
+  duplicated locally; external availability should be monitored.
+- The homepage and `/partners/#linux-foundation` display the same image with
+  descriptive alternative text. Keep original colours, proportions, clear
+  space and a white artwork surface in both light and dark modes.
+- The repository's MIT licence does not independently establish trademark
+  permissions for a third-party brand. Brand-use clearance must be documented
+  for commercial display. Displaying learning resources is **not** a claim of
+  Linux Foundation Authorized Training Partner designation, sponsorship or
+  endorsement.
