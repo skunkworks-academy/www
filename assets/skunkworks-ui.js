@@ -700,7 +700,7 @@
         accountToggle.title = displayName;
         setAccountLink(profileLink, account.profileUrl);
         setAccountLink(settingsLink, account.settingsUrl);
-        accountSignOut.textContent = isPropertyAccount(account) ? "Sign out of this site" : "Sign out";
+        accountSignOut.textContent = isPropertyAccount(account) ? (account.coordinatedLogout ? "Sign out of connected Academy sites" : "Sign out of this site") : "Sign out";
         removeAccountHandler();
         accountName.hidden = true;
         signIn.hidden = true;
