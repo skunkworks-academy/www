@@ -32,6 +32,32 @@ jobs:
           npm install --no-save --no-audit --no-fund --legacy-peer-deps --workspaces=false @playwright/test@1.55.0
           npx playwright install --with-deps chromium
 
+      - name: Compare unchanged base for the two reported desktop mismatches
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$BASE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          base_dir="$RUNNER_TEMP/academy-visual-base"
+          git worktree add --detach "$base_dir" "$BASE_SHA"
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$base_dir/node_modules"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory "$base_dir" > "$RUNNER_TEMP/academy-base-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; git worktree remove --force "$base_dir" || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          set +e
+          (cd "$base_dir" && "$GITHUB_WORKSPACE/node_modules/.bin/playwright" test tests/platform-visual-regression.spec.cjs --grep 'comptia renders desktop|self-paced renders desktop' --reporter=line --output="$GITHUB_WORKSPACE/test-results/base-platform")
+          result=$?
+          set -e
+          printf 'Base comparison %s exit code: %s\n' "$BASE_SHA" "$result" | tee -a "$GITHUB_STEP_SUMMARY"
+          # The branch matrix below remains a strict release gate.
+          exit 0
+
       - name: Start branch preview
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/academy-visual-http.log 2>&1 &
