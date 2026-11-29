@@ -46,7 +46,17 @@ for (const href of [
   'https://evil.example/', 'https://unapproved.skunkworksacademy.com/', 'http://www.skunkworksacademy.com/',
   'https://portal.skunkworksacademy.com/', 'https://portal.skunkworksacademy.com/reports/',
   'https://www.skunkworksacademy.com/auth/login', 'https://www.skunkworksacademy.com/?code=secret',
-  'https://www.skunkworksacademy.com/#access_token=secret', 'https://www.skunkworksacademy.com/?next=https://evil.example/'
+  'https://www.skunkworksacademy.com/#access_token=secret', 'https://www.skunkworksacademy.com/?next=https://evil.example/',
+  'https://user:pass@www.skunkworksacademy.com/', 'https://www.skunkworksacademy.com:8443/',
+  'https://www.skunkworksacademy.com/?returnTo=https://evil.example/',
+  'https://www.skunkworksacademy.com/oauth/callback', 'https://www.skunkworksacademy.com/.auth/me',
+  'https://www.skunkworksacademy.com/#/route?continue=https://evil.example/',
+  'https://www.skunkworksacademy.com/#/route?error=access_denied',
+  'https://www.skunkworksacademy.com/#/route?redirecturl=https://evil.example/',
+  'https://www.skunkworksacademy.com/%zz', 'https://www.skunkworksacademy.com/a/..%2fauth/login',
+  'https://www.skunkworksacademy.com/a/%252e%252e%252fauth/login',
+  'https://portal.skunkworksacademy.com/connections/..%2freports/',
+  'https://www.skunkworksacademy.com/?q=' + 'a'.repeat(4100)
 ]) test(`does not propagate unsafe context: ${href}`, () => assert.equal(setup(href).signIn.href, 'https://portal.skunkworksacademy.com/'));
 test('handles late-loaded navigation without moving DOM nodes', () => {
   const s = setup(); const link = new s.Anchor('Sign in to Portal'); s.added(link);

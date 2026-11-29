@@ -26,6 +26,12 @@ function validatePublicReturnUrl(value) {
         if (!publicHosts.has(url.hostname) && !publicConnection)
             return null;
         const path = decodeURIComponent(url.pathname);
+        // Decoded separators can reveal traversal or escape the public route.
+        if (/(?:^|\/)\.{1,2}(?:\/|$)/u.test(path) || path.startsWith("//")
+            || /%(?:2e|2f|5c)/i.test(path))
+            return null;
+        if (publicConnection && !/^\/connections(?:\/|$)/.test(path))
+            return null;
         if (/[\\\u0000-\u001f\u007f]/u.test(path) || /^\/(?:auth|oauth|login|logout|signin|sign-in|signout|sign-out|callback|api|\.auth)(?:\/|$)/i.test(path))
             return null;
         for (const key of url.searchParams.keys())
@@ -38,8 +44,11 @@ function validatePublicReturnUrl(value) {
         for (const key of new URLSearchParams(fragment.replace(/^\?/, "")).keys())
             if (sensitiveParameter.test(key))
                 return null;
-        if (/(?:^|[?&#])(?:code|state|access_token|id_token|refresh_token|token|returnto|redirect|redirect_uri|next)=/i.test(fragment))
-            return null;
+        // Hash routers may put OAuth or redirect fields after a nested '?'.
+        for (const part of fragment.split(/[?#&]/u))
+            for (const key of new URLSearchParams(part).keys())
+                if (sensitiveParameter.test(key))
+                    return null;
         return url.href;
     }
     catch {
