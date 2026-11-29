@@ -242,6 +242,13 @@ for (const [surface, path] of surfaces) {
           for (const img of images) img.loading = 'eager';
           await Promise.all(images.map(img => img.decode().catch(() => undefined)));
         });
+        // Unlike optional external partner badges, this image is explicitly
+        // selected as the Linux Foundation card artwork and must actually load.
+        // A passing screenshot must not mask a broken external PNG URL.
+        const linuxFoundationLogo = page.locator('.swa-partner__art--linux-foundation img');
+        await expect(linuxFoundationLogo).toHaveCount(1);
+        const logoWidth = await linuxFoundationLogo.evaluate(img => img.naturalWidth);
+        expect(logoWidth, 'Linux Foundation partner PNG did not load').toBeGreaterThan(0);
       }
 
       if (surface === 'self-paced') {
