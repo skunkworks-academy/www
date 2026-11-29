@@ -63,8 +63,27 @@ test('Linux Foundation uses the requested pinned PNG in both Academy cards witho
   assert.ok(partners.includes('https://github.com/skunkworks-academy/linux-foundation/blob/132771d2bc822c060c9b8c80805c8c451657b7fd/D59973B5-EC3C-455B-85B4-976E364CD3CF.PNG'));
   assert.ok(partners.includes('does not imply accreditation, sponsorship or endorsement'));
   assert.ok(partners.includes('do not imply Skunkworks holds an Authorized Training Partner designation'));
-  assert.ok(partners.includes('https://training.linuxfoundation.org/learning-paths/'));
-  assert.ok(partners.includes('https://training.linuxfoundation.org/certification-catalog/'));
+  // Validate complete destination URLs inside this specific card. Substring checks
+  // can accept untrusted hosts such as training.linuxfoundation.org.attacker.test.
+  const linuxFoundationArticle = partners.match(/<article\b[^>]*\bid="linux-foundation"[^>]*>[\s\S]*?<\/article>/)?.[0];
+  assert.ok(linuxFoundationArticle, 'Linux Foundation resource card exists');
+  const actualLinks = [...linuxFoundationArticle.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)]
+    .map(([, href]) => href);
+  const expectedLinks = [
+    'https://training.linuxfoundation.org/learning-paths/',
+    'https://training.linuxfoundation.org/certification-catalog/',
+    'https://github.com/skunkworks-academy/linux-foundation/blob/132771d2bc822c060c9b8c80805c8c451657b7fd/D59973B5-EC3C-455B-85B4-976E364CD3CF.PNG',
+  ];
+  assert.deepEqual(actualLinks, expectedLinks, 'all three resource card destinations must match exactly');
+  for (const [index, pathname] of ['/learning-paths/', '/certification-catalog/'].entries()) {
+    const url = new URL(actualLinks[index]);
+    assert.equal(url.origin, 'https://training.linuxfoundation.org');
+    assert.equal(url.pathname, pathname);
+    assert.equal(url.search, '');
+    assert.equal(url.hash, '');
+    assert.equal(url.username, '');
+    assert.equal(url.password, '');
+  }
   assert.ok(styles.includes('.swa-partner__art--linux-foundation img'));
   assert.match(styles, /object-fit:\s*contain/);
   assert.match(styles, /\.swa-partner__art \{[\s\S]*?background:\s*#ffffff/);
