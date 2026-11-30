@@ -75,3 +75,11 @@ test('GitHub is discoverable via the existing logo and official educational path
   assert.match(partners, /https:\/\/learn\.github\.com\/certifications"/);
   assert.match(partners, /not a claim that Skunkworks is an authorized GitHub Education or training partner/);
 });
+
+test('Sage and PECB are external learning resources without unverified Academy authorisation', () => {
+  assert.ok(partners.includes('href="https://www.sage.com/en-za/learning-services/" target="_blank" rel="noopener noreferrer"'));
+  assert.ok(partners.includes('href="https://pecb.com/en/join-the-pecb-partnership-program" target="_blank" rel="noopener noreferrer"'));
+  assert.ok(partners.includes('Academy authorisation is not implied.'));
+  assert.ok(partners.includes('Academy partner status is not implied.'));
+  assert.ok(!home.includes('Sage University &amp; Learning Services'));
+});
