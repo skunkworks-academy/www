@@ -133,6 +133,65 @@ function hammingHex(a, b) {
   return count;
 }
 
+// Capture only after the actual rendered text, images and theme have settled.
+// Do not select a screenshot by how closely it matches the approved baseline.
+async function settleVisualPage(page) {
+  await page.evaluate(async () => {
+    const images = [...document.images].filter(img => img.getClientRects().length);
+    for (const img of images) img.loading = 'eager';
+    await Promise.all(images.map(async img => {
+      try { await img.decode(); } catch {
+        // An onerror handler may replace a failed image with a fallback.
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        await img.decode();
+      }
+      if (!img.naturalWidth) throw new Error('Visible image failed to load: ' + img.currentSrc);
+    }));
+    // Load the actual computed face/weight and character subset used by each
+    // visible text node, including catalogue cards added after initial load.
+    const runs = new Map();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const el = node.parentElement;
+      if (!el || !el.getClientRects().length || !node.textContent.trim()) continue;
+      const css = getComputedStyle(el);
+      if (css.visibility === 'hidden' || css.display === 'none') continue;
+      const spec = css.fontStyle + ' ' + css.fontWeight + ' ' + css.fontSize + ' ' + css.fontFamily;
+      const chars = runs.get(spec) || new Set();
+      for (const ch of node.textContent) chars.add(ch);
+      runs.set(spec, chars);
+    }
+    await Promise.all([...runs].map(([spec, chars]) => document.fonts.load(spec, [...chars].join(''))));
+    await document.fonts.ready;
+    window.SKUNKWORKS_ACADEMY_PAGE_CONTRACT?.refresh();
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+}
+
+async function captureStableScreenshot(page, testInfo, key) {
+  await settleVisualPage(page);
+  const options = { fullPage: true, animations: 'disabled', caret: 'hide' };
+  // Require two identical consecutive fingerprints, regardless of baseline.
+  // A changing render must fail rather than pass by selecting a favourable frame.
+  let previous;
+  const observations = [];
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const buffer = await page.screenshot(options);
+    const fingerprint = screenshotFingerprint(buffer);
+    observations.push(fingerprint);
+    await fs.promises.writeFile(testInfo.outputPath(key + '-capture-' + (attempt + 1) + '.png'), buffer);
+    if (previous && JSON.stringify(previous) === JSON.stringify(fingerprint)) {
+      await fs.promises.writeFile(testInfo.outputPath(key + '.png'), buffer);
+      console.log('VISUAL-STABILITY ' + JSON.stringify({ key, observations }));
+      return fingerprint;
+    }
+    previous = fingerprint;
+    await settleVisualPage(page);
+  }
+  throw new Error('Unstable screenshot fingerprints: ' + JSON.stringify({ key, observations }));
+}
+
 const LOCAL_ORIGIN = 'http://127.0.0.1:4173';
 const academyHosts = new Set(['skunkworksacademy.com', 'www.skunkworksacademy.com']);
 
@@ -182,6 +241,9 @@ for (const [surface, path] of surfaces) {
         }
       });
 
+      if (['comptia', 'self-paced'].includes(surface) && viewportName === 'desktop') {
+        await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+      }
       await page.setViewportSize(viewport);
       const response = await page.goto(`${LOCAL_ORIGIN}${path}`, {
         waitUntil: 'load',
@@ -250,8 +312,7 @@ for (const [surface, path] of surfaces) {
         // full-page screenshot is already in flight. Capture only after the
         // course results and resulting layout have settled.
         await expect(page.locator('[data-course-results]')).toHaveText(/[0-9]+ of [0-9]+ courses shown/);
-        await page.waitForTimeout(400);
-        await page.evaluate(() => document.fonts?.ready);
+        await page.evaluate(() => document.fonts.ready);
       }
       if (surface === 'ibm') {
         await expect(page.locator('body > nav.ibm-masthead')).toHaveCount(0);
@@ -301,18 +362,15 @@ for (const [surface, path] of surfaces) {
         `${surface} has missing Academy CSS/JS/image assets`
       ).toEqual([]);
 
-      const screenshotPath = testInfo.outputPath(`${surface}-${viewportName}.png`);
-      const screenshot = await page.screenshot({
-        path: screenshotPath,
-        fullPage: true,
-        animations: 'disabled',
-      });
-
       const key = `${surface}-${viewportName}`;
       const approved = visualBaseline.cases[key];
       expect(approved, `missing approved visual baseline for ${key}`).toBeTruthy();
 
-      const current = screenshotFingerprint(screenshot);
+      const current = ['comptia', 'self-paced'].includes(surface) && viewportName === 'desktop'
+        ? await captureStableScreenshot(page, testInfo, key)
+        : screenshotFingerprint(await page.screenshot({
+          path: testInfo.outputPath(key + '.png'), fullPage: true, animations: 'disabled',
+        }));
       // Preserve the actual measured fingerprint for visual-baseline reviews.
       // Never change tolerances or silently accept a drift without evidence.
       console.log('VISUAL-FINGERPRINT ' + JSON.stringify({key, ...current}));
