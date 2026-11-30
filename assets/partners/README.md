@@ -58,3 +58,11 @@ changes. No membership start or expiry date is inferred from the agreement templ
   marketing rollout; no new partnership mark is created here.
 - GitHub Classroom retired on 28 August 2026; do not present it as an active course
   delivery product: https://docs.github.com/en/education/manage-coursework-with-github-classroom/get-started-with-github-classroom/about-github-classroom
+
+
+## The Linux Foundation Education (30 November 2026)
+
+- Canonical Academy artwork: `/assets/partners/the-linux-foundation-education.png`.
+- Source supplied by Skunkworks: `skunkworks-academy/linux-foundation/the-linux-foundation-education.png` at commit `b316f298894a0156a3136f18ed056b2930d2a3d1`.
+- Use this image for visual references to The Linux Foundation across Skunkworks Academy. Do not substitute text nameplates, redraw the mark, recolour it, crop it, apply filters, or combine it with the Skunkworks logo.
+- Preserve the existing programme-status wording: use of the official artwork identifies The Linux Foundation Education and does not by itself claim an Authorized Training Partner designation.
