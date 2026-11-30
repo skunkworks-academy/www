@@ -5,10 +5,10 @@
   var VERSION = "2026.09.08.3";
   var REVISION = "2026.09.08.3";
   var RUNTIME_VERSION = "2026.09.08.3";
-  var NAVIGATION_REVISION = "2026.11.05.2";
+  var NAVIGATION_REVISION = "2026.11.29.1";
   var BRAND_THEME_REVISION = "2026.11.05.2";
   var PAGE_CONTRACT_VERSION = "2026.11.05.2";
-  var FOOTER_REVISION = "2026.09.08.4";
+  var FOOTER_REVISION = "2026.11.20.2";
   var BRAND_THEME_VERSION = "2026.09.08.3";
   var THEME_CONFORMANCE_VERSION = "2026.09.08.3";
   var LEARN_THEME_VERSION = "2026.08.25.1";
@@ -273,3 +273,4 @@
 
   (document.head || document.documentElement).appendChild(script);
 })();
+

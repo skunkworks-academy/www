@@ -83,8 +83,14 @@ try {
           h1: [...document.querySelectorAll('h1')].filter(el => el.getBoundingClientRect().height > 0).length,
           width: document.documentElement.scrollWidth,
           canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '',
-          courseLink: Boolean([...document.querySelectorAll('.swa-global-nav a')]
-            .some(el => (el.getAttribute('href') || '').includes('/courses/')))
+          courseLink: [...document.querySelectorAll('.swa-global-nav a')].some(el => {
+            try {
+              const url = new URL(el.getAttribute('href'), location.href);
+              return url.protocol === 'https:'
+                && ['skunkworksacademy.com', 'www.skunkworksacademy.com'].includes(url.hostname)
+                && url.pathname.replace(/\/+$/, '') === '/courses';
+            } catch { return false; }
+          })
         }));
         if (result.nav !== 1 || result.footer !== 1) {
           throw new Error('Expected exactly one Academy header/footer; found ' + result.nav + '/' + result.footer);
@@ -113,7 +119,39 @@ try {
         }
 
 
-        if (course.contentAccess === 'public') {
+        if (course.courseId === 'MB-800-PREP') {
+          if (course.contentAccess !== 'public' || course.assessmentStatus !== 'Public formative practice; local results, no credential award') {
+            throw new Error('MB-800 preparation must declare its public formative assessment boundary.');
+          }
+          if (await page.locator('html[data-swa-owned-course-shell="MB-800-PREP"]').count() !== 1) {
+            throw new Error('The MB-800 guide must own its canonical static course shell.');
+          }
+          await page.locator('.swa-global-nav__toggle').waitFor({state:'visible', timeout:6000});
+          if (await page.locator('.swa-global-nav__top-menu').count()) throw new Error('Duplicate global navigation rendered.');
+          const background = await page.locator('.swa-global-nav').evaluate(el => getComputedStyle(el).backgroundColor);
+          if (background !== (theme === 'dark' ? 'rgb(17, 17, 17)' : 'rgb(255, 255, 255)')) {
+            throw new Error('MB-800 navigation does not use the current design-system theme.');
+          }
+          if (!course.roleModule) {
+            const toggle = page.locator('.swa-global-nav__toggle');
+            await toggle.click();
+            const dialog = page.getByRole('dialog', {name:'Skunkworks Academy navigation'});
+            await dialog.waitFor({state:'visible', timeout:5000});
+            await page.keyboard.press('Escape');
+            await dialog.waitFor({state:'hidden', timeout:5000});
+          }
+          await page.locator('a[href*="/course-registration/?course=MB-800-PREP"]').first().waitFor({state:'visible',timeout:5000});
+          if (course.roleModule) {
+            await page.locator('nav[aria-label$="module navigation"]').first().waitFor({state:'visible',timeout:5000});
+          } else {
+            await page.locator('#syllabus').waitFor({state:'visible',timeout:5000});
+          }
+          if (await page.locator('.accessGate').count()) throw new Error('Public MB-800 practice incorrectly displays a protected-content gate.');
+          if (!course.roleModule) {
+            const mock=await page.request.get(origin+'/courses/mb-800-exam-preparation/mock-exam/');
+            if(!mock.ok()) throw new Error('MB-800 timed practice route is missing.');
+          }
+        } else if (course.contentAccess === 'public') {
           if (course.releaseState !== 'pilot' || course.assessmentStatus !== 'facilitated-enquiry-only') {
             throw new Error('Public course lacks explicit pilot assessment status.');
           }
