@@ -190,10 +190,69 @@ for (const [surface, path] of surfaces) {
       // The public loader injects the shared runtime and styles dynamically.
       // Do not capture an earlier font/layout or a finite banner mid-fade.
       await expect(page.locator('.swa-global-nav')).toBeVisible();
+      // The navigation can be visible before the asynchronously loaded footer
+      // and theme have finished. Capture the complete shared shell.
+      await expect(page.locator('.swa-global-footer__copyright')).toBeVisible();
+      // The approved single-header contract applies to every representative
+      // surface, even when a whole-page fingerprint remains within tolerance.
+      const header = page.locator('.swa-global-nav');
+      await expect(header).toHaveCount(1);
+      await expect(page.locator('.swa-global-nav__top-menu')).toHaveCount(0);
+      await expect(page.locator('body')).not.toHaveClass(/swa-has-top-menu/);
+      const headerBounds = await header.boundingBox();
+      expect(headerBounds.height, `${surface} must retain the compact shared header`)
+        .toBeLessThanOrEqual(viewportName === 'mobile' ? 66 : 74);
+      await page.waitForLoadState('networkidle');
       await page.waitForFunction(() => [...document.querySelectorAll('link[rel="stylesheet"]')]
         .every(link => link.disabled || Boolean(link.sheet)));
-      await page.evaluate(() => document.fonts?.ready);
+      // A completed FontFaceSet.ready can still represent fallback fonts when
+      // a webfont has failed or a late theme stylesheet registers new faces.
+      // Load the Academy's actual brand faces before comparing the baseline.
+      await page.evaluate(async () => {
+        if (!document.fonts) throw new Error('Font loading API is unavailable');
+        for (const spec of ['800 16px Inter', '900 16px Inter', '400 16px "Open Sans"', '600 16px "Open Sans"', '700 16px "Open Sans"', '800 16px "Open Sans"']) {
+          const faces = await document.fonts.load(spec);
+          if (!faces.length || faces.some(face => face.status !== 'loaded')) {
+            throw new Error('Academy visual baseline font did not load: ' + spec);
+          }
+        }
+        await document.fonts.ready;
+      });
 
+      if (surface === 'microsoft') {
+        // The Microsoft landing page explicitly uses IBM Plex Sans. Wait for
+        // its real body and heading faces before measuring page fingerprints.
+        await page.evaluate(async () => {
+          for (const spec of ['400 16px "IBM Plex Sans"', '700 16px "IBM Plex Sans"']) {
+            const faces = await document.fonts.load(spec);
+            if (!faces.length || faces.some(face => face.status !== 'loaded')) {
+              throw new Error('Microsoft landing-page font did not load: ' + spec);
+            }
+          }
+          await document.fonts.ready;
+        });
+      }
+
+      // The homepage's partner badges start below the initial viewport and
+      // use native lazy-loading. Full-page screenshots do not reliably trigger
+      // the browser's lazy-load threshold. Resolve those images explicitly so
+      // the baseline measures the published artwork, not blank white slots.
+      if (surface === 'home') {
+        await page.locator('.swa-partnerships img').evaluateAll(async images => {
+          for (const img of images) img.loading = 'eager';
+          await Promise.all(images.map(img => img.decode().catch(() => undefined)));
+        });
+      }
+
+      if (surface === 'self-paced') {
+        // The catalogue is rendered after the page-load event. Its asynchronous
+        // style/theme adjustments can change the hero heading metrics while a
+        // full-page screenshot is already in flight. Capture only after the
+        // course results and resulting layout have settled.
+        await expect(page.locator('[data-course-results]')).toHaveText(/[0-9]+ of [0-9]+ courses shown/);
+        await page.waitForTimeout(400);
+        await page.evaluate(() => document.fonts?.ready);
+      }
       if (surface === 'ibm') {
         await expect(page.locator('body > nav.ibm-masthead')).toHaveCount(0);
       }
@@ -280,3 +339,4 @@ for (const [surface, path] of surfaces) {
     });
   }
 }
+
