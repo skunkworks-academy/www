@@ -7,8 +7,10 @@ const { JSDOM } = createRequire(new URL('./shell-dom/package.json', import.meta.
 const sources = ['skunkworks-ui.js', 'academy-navigation-v11.js', 'skunkworks-footer.js']
   .map(name => fs.readFileSync(new URL('../assets/' + name, import.meta.url), 'utf8'));
 
-function fixture(t, { url = 'https://portal.skunkworksacademy.com/', account = {}, signedIn = true } = {}) {
-  const dom = new JSDOM('<!doctype html><html><head></head><body><main><button id="outside">Outside</button></main></body></html>', {
+function fixture(t, { url = 'https://portal.skunkworksacademy.com/', account = {}, signedIn = true, reactSafe = false, navigationSource = sources[1] } = {}) {
+  const marker = reactSafe ? '<script data-skunkworks-react-safe="true"></script>' : '';
+  const content = reactSafe ? '<div id="__docusaurus"><nav class="navbar navbar--fixed-top">Course navbar</nav><main><button id="outside">Outside</button></main></div>' : '<main><button id="outside">Outside</button></main>';
+  const dom = new JSDOM('<!doctype html><html><head>' + marker + '</head><body>' + content + '</body></html>', {
     url, runScripts: 'outside-only', pretendToBeVisual: true,
   });
   t.after(() => dom.window.close());
@@ -26,7 +28,7 @@ function fixture(t, { url = 'https://portal.skunkworksacademy.com/', account = {
     source: 'portal', authenticated: true, workspaceNavigation: 'sidebar', userName: 'Raydo Smith', workspaceRole: 'Staff',
     profileUrl: '/?account=profile', settingsUrl: '/?account=settings', signOut: () => signOuts++, ...account,
   } : undefined;
-  sources.forEach(source => window.eval(source));
+  [sources[0], navigationSource, sources[2]].forEach(source => window.eval(source));
   const query = selector => document.querySelector(selector);
   const key = key => document.activeElement.dispatchEvent(new window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
   const update = fields => {
@@ -38,12 +40,13 @@ function fixture(t, { url = 'https://portal.skunkworksacademy.com/', account = {
 
 test('older portal keeps navigation until the portal explicitly supports the sidebar', t => {
   const f = fixture(t, { account: { workspaceNavigation: undefined } });
-  assert.ok(f.query('.swa-global-nav__top-menu'));
+  assert.equal(f.query('.swa-global-nav__top-menu'), null);
+  assert.equal(f.document.querySelectorAll('details.swa-global-nav__drawer-group').length, 9);
   assert.equal(f.query('.swa-global-footer').dataset.skunkworksFooterMode, 'public');
   assert.equal(f.query('.swa-global-nav__toggle').getAttribute('aria-controls'), 'swa-global-nav-links');
 });
 
-test('workspace labels follow the authorized bridge without changing links; public row returns on sign-out', t => {
+test('workspace labels follow the authorized bridge without changing links; public drawer returns on sign-out', t => {
   const f = fixture(t);
   const brand = f.query('.swa-global-nav__brand');
   const href = brand.href;
@@ -56,7 +59,8 @@ test('workspace labels follow the authorized bridge without changing links; publ
     assert.ok(!f.document.body.classList.contains('swa-has-top-menu'));
   }
   f.update(null);
-  assert.ok(f.query('.swa-global-nav__top-menu'));
+  assert.equal(f.query('.swa-global-nav__top-menu'), null);
+  assert.equal(f.document.querySelectorAll('details.swa-global-nav__drawer-group').length, 9);
   assert.equal(f.query('.swa-global-nav__brand-text').textContent, 'Learner portal');
   assert.equal(f.query('.swa-global-nav__account').hidden, true);
 });
@@ -97,7 +101,7 @@ test('account menu exposes safe destinations, initials and one existing sign-out
 test('menu arrow, Home/End and Escape controls manage focus; outside focus closes it', t => {
   const f = fixture(t);
   const toggle = f.query('.swa-global-nav__account-toggle');
-  const items = [...f.query('#swa-global-nav-account-menu').children];
+  const items = [...f.query('#swa-global-nav-account-menu').querySelectorAll('[role=menuitem]')];
   toggle.focus();
   f.key('ArrowDown');
   assert.equal(f.document.activeElement, items[0]);
@@ -129,7 +133,7 @@ test('missing, cross-origin, credential and script URLs never become account des
   const f = fixture(t);
   for (const value of [undefined, '', 'https://evil.example/?account=profile', 'javascript:alert(1)', '//evil.example/path', 'https://name:secret@portal.skunkworksacademy.com/']) {
     f.update({ profileUrl: value, settingsUrl: value });
-    const items = [...f.query('#swa-global-nav-account-menu').children];
+    const items = [...f.query('#swa-global-nav-account-menu').querySelectorAll('[role=menuitem]')];
     for (const item of items.slice(0, 2)) {
       assert.equal(item.hidden, true);
       assert.equal(item.hasAttribute('href'), false);
@@ -153,19 +157,24 @@ test('other origins and account sources keep existing public navigation and acco
   assert.equal(f.query('.swa-global-nav__account').hidden, true);
   assert.equal(f.query('.swa-global-nav__sign-in').hidden, false);
   assert.equal(f.query('.swa-global-nav__sign-in').textContent, 'Sign out');
-  assert.ok(f.query('.swa-global-nav__top-menu'));
+  assert.equal(f.query('.swa-global-nav__top-menu'), null);
+  assert.equal(f.document.querySelectorAll('details.swa-global-nav__drawer-group').length, 9);
   f.query('.swa-global-nav__sign-in').click();
   assert.equal(f.signOuts(), 1);
   const other = fixture(t, { account: { source: 'another-app' } });
   assert.equal(other.query('.swa-global-nav__account').hidden, true);
-  assert.ok(other.query('.swa-global-nav__top-menu'));
+  assert.equal(other.query('.swa-global-nav__top-menu'), null);
+  assert.equal(other.document.querySelectorAll('details.swa-global-nav__drawer-group').length, 9);
 });
 
-test('workspace activation moves removed top-menu focus to the workspace toggle', t => {
+test('workspace activation closes the public drawer', t => {
   const f = fixture(t, { signedIn: false });
-  f.query('.swa-global-nav__top-menu-button').focus();
+  f.query('.swa-global-nav__toggle').click();
+  assert.equal(f.query('.swa-global-nav__drawer-dialog').open, true);
+  f.query('.swa-global-nav__toggle').focus();
   f.update({ source: 'portal', authenticated: true, workspaceNavigation: 'sidebar' });
   assert.equal(f.query('.swa-global-nav__top-menu'), null);
+  assert.equal(f.query('.swa-global-nav__drawer-dialog').open, false);
   assert.equal(f.document.activeElement, f.query('.swa-global-nav__toggle'));
 });
 
@@ -258,7 +267,154 @@ test('public footer and explicit theme remain intact on other hosts', t => {
 
 test('navigation and footer dependency cache revisions change without changing stable theme contract', t => {
   const f = fixture(t);
-  assert.match(f.query('script[data-skunkworks-ui]').src, /rev=2026\.11\.05\.2/);
-  assert.match(f.query('script[data-skunkworks-global-footer]').src, /rev=2026\.11\.05\.1/);
+  assert.match(f.query('script[data-skunkworks-ui]').src, /rev=2026\.11\.29\.1/);
+  assert.match(f.query('script[data-skunkworks-global-footer]').src, /rev=2026\.11\.20\.2/);
   assert.match(f.query('link[data-skunkworks-brand-theme]').href, /v=2026\.09\.08\.3&rev=2026\.11\.05\.2/);
 });
+
+test('skip link precedes the shell and focuses the page main content', t => {
+  const f = fixture(t, { url: 'https://www.skunkworksacademy.com/partners/', signedIn: false });
+  assert.equal(f.document.body.firstElementChild.className, 'swa-skip-link');
+  f.document.body.firstElementChild.click();
+  assert.equal(f.document.activeElement, f.query('main'));
+});
+
+test('navigation drawer has a close control and returns focus on Escape', t => {
+  const f = fixture(t, { url: 'https://www.skunkworksacademy.com/', signedIn: false });
+  const toggle = f.query('.swa-global-nav__toggle');
+  const dialog = f.query('.swa-global-nav__drawer-dialog');
+  toggle.click();
+  assert.equal(dialog.open, true);
+  assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+  assert.equal(f.document.activeElement, f.query('.swa-global-nav__drawer-close'));
+  f.key('Escape');
+  assert.equal(dialog.open, false);
+  assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+  assert.equal(f.document.activeElement, toggle);
+  toggle.click();
+  f.query('.swa-global-nav__drawer-close').click();
+  assert.equal(dialog.open, false);
+  assert.equal(f.document.activeElement, toggle);
+});
+
+test('drawer state remains consistent if an open dialog is encountered again or the dialog is detached', t => {
+  const f = fixture(t, { url: 'https://www.skunkworksacademy.com/', signedIn: false });
+  const toggle = f.query('.swa-global-nav__toggle');
+  const dialog = f.query('.swa-global-nav__drawer-dialog');
+  let calls = 0;
+  dialog.showModal = () => { calls++; throw new Error('already open'); };
+  dialog.setAttribute('open', '');
+  toggle.click();
+  assert.equal(calls, 0);
+  assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+  dialog.removeAttribute('open');
+  f.query('.swa-global-nav').classList.remove('swa-menu-open');
+  toggle.setAttribute('aria-expanded', 'false');
+  dialog.remove();
+  toggle.click();
+  assert.equal(calls, 0);
+  assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+});
+
+test('header theme toggle shares the persisted footer preference', t => {
+  const f = fixture(t, { url: 'https://www.skunkworksacademy.com/', signedIn: false });
+  const toggle = f.query('.swa-global-nav__theme');
+  toggle.click();
+  assert.equal(f.document.documentElement.dataset.theme, 'dark');
+  assert.equal(f.window.localStorage.getItem('swa-theme'), 'dark');
+  assert.equal(toggle.getAttribute('aria-pressed'), 'true');
+  assert.equal(f.query('[data-theme-value=dark]').getAttribute('aria-pressed'), 'true');
+  f.query('[data-theme-value=light]').click();
+  assert.equal(toggle.getAttribute('aria-pressed'), 'false');
+});
+
+test('current links match www and apex aliases, and opening the drawer closes search', t => {
+  const f = fixture(t, { url: 'https://www.skunkworksacademy.com/partners/', signedIn: false });
+  const matching = f.query('.swa-global-nav__drawer-link[href="https://skunkworksacademy.com/partners/"]');
+  assert.equal(matching.getAttribute('aria-current'), 'page');
+  f.query('.swa-global-nav__search').click();
+  assert.equal(f.query('.swa-global-nav__search').getAttribute('aria-expanded'), 'true');
+  f.query('.swa-global-nav__toggle').click();
+  assert.equal(f.query('.swa-global-nav__search').getAttribute('aria-expanded'), 'false');
+});
+
+test('React-safe course navigation leaves framework-owned chrome intact and follows client-side routes', async t => {
+  const f = fixture(t, { url: 'https://www.skunkworksacademy.com/courses/', signedIn: false, reactSafe: true });
+  const frameworkNavbar = f.query('#__docusaurus .navbar');
+  assert.equal(frameworkNavbar.style.display, '');
+  assert.equal(f.query('link[data-skunkworks-brand-theme]'), null);
+  assert.equal(f.query('.swa-global-nav__top-menu'), null);
+  assert.equal(f.document.querySelectorAll('details.swa-global-nav__drawer-group').length, 9);
+  f.window.history.pushState({}, '', '/partners/');
+  f.query('main').appendChild(f.document.createElement('p'));
+  await new Promise(resolve => f.window.setTimeout(resolve, 0));
+  assert.equal(f.query('#__docusaurus .navbar'), frameworkNavbar);
+  assert.equal(frameworkNavbar.style.display, '');
+  assert.equal(f.query('.swa-global-nav__drawer-link[href="https://skunkworksacademy.com/partners/"]').getAttribute('aria-current'), 'page');
+});
+
+test('local previews use the same section labels as the Academy site', t => {
+  const f = fixture(t, { url: 'http://127.0.0.1:4173/partners/', signedIn: false });
+  assert.equal(f.query('.swa-global-nav__brand-text').textContent, 'Partners');
+});
+
+
+test('account menu lists only permitted workspaces and selects through the portal bridge', t => {
+  let selected;
+  const f = fixture(t, { account: { availableWorkspaces: ['Student', 'Staff', 'Invalid'], selectWorkspace: role => { selected = role; } } });
+  const items = [...f.document.querySelectorAll('[role="menuitemradio"]')];
+  assert.equal(items.length, 2);
+  assert.equal(items[1].getAttribute('aria-checked'), 'true');
+  items[0].click();
+  assert.equal(selected, 'Student');
+  f.update(null);
+  assert.equal(f.document.querySelectorAll('[role="menuitemradio"]').length, 0);
+});
+
+
+test('single-header drawer preserves every canonical destination and initially expands one group', t => {
+  const f = fixture(t, { url: 'https://www.skunkworksacademy.com/', signedIn: false });
+  const groups = f.window.SKUNKWORKS_ACADEMY_SHELL.menuGroups;
+  const drawer = f.query('.swa-global-nav__links');
+  assert.equal(f.window.SKUNKWORKS_ACADEMY_SHELL.navigationMode, 'single-header-drawer');
+  assert.equal(f.query('.swa-global-nav__top-menu'), null);
+  assert.equal(drawer.querySelectorAll('details[open]').length, 1);
+  assert.deepEqual([...drawer.querySelectorAll('summary')].map(el => el.textContent), Array.from(groups, group => group.label));
+  assert.deepEqual([...drawer.querySelectorAll('.swa-global-nav__drawer-link')].map(el => el.href),
+    Array.from(groups).flatMap(group => Array.from(group.items, item => new URL(item.url).href)));
+});
+
+for (const newerFirst of [false, true]) {
+  test(`mixed navigation revisions preserve the first drawer owner (${newerFirst ? 'newer' : 'current'} first)`, async t => {
+    const newerSource = sources[1].replace(/var REVISION = "[^"]+";/, 'var REVISION = "2099.01.01.1";');
+    const firstSource = newerFirst ? newerSource : sources[1];
+    const laterSource = newerFirst ? sources[1] : newerSource;
+    const f = fixture(t, { url: 'https://www.skunkworksacademy.com/', signedIn: false, navigationSource: firstSource });
+    const shell = f.window.SKUNKWORKS_ACADEMY_SHELL;
+    const drawer = f.query('.swa-global-nav__links');
+    const group = drawer.querySelectorAll('details')[1];
+    const summary = group.querySelector('summary');
+    f.query('.swa-global-nav__toggle').click();
+    drawer.querySelector('details[open]').open = false;
+    group.open = true;
+    summary.focus();
+
+    f.window.eval(laterSource);
+    assert.equal(f.readyEvents(), 1, 'a second revision must not initialize another runtime');
+    assert.equal(f.window.SKUNKWORKS_ACADEMY_SHELL, shell);
+    assert.equal(drawer.querySelectorAll('details')[1], group);
+    assert.equal(group.open, true);
+    assert.equal(f.document.activeElement, summary);
+
+    // A normal content mutation must settle without competing observers
+    // rebuilding the drawer or losing the user's keyboard position.
+    f.query('main').appendChild(f.document.createElement('p'));
+    await new Promise(resolve => f.window.setTimeout(resolve, 0));
+    assert.equal(drawer.querySelectorAll('details')[1], group);
+    assert.equal(group.open, true);
+    assert.equal(f.document.activeElement, summary);
+    assert.equal(f.document.querySelectorAll('.swa-global-nav').length, 1);
+    f.window.dispatchEvent(new f.window.Event('skunkworksacademy:account-change'));
+    assert.equal(f.readyEvents(), 2, 'only the owning runtime handles account changes');
+  });
+}
