@@ -93,6 +93,8 @@ test('Linux Foundation artwork is scoped to its actual card on both surfaces', (
   const wrap = content => '<article id="linux-foundation">' + content + '</article>';
   assert.throws(() => validateLinuxFoundationCard(correct + wrap('<img src="/wrong.png" alt="Wrong">'), 'partners page'));
   assert.throws(() => validateLinuxFoundationCard(wrap(correct + '<span class="extra swa-partner__nameplate">The Linux Foundation</span>'), 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard('<article id="linux-foundation" class="swa-partner swa-partner__nameplate">' + correct + '</article>', 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard('<a href="/partners/#linux-foundation" class="swa-partner__nameplate extra">' + correct + '</a>', 'homepage'));
   assert.throws(() => validateLinuxFoundationCard(wrap('<!-- ' + correct + ' -->'), 'partners page'));
   assert.throws(() => validateLinuxFoundationCard(wrap(correct) + wrap(correct), 'partners page'));
   assert.throws(() => validateLinuxFoundationCard(wrap('<script type="text/plain">' + correct + '</script>'), 'partners page'));

@@ -84,6 +84,7 @@ export function validateLinuxFoundationCard(markup,surface){
     if(name===target){
       if(!closing&&attrs.get(key)===expected){
         invariant(!active,surface+': nested Linux Foundation card');
+        invariant(!(attrs.get('class')||'').split(/\s+/).includes('swa-partner__nameplate'),surface+': legacy nameplate on selected card');
         matches++;active=true;depth=1;images=0;continue;
       }
       if(active){
