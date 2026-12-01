@@ -1,8 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { validateLinuxFoundationCard } from './lib/linux-foundation-card.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const html = await readFile(resolve(root, 'partners/index.html'), 'utf8');
+const home = await readFile(resolve(root, 'index.html'), 'utf8');
 const expect = (condition, message) => { if (!condition) throw new Error(message); };
 const attr = (tag, name) => tag.match(new RegExp(`${name}="([^"]*)"`, 'i'))?.[1] ?? '';
 const robots = html.match(/<meta\s+name="robots"[^>]*>/i)?.[0] ?? '';
@@ -22,4 +24,6 @@ for (const href of ['/contact.html', '/courses', '/google/', '/ibm/', '/redhat/'
 const images = [...html.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0]);
 expect(images.length >= 4, 'partners page must show the featured partner badges');
 for (const image of images) expect(attr(image, 'alt').trim(), `partner image is missing alt text: ${attr(image, 'src')}`);
+validateLinuxFoundationCard(home, 'homepage');
+validateLinuxFoundationCard(html, 'partners page');
 console.log(`Partners page validation passed (${images.length} badge images; ${links.length} links).`);
