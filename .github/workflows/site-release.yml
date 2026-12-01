@@ -27,6 +27,11 @@ concurrency:
   group: site-release-${{ github.ref }}
   cancel-in-progress: true
 
+# The smoke test and final Pages build must use the same reviewed source.
+# Update this SHA only after reviewing and validating the courseware change.
+env:
+  BEGINNER_COURSE_SOURCE_REF: '9058d5ef0f5f4ed73cdeca7a38233eaeb1068f80'
+
 jobs:
   validate:
     name: Validate and audit site
@@ -217,7 +222,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: skunkworks-academy/digital-platform-courses
-          ref: main
+          ref: ${{ env.BEGINNER_COURSE_SOURCE_REF }}
           path: .digital-platform-courses
           persist-credentials: false
       - uses: actions/setup-node@v7
@@ -253,8 +258,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npm install --no-save --no-package-lock --legacy-peer-deps playwright@1.56.1 axe-core@4.10.3
-          npx playwright install --with-deps chromium
+          # Install only the required browser runner outside the repository's
+          # workspaces. The Academy and training-lab dependencies are not QA dependencies.
+          qa="$(mktemp -d "$RUNNER_TEMP/beginner-browser-qa.XXXXXX")"
+          printf '%s\n' '{"name":"beginner-browser-qa","version":"1.0.0","private":true}' > "$qa/package.json"
+          npm install --prefix "$qa" --ignore-scripts --save-exact --no-audit --no-fund playwright@1.56.1
+          npm audit --prefix "$qa" --audit-level=high
+          "$qa/node_modules/.bin/playwright" install --with-deps chromium
           python3 -m http.server 4178 --bind 127.0.0.1 > /tmp/skw-course-browser.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" || true' EXIT
@@ -262,7 +272,8 @@ jobs:
             if curl -fsS http://127.0.0.1:4178/digital-platform-courses/beginner/ai/ >/dev/null; then break; fi
             sleep 1
           done
-          SKW_STUDIO_TEST_ORIGIN=http://127.0.0.1:4178 node scripts/test-beginner-visual-experience.mjs
+          curl --fail --silent http://127.0.0.1:4178/digital-platform-courses/beginner/ai/ >/dev/null
+          SKW_BROWSER_QA_ROOT="$qa" SKW_STUDIO_TEST_ORIGIN=http://127.0.0.1:4178 node scripts/test-beginner-visual-experience.mjs
 
 
   microsoft-preparation:
@@ -368,7 +379,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: skunkworks-academy/digital-platform-courses
-          ref: main
+          ref: ${{ env.BEGINNER_COURSE_SOURCE_REF }}
           path: .digital-platform-courses
           persist-credentials: false
 
@@ -474,8 +485,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npm install --no-save --no-package-lock --legacy-peer-deps playwright@1.56.1 axe-core@4.10.3
-          npx playwright install --with-deps chromium
+          # Install only the required browser runner outside the repository's
+          # workspaces. The Academy and training-lab dependencies are not QA dependencies.
+          qa="$(mktemp -d "$RUNNER_TEMP/beginner-browser-qa.XXXXXX")"
+          printf '%s\n' '{"name":"beginner-browser-qa","version":"1.0.0","private":true}' > "$qa/package.json"
+          npm install --prefix "$qa" --ignore-scripts --save-exact --no-audit --no-fund playwright@1.56.1
+          npm audit --prefix "$qa" --audit-level=high
+          "$qa/node_modules/.bin/playwright" install --with-deps chromium
           python3 -m http.server 4179 --bind 127.0.0.1 > /tmp/skw-studio-http.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" || true' EXIT
@@ -483,7 +499,8 @@ jobs:
             if curl -fsS http://127.0.0.1:4179/digital-platform-courses/beginner/ai/ >/dev/null; then break; fi
             sleep 1
           done
-          SKW_STUDIO_TEST_ORIGIN=http://127.0.0.1:4179 node scripts/test-beginner-visual-experience.mjs
+          curl --fail --silent http://127.0.0.1:4179/digital-platform-courses/beginner/ai/ >/dev/null
+          SKW_BROWSER_QA_ROOT="$qa" SKW_STUDIO_TEST_ORIGIN=http://127.0.0.1:4179 node scripts/test-beginner-visual-experience.mjs
 
       - name: Apply publisher indexing and AdSense policy
         run: npm run publisher:apply
