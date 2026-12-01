@@ -113,7 +113,7 @@ async function checkStudio(page,slug,path){
  // keyboard event after a separate focus call. Do not retry the activation:
  // a double activation could hide a genuine interaction regression.
  await card.press('Enter');
- await card.and(page.locator('[aria-pressed="true"]')).waitFor({state:'visible',timeout:5000}).catch(error=>{
+ await card.and(page.locator('[aria-pressed="true"]')).waitFor({state:'visible',timeout:5000}).catch(async error=>{
    const evidence=await card.evaluate(el=>({pressed:el.getAttribute('aria-pressed'),disabled:el.disabled,focused:document.activeElement===el,ready:el.closest('#learning-studio')?.getAttribute('data-studio-ready'),documentState:document.readyState}));
    throw new Error('Keyboard flip-card reveal failed '+slug+path+' '+JSON.stringify(evidence),{cause:error});
  });

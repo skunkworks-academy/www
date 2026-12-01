@@ -30,7 +30,7 @@ concurrency:
 # The smoke test and final Pages build must use the same reviewed source.
 # Update this SHA only after reviewing and validating the courseware change.
 env:
-  BEGINNER_COURSE_SOURCE_REF: 'd8d14bf767fd1c26d4ba8693ec971b1f1e607c22'
+  BEGINNER_COURSE_SOURCE_REF: 'ac5413e3cd603a5afdbb66823d824296d493ca74'
 
 jobs:
   validate:
@@ -258,6 +258,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          node --check scripts/test-beginner-visual-experience.mjs
           # Install only the required browser runner outside the repository's
           # workspaces. The Academy and training-lab dependencies are not QA dependencies.
           qa="$(mktemp -d "$RUNNER_TEMP/beginner-browser-qa.XXXXXX")"
@@ -485,6 +486,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          node --check scripts/test-beginner-visual-experience.mjs
           # Install only the required browser runner outside the repository's
           # workspaces. The Academy and training-lab dependencies are not QA dependencies.
           qa="$(mktemp -d "$RUNNER_TEMP/beginner-browser-qa.XXXXXX")"
