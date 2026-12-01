@@ -36,6 +36,27 @@ for (const path of ['/', '/partners/']) {
         await expect(header).toBeVisible();
         await expect(header.locator('.swa-global-nav__brand-text')).toHaveText(path === '/' ? 'Home' : 'Partners');
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+        if (path === '/') {
+          const hero = '#main .academy-home-hero';
+          await expect(page.locator(hero)).toBeVisible();
+          const panel = hero + ' .academy-home-hero__panel';
+          for (const [selector, background] of [
+            [hero + ' h1', hero],
+            [hero + ' h1 span', hero],
+            [hero + ' .academy-home-hero__eyebrow', hero],
+            [hero + ' .academy-home-hero__lead', hero],
+            [panel + ' h2', panel],
+            [panel + ' .academy-home-hero__panel-label', panel],
+            [panel + ' .academy-home-hero__steps strong', panel],
+            [panel + ' .academy-home-hero__steps p', panel],
+            [panel + ' summary', panel],
+          ]) await expect.poll(() => contrast(page, selector, background), {message: selector + ' text contrast'}).toBeGreaterThanOrEqual(4.5);
+          const primary = hero + ' a.academy-home-hero__button:not(.academy-home-hero__button--outline)';
+          const secondary = hero + ' a.academy-home-hero__button--outline';
+          await expect.poll(() => contrast(page, primary, primary)).toBeGreaterThanOrEqual(4.5);
+          await expect.poll(() => contrast(page, secondary, hero)).toBeGreaterThanOrEqual(4.5);
+          await expect(page.locator(hero + ' a.academy-home-hero__button')).toHaveCount(4);
+        }
         await expect(header).toHaveCSS('background-color', theme === 'dark' ? 'rgb(17, 17, 17)' : 'rgb(255, 255, 255)');
         await expect(header).toHaveCSS('color', theme === 'dark' ? 'rgb(245, 245, 245)' : 'rgb(17, 17, 17)');
         const logo = header.locator('.swa-global-nav__brand-logo.swa-logo-' + (theme === 'dark' ? 'dark' : 'light'));
