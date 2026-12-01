@@ -27,6 +27,18 @@
   var BRAND_THEME_ROOT = isLocalPreview ? ORIGIN_ROOT : PUBLIC_ROOT;
 
   if (typeof document === "undefined") return;
+  // Navigation hints are separate from the property session rollout.
+  // This meta is intentionally absent from production HTML until the
+  // receiving Portal release and real Entra acceptance are approved.
+  if (document.querySelector('meta[name="swa-public-return-context"][content="enabled"]') &&
+      !document.querySelector('script[data-academy-sign-in-return]')) {
+    var signInReturn = document.createElement("script");
+    signInReturn.src = ORIGIN_ROOT + "assets/academy-sign-in-return.js?v=2026.12.01.1";
+    signInReturn.defer = true;
+    signInReturn.referrerPolicy = "strict-origin-when-cross-origin";
+    signInReturn.setAttribute("data-academy-sign-in-return", "v1");
+    (document.head || document.documentElement).appendChild(signInReturn);
+  }
   installCanonicalFavicons();
   // Docusaurus controls its own React-managed document layout. The legacy
   // global navigation MutationObserver removes/reparents its chrome and can
