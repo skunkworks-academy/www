@@ -32,7 +32,7 @@ jobs:
           npm install --no-save --no-audit --no-fund --legacy-peer-deps --workspaces=false @playwright/test@1.55.0
           npx playwright install --with-deps chromium
 
-      - name: Compare unchanged base for the two reported desktop mismatches
+      - name: Compare unchanged base for reported desktop mismatches
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -51,7 +51,7 @@ jobs:
             sleep 1
           done
           set +e
-          (cd "$base_dir" && "$GITHUB_WORKSPACE/node_modules/.bin/playwright" test tests/platform-visual-regression.spec.cjs --grep 'comptia renders desktop|self-paced renders desktop' --reporter=line --output="$GITHUB_WORKSPACE/test-results/base-platform")
+          (cd "$base_dir" && "$GITHUB_WORKSPACE/node_modules/.bin/playwright" test tests/platform-visual-regression.spec.cjs --grep 'comptia renders desktop|self-paced renders desktop|microsoft renders desktop' --reporter=line --output="$GITHUB_WORKSPACE/test-results/base-platform")
           result=$?
           set -e
           printf 'Base comparison %s exit code: %s\n' "$BASE_SHA" "$result" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -76,7 +76,7 @@ jobs:
         run: npx playwright test tests/platform-visual-regression.spec.cjs --reporter=line --output=test-results/platform
 
       - name: Verify repeated desktop rendering with unchanged thresholds
-        run: npx playwright test tests/platform-visual-regression.spec.cjs --grep 'comptia renders desktop|self-paced renders desktop' --repeat-each=3 --workers=1 --reporter=line --output=test-results/repeated-desktop
+        run: npx playwright test tests/platform-visual-regression.spec.cjs --grep 'comptia renders desktop|self-paced renders desktop|microsoft renders desktop' --repeat-each=3 --workers=1 --reporter=line --output=test-results/repeated-desktop
 
       - name: Upload desktop/mobile evidence
         if: always()
