@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { validateLinuxFoundationCard } from './lib/linux-foundation-card.mjs';
+import { validateLinuxFoundationCard, validateLinuxFoundationResourceLinks } from './lib/linux-foundation-card.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const html = await readFile(resolve(root, 'partners/index.html'), 'utf8');
@@ -25,5 +25,5 @@ const images = [...html.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0]);
 expect(images.length >= 4, 'partners page must show the featured partner badges');
 for (const image of images) expect(attr(image, 'alt').trim(), `partner image is missing alt text: ${attr(image, 'src')}`);
 validateLinuxFoundationCard(home, 'homepage');
-validateLinuxFoundationCard(html, 'partners page');
+validateLinuxFoundationResourceLinks(html);
 console.log(`Partners page validation passed (${images.length} badge images; ${links.length} links).`);
