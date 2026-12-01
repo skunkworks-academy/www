@@ -10,6 +10,7 @@ on:
       - 'package.json'
       - 'CNAME'
       - '.github/workflows/site-release.yml'
+      - 'config/microsoft-preparation-release.json'
   push:
     branches: [main]
   schedule:
@@ -18,12 +19,18 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
 concurrency:
   group: site-release-${{ github.ref }}
   cancel-in-progress: true
+
+# The smoke test and final Pages build must use the same reviewed source.
+# Update this SHA only after reviewing and validating the courseware change.
+env:
+  BEGINNER_COURSE_SOURCE_REF: 'ac5413e3cd603a5afdbb66823d824296d493ca74'
 
 jobs:
   validate:
@@ -215,7 +222,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: skunkworks-academy/digital-platform-courses
-          ref: main
+          ref: ${{ env.BEGINNER_COURSE_SOURCE_REF }}
           path: .digital-platform-courses
           persist-credentials: false
       - uses: actions/setup-node@v7
@@ -251,8 +258,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npm install --no-save --no-package-lock --legacy-peer-deps playwright@1.56.1 axe-core@4.10.3
-          npx playwright install --with-deps chromium
+          node --check scripts/test-beginner-visual-experience.mjs
+          # Install only the required browser runner outside the repository's
+          # workspaces. The Academy and training-lab dependencies are not QA dependencies.
+          qa="$(mktemp -d "$RUNNER_TEMP/beginner-browser-qa.XXXXXX")"
+          printf '%s\n' '{"name":"beginner-browser-qa","version":"1.0.0","private":true}' > "$qa/package.json"
+          npm install --prefix "$qa" --ignore-scripts --save-exact --no-audit --no-fund playwright@1.56.1
+          npm audit --prefix "$qa" --audit-level=high
+          "$qa/node_modules/.bin/playwright" install --with-deps chromium
           python3 -m http.server 4178 --bind 127.0.0.1 > /tmp/skw-course-browser.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" || true' EXIT
@@ -260,8 +273,65 @@ jobs:
             if curl -fsS http://127.0.0.1:4178/digital-platform-courses/beginner/ai/ >/dev/null; then break; fi
             sleep 1
           done
-          SKW_STUDIO_TEST_ORIGIN=http://127.0.0.1:4178 node scripts/test-beginner-visual-experience.mjs
+          curl --fail --silent http://127.0.0.1:4178/digital-platform-courses/beginner/ai/ >/dev/null
+          SKW_BROWSER_QA_ROOT="$qa" SKW_STUDIO_TEST_ORIGIN=http://127.0.0.1:4178 node scripts/test-beginner-visual-experience.mjs
 
+
+  microsoft-preparation:
+    name: Validate reviewed MB-800 preparation source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Validate composition and catalogue integration
+        run: |
+          node --test tests/compose-microsoft-prep.test.mjs tests/course-catalog-runtime.test.mjs
+          node scripts/validate-course-catalog.mjs
+      - name: Read reviewed source pin
+        id: release
+        run: |
+          node -e 'const fs=require("fs"); const r=require("./config/microsoft-preparation-release.json"); if(r.repository!=="skunkworks-academy/microsoft" || !/^[a-f0-9]{40}$/.test(r.commit)) throw new Error("Invalid reviewed Microsoft revision"); fs.appendFileSync(process.env.GITHUB_OUTPUT,"commit="+r.commit+"\n")'
+      - uses: actions/checkout@v7
+        with:
+          repository: skunkworks-academy/microsoft
+          ref: ${{ steps.release.outputs.commit }}
+          path: .microsoft-course
+          persist-credentials: false
+      - name: Build and validate reviewed guide
+        run: |
+          node .microsoft-course/scripts/build-mb800-prep.mjs
+          node .microsoft-course/scripts/validate-mb800-prep.mjs
+      - name: Test actual reviewed guide composition
+        env:
+          SKW_MICROSOFT_SOURCE: .microsoft-course
+        run: node --test tests/compose-microsoft-prep.test.mjs
+      - name: Browser-check published guide navigation
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture="$(mktemp -d)"
+          trap 'test -z "${server_pid:-}" || kill "$server_pid" || true; rm -rf "$fixture"' EXIT
+          mkdir -p "$fixture/courses"
+          cp -a assets images "$fixture/"
+          printf '{"courses":[]}\n' > "$fixture/course-manifest.json"
+          printf '<html><body></body></html>\n' > "$fixture/courses.html"
+          cp "$fixture/courses.html" "$fixture/courses/index.html"
+          printf '<urlset></urlset>\n' > "$fixture/sitemap.xml"
+          node scripts/compose-microsoft-prep.mjs --root "$fixture" --source .microsoft-course --commit '${{ steps.release.outputs.commit }}' --upstream-sitemap "$fixture/sitemap.xml"
+          npm install --no-save --no-audit --no-fund --legacy-peer-deps --workspaces=false @playwright/test@1.55.0
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4180 --bind 127.0.0.1 --directory "$fixture" > /tmp/skw-mb800-nav.log 2>&1 &
+          server_pid=$!
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:4180/courses/mb-800-exam-preparation/ >/dev/null; then break; fi
+            sleep 1
+          done
+          npx playwright test tests/mb800-navigation.spec.cjs --reporter=line
 
   deploy:
     name: Deploy GitHub Pages
@@ -270,9 +340,10 @@ jobs:
       needs.validate.result == 'success' &&
       needs.art101-browser.result == 'success' &&
       needs.beginner_courses.result == 'success' &&
+      needs.microsoft-preparation.result == 'success' &&
       (needs.lighthouse.result == 'success' || needs.lighthouse.result == 'skipped') &&
       ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')
-    needs: [validate, lighthouse, art101-browser, beginner_courses]
+    needs: [validate, lighthouse, art101-browser, beginner_courses, microsoft-preparation]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     environment:
@@ -292,11 +363,24 @@ jobs:
           path: .course-catalog
           persist-credentials: false
 
+      - name: Read reviewed Microsoft preparation release
+        id: microsoft-release
+        run: |
+          node -e 'const fs=require("fs"); const r=require("./config/microsoft-preparation-release.json"); if(r.repository!=="skunkworks-academy/microsoft" || !/^[a-f0-9]{40}$/.test(r.commit)) throw new Error("Invalid reviewed Microsoft revision"); fs.appendFileSync(process.env.GITHUB_OUTPUT,"commit="+r.commit+"\n")'
+
+      - name: Checkout reviewed Microsoft guide source
+        uses: actions/checkout@v7
+        with:
+          repository: skunkworks-academy/microsoft
+          ref: ${{ steps.microsoft-release.outputs.commit }}
+          path: .microsoft-course
+          persist-credentials: false
+
       - name: Checkout beginner course source
         uses: actions/checkout@v7
         with:
           repository: skunkworks-academy/digital-platform-courses
-          ref: main
+          ref: ${{ env.BEGINNER_COURSE_SOURCE_REF }}
           path: .digital-platform-courses
           persist-credentials: false
 
@@ -305,6 +389,9 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+
+      - name: Generate Microsoft preparation guide
+        run: node .microsoft-course/scripts/build-mb800-prep.mjs
 
       - name: Build canonical course catalog
         working-directory: .course-catalog
@@ -355,9 +442,13 @@ jobs:
             exit 1
           fi
 
+          node scripts/compose-microsoft-prep.mjs \
+            --source .microsoft-course \
+            --commit '${{ steps.microsoft-release.outputs.commit }}' \
+            --upstream-sitemap .course-catalog/build/sitemap.xml
           node scripts/publish-course-contract.mjs \
             --source-sitemap .course-catalog/build/sitemap.xml
-          rm -rf .course-catalog
+          rm -rf .course-catalog .microsoft-course
           echo 'Mounted skunkworks-academy/course-catalog and integrated its canonical sitemap/routes.'
 
       - name: Verify ART-101 controls respond in a real browser
@@ -395,8 +486,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npm install --no-save --no-package-lock --legacy-peer-deps playwright@1.56.1 axe-core@4.10.3
-          npx playwright install --with-deps chromium
+          node --check scripts/test-beginner-visual-experience.mjs
+          # Install only the required browser runner outside the repository's
+          # workspaces. The Academy and training-lab dependencies are not QA dependencies.
+          qa="$(mktemp -d "$RUNNER_TEMP/beginner-browser-qa.XXXXXX")"
+          printf '%s\n' '{"name":"beginner-browser-qa","version":"1.0.0","private":true}' > "$qa/package.json"
+          npm install --prefix "$qa" --ignore-scripts --save-exact --no-audit --no-fund playwright@1.56.1
+          npm audit --prefix "$qa" --audit-level=high
+          "$qa/node_modules/.bin/playwright" install --with-deps chromium
           python3 -m http.server 4179 --bind 127.0.0.1 > /tmp/skw-studio-http.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" || true' EXIT
@@ -404,7 +501,8 @@ jobs:
             if curl -fsS http://127.0.0.1:4179/digital-platform-courses/beginner/ai/ >/dev/null; then break; fi
             sleep 1
           done
-          SKW_STUDIO_TEST_ORIGIN=http://127.0.0.1:4179 node scripts/test-beginner-visual-experience.mjs
+          curl --fail --silent http://127.0.0.1:4179/digital-platform-courses/beginner/ai/ >/dev/null
+          SKW_BROWSER_QA_ROOT="$qa" SKW_STUDIO_TEST_ORIGIN=http://127.0.0.1:4179 node scripts/test-beginner-visual-experience.mjs
 
       - name: Apply publisher indexing and AdSense policy
         run: npm run publisher:apply
@@ -443,6 +541,14 @@ jobs:
               is_document = bool(re.search(r'<!doctype\s+html|<html\b|<head\b|<body\b', html, re.I))
               if not is_document:
                   fragments.append(path)
+                  continue
+
+              if 'data-swa-owned-course-shell="MB-800-PREP"' in html:
+                  if 'skunkworks-ui.js' not in html or 'skunkworks-footer.js' not in html:
+                      raise SystemExit(f'Missing Academy canonical chrome on MB-800 page: {path}')
+                  if 'academy-navigation.js' in html:
+                      raise SystemExit(f'Legacy shell leaked into MB-800 static course: {path}')
+                  course_pages.append(path)
                   continue
 
               # The Docusaurus course app owns its React document. The legacy
@@ -506,6 +612,7 @@ jobs:
             --exclude='.github/' \
             --exclude='node_modules/' \
             --exclude='.course-catalog/' \
+            --exclude='.microsoft-course/' \
             --exclude='.digital-platform-courses/' \
             --exclude='_site/' \
             --exclude='test-results/' \
@@ -554,9 +661,32 @@ jobs:
         uses: ./.github/actions/search-favicons
         with:
           artifact-path: "_site"
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload Pages artifact
+        id: pages-upload
+        uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages
           path: _site
+
+      - name: Wait for uploaded Pages artifact metadata
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT_ID: ${{ steps.pages-upload.outputs.artifact_id }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_ARTIFACT_ID" =~ ^[0-9]+$ ]] || { echo "Missing Pages upload artifact ID"; exit 1; }
+          for attempt in {1..30}; do
+            if metadata="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100")" &&
+              jq -e --arg id "$EXPECTED_ARTIFACT_ID" '[.[].artifacts[] | select(.name == "github-pages" and .expired == false)] | length == 1 and (.[0].id | tostring) == $id and .[0].size_in_bytes > 0' <<< "$metadata" >/dev/null; then
+              echo "Pages artifact $EXPECTED_ARTIFACT_ID is visible in the run metadata."
+              exit 0
+            fi
+            echo "Waiting for exact Pages artifact metadata ($attempt/30)."
+            sleep 5
+          done
+          echo "::error::Uploaded Pages artifact did not become uniquely visible."
+          exit 1
 
       - name: Deploy
         id: deployment
@@ -662,3 +792,9 @@ jobs:
           node scripts/verify-composed-site.mjs
           --base-url https://www.skunkworksacademy.com/
           --routes /,/courses/,/schedule/,/courses/professional-articulation,/learn/,/ibm/,/microsoft/,/cisco/,/comptia/,/course-registration/,/forms/,/self-paced/,/slides/,/beginner/,/beginner/ai/,/beginner/cyber/,/beginner/it-support/,/beginner/microsoft-productivity/,/beginner/cloud/,/digital-platform-courses/,/digital-platform-courses/beginner/,/digital-platform-courses/beginner/ai/,/digital-platform-courses/beginner/cyber/,/digital-platform-courses/beginner/it-support/,/digital-platform-courses/beginner/microsoft-productivity/,/digital-platform-courses/beginner/cloud/
+
+      - name: Browser-verify live Academy navigation
+        run: |
+          npm install --no-save --no-audit --no-fund --legacy-peer-deps --workspaces=false @playwright/test@1.55.0
+          npx playwright install --with-deps chromium
+          npx playwright test tests/live-navigation.spec.cjs --reporter=line --workers=2
