@@ -1,5 +1,10 @@
 import fs from 'node:fs';
-import {chromium} from 'playwright';
+import {createRequire} from 'node:module';
+import {resolve} from 'node:path';
+const qaRequire=process.env.SKW_BROWSER_QA_ROOT
+  ? createRequire(resolve(process.env.SKW_BROWSER_QA_ROOT,'package.json'))
+  : createRequire(import.meta.url);
+const {chromium}=qaRequire('playwright');
 
 /**
  * Real Chromium conformance checks against the final Academy-composed site.
@@ -95,17 +100,22 @@ async function checkWorkbook(page,slug,path,full){
  actions+=4;
 }
 async function checkStudio(page,slug,path){
- const studio=page.locator('#learning-studio');
+ const studio=page.locator('#learning-studio[data-studio-ready="true"][aria-busy="false"]');
+ await studio.waitFor({state:'visible',timeout:20000}).catch(error=>{
+   throw new Error('React studio did not become ready '+slug+path,{cause:error});
+ });
  assert(await hasVisible(studio),'Missing interactive visual studio '+slug+path);
  const card=studio.locator('button.studioFlip').first();
  await card.waitFor({state:'visible',timeout:15000});
+ assert(await card.isEnabled(),'Hydrated flip card is disabled '+slug+path);
  assert(await card.getAttribute('aria-pressed')==='false','Flip card must start unrevealed '+slug+path);
  // Locator.press owns focus on the target, rather than using a page-level
  // keyboard event after a separate focus call. Do not retry the activation:
  // a double activation could hide a genuine interaction regression.
  await card.press('Enter');
- await card.and(page.locator('[aria-pressed="true"]')).waitFor({state:'visible',timeout:5000}).catch(error=>{
-   throw new Error('Keyboard flip-card reveal failed '+slug+path,{cause:error});
+ await card.and(page.locator('[aria-pressed="true"]')).waitFor({state:'visible',timeout:5000}).catch(async error=>{
+   const evidence=await card.evaluate(el=>({pressed:el.getAttribute('aria-pressed'),disabled:el.disabled,focused:document.activeElement===el,ready:el.closest('#learning-studio')?.getAttribute('data-studio-ready'),documentState:document.readyState}));
+   throw new Error('Keyboard flip-card reveal failed '+slug+path+' '+JSON.stringify(evidence),{cause:error});
  });
  await card.press('Space');
  await card.and(page.locator('[aria-pressed="false"]')).waitFor({state:'visible',timeout:5000}).catch(error=>{

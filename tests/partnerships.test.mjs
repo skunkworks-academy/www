@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { validateLinuxFoundationCard } from '../scripts/lib/linux-foundation-card.mjs';
 
 const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const partners = readFileSync(new URL('../partners/index.html', import.meta.url), 'utf8');
@@ -82,4 +83,23 @@ test('Sage and PECB are external learning resources without unverified Academy a
   assert.ok(partners.includes('Academy authorisation is not implied.'));
   assert.ok(partners.includes('Academy partner status is not implied.'));
   assert.ok(!home.includes('Sage University &amp; Learning Services'));
+});
+
+test('Linux Foundation artwork is scoped to its actual card on both surfaces', () => {
+  validateLinuxFoundationCard(home, 'homepage');
+  validateLinuxFoundationCard(partners, 'partners page');
+  const logo = '/assets/partners/the-linux-foundation-education.png';
+  const correct = '<img src="' + logo + '" alt="Linux Foundation Education">';
+  const wrap = content => '<article id="linux-foundation">' + content + '</article>';
+  assert.throws(() => validateLinuxFoundationCard(correct + wrap('<img src="/wrong.png" alt="Wrong">'), 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard(wrap(correct + '<span class="extra swa-partner__nameplate">The Linux Foundation</span>'), 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard('<article id="linux-foundation" class="swa-partner swa-partner__nameplate">' + correct + '</article>', 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard('<a href="/partners/#linux-foundation" class="swa-partner__nameplate extra">' + correct + '</a>', 'homepage'));
+  assert.throws(() => validateLinuxFoundationCard(wrap('<!-- ' + correct + ' -->'), 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard(wrap(correct) + wrap(correct), 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard(wrap('<script type="text/plain">' + correct + '</script>'), 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard(wrap('<template>' + correct + '</template>'), 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard(wrap('<im<!-- -->g src="' + logo + '" alt="Fake">'), 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard(wrap('<img src="' + logo + '">'), 'partners page'));
+  validateLinuxFoundationCard(wrap("<img alt='Logo > programme' src='" + logo + "'>"), 'partners page');
 });
