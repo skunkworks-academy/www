@@ -241,7 +241,7 @@ for (const [surface, path] of surfaces) {
         }
       });
 
-      if (['comptia', 'self-paced'].includes(surface) && viewportName === 'desktop') {
+      if (['comptia', 'self-paced', 'microsoft'].includes(surface) && viewportName === 'desktop') {
         await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
       }
       await page.setViewportSize(viewport);
@@ -366,7 +366,7 @@ for (const [surface, path] of surfaces) {
       const approved = visualBaseline.cases[key];
       expect(approved, `missing approved visual baseline for ${key}`).toBeTruthy();
 
-      const current = ['comptia', 'self-paced'].includes(surface) && viewportName === 'desktop'
+      const current = ['comptia', 'self-paced', 'microsoft'].includes(surface) && viewportName === 'desktop'
         ? await captureStableScreenshot(page, testInfo, key)
         : screenshotFingerprint(await page.screenshot({
           path: testInfo.outputPath(key + '.png'), fullPage: true, animations: 'disabled',

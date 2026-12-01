@@ -65,6 +65,19 @@
     .academy-home-hero__quality summary { cursor: pointer; font-weight: 700; color: #fff; padding: .4rem 0; }
     .academy-home-hero__quality summary:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
     .academy-home-hero__quality li { margin: .5rem 0; }
+      /* The shared theme sets semantic text colours with !important. Keep the
+       intentionally dark hero legible without affecting the rest of the site. */
+    #main .academy-home-hero, #main .academy-home-hero :is(h1,h2,strong,summary) { color: #fff !important; }
+    #main .academy-home-hero h1 span { color: #79e4dd !important; }
+    #main .academy-home-hero :is(.academy-home-hero__eyebrow,.academy-home-hero__panel-label,.academy-home-hero__steps li > span) { color: #a6f2ee !important; }
+    #main .academy-home-hero :is(.academy-home-hero__lead,.academy-home-hero__steps p,.academy-home-hero__quality li) { color: #e0ecf0 !important; }
+    #main .academy-home-hero a.academy-home-hero__button { background: #83e8e0 !important; border-color: #83e8e0 !important; color: #071b23 !important; }
+    #main .academy-home-hero a.academy-home-hero__button--outline { background: transparent !important; border-color: #c2d9df !important; color: #fff !important; }
+    #main .academy-home-hero a.academy-home-hero__button:is(:hover,:focus-visible) { background: #fff !important; border-color: #fff !important; color: #071b23 !important; }
+    #main .academy-home-hero :is(a,summary):focus-visible { outline: 3px solid #fff !important; outline-offset: 4px; }
+    @media (forced-colors: active) {
+      #main .academy-home-hero :is(a,summary):focus-visible { outline-color: Highlight !important; }
+    }
   </style>
 
   <link rel="stylesheet" href="/assets/publisher.css" />
@@ -96,7 +109,7 @@
   </script>
   <script defer src="/assets/academy-navigation.js?v=2026.09.08.3&rev=2026.11.25.1" data-skunkworks-global-nav="v10"></script>
                         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9270041066336676" crossorigin="anonymous"></script>
-                                                                                                                                                                                                                                                                                      <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
+                                                                                                                                                                                                                                                                                        <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
   <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2" data-skunkworks-page-contract="runtime"></script>
 </head>
 <body data-ad-inventory="eligible" class="swa-has-global-nav">
