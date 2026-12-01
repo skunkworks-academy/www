@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { validateLinuxFoundationCard, validateLinuxFoundationResourceLinks } from '../scripts/lib/linux-foundation-card.mjs';
 
 const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const partners = readFileSync(new URL('../partners/index.html', import.meta.url), 'utf8');
@@ -49,44 +50,17 @@ test('Google for Education is prominent without asserting an unverified programm
   assert.match(partners, /Google Workspace for Education/);
 });
 
-test('Linux Foundation uses the requested pinned PNG in both Academy cards without implying partner accreditation', () => {
-  const image = 'https://raw.githubusercontent.com/skunkworks-academy/linux-foundation/132771d2bc822c060c9b8c80805c8c451657b7fd/D59973B5-EC3C-455B-85B4-976E364CD3CF.PNG';
-  assert.ok(home.includes('href="/partners/#linux-foundation"'));
-  assert.ok(partners.includes('id="linux-foundation"'));
+test('Linux Foundation learning resources are linked without claiming authorized partnership status', () => {
+  assert.match(home, /href="\/partners\/#linux-foundation"/);
+  assert.match(partners, /id="linux-foundation"/);
   for (const markup of [home, partners]) {
-    assert.ok(markup.includes('Training &amp; certification resources'));
-    assert.ok(markup.includes(`src="${image}" alt="The Linux Foundation logo"`));
-    assert.ok(markup.includes('class="swa-partner__art swa-partner__art--linux-foundation"'));
-    assert.doesNotMatch(markup, /swa-partner__nameplate|swa-partner__art--text|lf-stacked-knockout\.svg|Linux_Foundation_logo\.png/);
-    assert.ok(markup.includes('academy-partnerships.css?v=2026.11.29.1'));
+    assert.match(markup, /Training &amp; certification resources/);
+    assert.match(markup, /The Linux Foundation/);
   }
-  assert.ok(partners.includes('https://github.com/skunkworks-academy/linux-foundation/blob/132771d2bc822c060c9b8c80805c8c451657b7fd/D59973B5-EC3C-455B-85B4-976E364CD3CF.PNG'));
-  assert.ok(partners.includes('does not imply accreditation, sponsorship or endorsement'));
-  assert.ok(partners.includes('do not imply Skunkworks holds an Authorized Training Partner designation'));
-  // Validate complete destination URLs inside this specific card. Substring checks
-  // can accept untrusted hosts such as training.linuxfoundation.org.attacker.test.
-  const linuxFoundationArticle = partners.match(/<article\b[^>]*\bid="linux-foundation"[^>]*>[\s\S]*?<\/article>/)?.[0];
-  assert.ok(linuxFoundationArticle, 'Linux Foundation resource card exists');
-  const actualLinks = [...linuxFoundationArticle.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)]
-    .map(([, href]) => href);
-  const expectedLinks = [
-    'https://training.linuxfoundation.org/learning-paths/',
-    'https://training.linuxfoundation.org/certification-catalog/',
-    'https://github.com/skunkworks-academy/linux-foundation/blob/132771d2bc822c060c9b8c80805c8c451657b7fd/D59973B5-EC3C-455B-85B4-976E364CD3CF.PNG',
-  ];
-  assert.deepEqual(actualLinks, expectedLinks, 'all three resource card destinations must match exactly');
-  for (const [index, pathname] of ['/learning-paths/', '/certification-catalog/'].entries()) {
-    const url = new URL(actualLinks[index]);
-    assert.equal(url.origin, 'https://training.linuxfoundation.org');
-    assert.equal(url.pathname, pathname);
-    assert.equal(url.search, '');
-    assert.equal(url.hash, '');
-    assert.equal(url.username, '');
-    assert.equal(url.password, '');
-  }
-  assert.ok(styles.includes('.swa-partner__art--linux-foundation img'));
-  assert.match(styles, /object-fit:\s*contain/);
-  assert.match(styles, /\.swa-partner__art \{[\s\S]*?background:\s*#ffffff/);
+  assert.match(partners, /https:\/\/training\.linuxfoundation\.org\/learning-paths\//);
+  assert.match(partners, /https:\/\/training\.linuxfoundation\.org\/certification-catalog\//);
+  assert.match(partners, /do not imply Skunkworks holds an Authorized Training Partner designation/);
+  assert.match(styles, /\.swa-partner__nameplate/);
 });
 
 test('GitHub is discoverable via the existing logo and official educational pathways, without unverified designation', () => {
@@ -101,4 +75,38 @@ test('GitHub is discoverable via the existing logo and official educational path
   assert.match(partners, /https:\/\/github\.com\/education\/teachers\/toolbox"/);
   assert.match(partners, /https:\/\/learn\.github\.com\/certifications"/);
   assert.match(partners, /not a claim that Skunkworks is an authorized GitHub Education or training partner/);
+});
+
+test('Sage and PECB are external learning resources without unverified Academy authorisation', () => {
+  assert.ok(partners.includes('href="https://www.sage.com/en-za/learning-services/" target="_blank" rel="noopener noreferrer"'));
+  assert.ok(partners.includes('href="https://pecb.com/en/join-the-pecb-partnership-program" target="_blank" rel="noopener noreferrer"'));
+  assert.ok(partners.includes('Academy authorisation is not implied.'));
+  assert.ok(partners.includes('Academy partner status is not implied.'));
+  assert.ok(!home.includes('Sage University &amp; Learning Services'));
+});
+
+test('Linux Foundation artwork is scoped to its actual card on both surfaces', () => {
+  validateLinuxFoundationCard(home, 'homepage');
+  validateLinuxFoundationCard(partners, 'partners page');
+  const logo = '/assets/partners/the-linux-foundation-education.png';
+  const correct = '<img src="' + logo + '" alt="Linux Foundation Education">';
+  const wrap = content => '<article id="linux-foundation">' + content + '</article>';
+  assert.throws(() => validateLinuxFoundationCard(correct + wrap('<img src="/wrong.png" alt="Wrong">'), 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard(wrap(correct + '<span class="extra swa-partner__nameplate">The Linux Foundation</span>'), 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard('<article id="linux-foundation" class="swa-partner swa-partner__nameplate">' + correct + '</article>', 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard('<a href="/partners/#linux-foundation" class="swa-partner__nameplate extra">' + correct + '</a>', 'homepage'));
+  assert.throws(() => validateLinuxFoundationCard(wrap('<!-- ' + correct + ' -->'), 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard(wrap(correct) + wrap(correct), 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard(wrap('<script type="text/plain">' + correct + '</script>'), 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard(wrap('<template>' + correct + '</template>'), 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard(wrap('<im<!-- -->g src="' + logo + '" alt="Fake">'), 'partners page'));
+  assert.throws(() => validateLinuxFoundationCard(wrap('<img src="' + logo + '">'), 'partners page'));
+  validateLinuxFoundationCard(wrap("<img alt='Logo > programme' src='" + logo + "'>"), 'partners page');
+});
+
+test('Linux Foundation official resource links match the approved destinations inside the actual card', () => {
+  validateLinuxFoundationResourceLinks(partners);
+  const valid="<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>";
+  validateLinuxFoundationResourceLinks(valid);
+  for(const invalid of ["<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org.example.invalid/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"http://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/?redirect=x\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/#extra\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a><a href=\"https://example.invalid/\">Unexpected</a></article>"]) assert.throws(()=>validateLinuxFoundationResourceLinks(invalid));
 });
