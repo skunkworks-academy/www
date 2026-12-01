@@ -56,12 +56,12 @@
     },
     "home-mobile": {
       "width": 390,
-      "height": 10421,
-      "dhash": "0300000070d28000",
-      "avgLuma": 210.359375,
-      "sourceWorkflowRun": 44749756254,
-      "sourceHead": "9e62e6f97b08f6f8ea2b2b1ba491102c1ba0297d",
-      "reviewNote": "Reviewed the full CI screenshot and compared against unchanged main run 44746536673. The compact shared footer intentionally shortens the page and centres smaller social icons and legal links. Main content and navigation remain present without clipping; fingerprint tolerances are unchanged."
+      "height": 10509,
+      "dhash": "80c0000000004000",
+      "avgLuma": 219.984375,
+      "sourceWorkflowRun": 46644989007,
+      "sourceHead": "761e28fcf10e6d06a65c64fdd7b92f546fa94335",
+      "reviewNote": "Reviewed actual mobile PNG from artifact 15487117003 and compared the full page with the previously approved PNG from run 44749756254, artifact 14633704686. Both screenshot fingerprints independently recomputed from PNG pixels. Intentional refreshed hero retains all four learning links, editorial commitments, shared header, eight partner cards, content sections and footer. Scoped colour correction restores readable hero headings, copy and buttons; rendered contrast and brand-navigation checks remain mandatory. The Linux Foundation artwork is the previously merged local logo. Only this intentional mobile baseline is refreshed; desktop and all other fingerprints and global tolerances are unchanged."
     },
     "ibm-desktop": {
       "width": 1440,

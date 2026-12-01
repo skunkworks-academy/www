@@ -304,6 +304,11 @@ for (const [surface, path] of surfaces) {
           for (const img of images) img.loading = 'eager';
           await Promise.all(images.map(img => img.decode().catch(() => undefined)));
         });
+        const linuxLogo=page.locator('.swa-partnerships a[href="/partners/#linux-foundation"] img');
+        await expect(linuxLogo).toHaveCount(1);
+        await expect(linuxLogo).toHaveAttribute('src','/assets/partners/the-linux-foundation-education.png');
+        await linuxLogo.evaluate(img=>img.decode());
+        expect(await linuxLogo.evaluate(img=>img.naturalWidth),'Linux Foundation logo must decode successfully').toBeGreaterThan(0);
       }
 
       if (surface === 'self-paced') {

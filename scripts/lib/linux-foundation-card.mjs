@@ -78,6 +78,7 @@ export function validateLinuxFoundationCard(markup,surface){
   const key=homepage?'href':'id';
   const expected=homepage?'/partners/#linux-foundation':'linux-foundation';
   let matches=0,active=false,depth=0,templateDepth=0,images=0;
+  const links=[];
   for(const {name,closing,attrs} of htmlTokens(markup)){
     if(name==='template'){templateDepth+=closing?-1:1;invariant(templateDepth>=0,surface+': unexpected template end');continue;}
     if(templateDepth)continue;
@@ -94,6 +95,7 @@ export function validateLinuxFoundationCard(markup,surface){
     }
     if(!active||closing)continue;
     invariant(!(attrs.get('class')||'').split(/\s+/).includes('swa-partner__nameplate'),surface+': legacy nameplate remains');
+    if(name==='a')links.push(attrs.get('href')||'');
     if(name==='img'){
       images++;
       invariant(attrs.get('src')===logo,surface+': incorrect artwork');
@@ -101,4 +103,11 @@ export function validateLinuxFoundationCard(markup,surface){
     }
   }
   invariant(!active&&matches===1,surface+': expected exactly one closed Linux Foundation card');
+  return links;
+}
+
+export function validateLinuxFoundationResourceLinks(markup){
+  const links=validateLinuxFoundationCard(markup,'partners page');
+  const expected=['https://training.linuxfoundation.org/learning-paths/','https://training.linuxfoundation.org/certification-catalog/'];
+  invariant(links.length===expected.length&&expected.every((link,i)=>links[i]===link),'Linux Foundation resource links must match the approved HTTPS destinations exactly');
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { validateLinuxFoundationCard } from '../scripts/lib/linux-foundation-card.mjs';
+import { validateLinuxFoundationCard, validateLinuxFoundationResourceLinks } from '../scripts/lib/linux-foundation-card.mjs';
 
 const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const partners = readFileSync(new URL('../partners/index.html', import.meta.url), 'utf8');
@@ -102,4 +102,11 @@ test('Linux Foundation artwork is scoped to its actual card on both surfaces', (
   assert.throws(() => validateLinuxFoundationCard(wrap('<im<!-- -->g src="' + logo + '" alt="Fake">'), 'partners page'));
   assert.throws(() => validateLinuxFoundationCard(wrap('<img src="' + logo + '">'), 'partners page'));
   validateLinuxFoundationCard(wrap("<img alt='Logo > programme' src='" + logo + "'>"), 'partners page');
+});
+
+test('Linux Foundation official resource links match the approved destinations inside the actual card', () => {
+  validateLinuxFoundationResourceLinks(partners);
+  const valid="<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>";
+  validateLinuxFoundationResourceLinks(valid);
+  for(const invalid of ["<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org.example.invalid/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"http://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/?redirect=x\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/#extra\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a><a href=\"https://example.invalid/\">Unexpected</a></article>"]) assert.throws(()=>validateLinuxFoundationResourceLinks(invalid));
 });

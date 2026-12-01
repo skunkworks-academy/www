@@ -66,3 +66,4 @@ changes. No membership start or expiry date is inferred from the agreement templ
 - Use this image for visual references to The Linux Foundation across Skunkworks Academy. Do not substitute text nameplates, redraw the mark, recolour it, crop it, apply filters, or combine it with the Skunkworks logo.
 - Preserve the existing programme-status wording: use of the official artwork identifies The Linux Foundation Education and does not by itself claim an Authorized Training Partner designation.
 - Production logo use remains subject to documented trademark clearance; the supplied image alone does not establish permission.
+- Local PNG Git blob SHA: `94fa95599f3b92676312a4237372cec3424f6793` (40,723 bytes), matching the artwork recorded in superseded PR #174. Keep the existing local asset rather than reintroducing an external image dependency.
