@@ -8,9 +8,12 @@
   "cases": {
     "publisher-desktop": {
       "width": 1440,
-      "height": 1239,
-      "dhash": "0001010145800000",
-      "avgLuma": 214.5
+      "height": 1125,
+      "dhash": "0001010180010000",
+      "avgLuma": 253.90625,
+      "sourceWorkflowRun": 44749756254,
+      "sourceHead": "9e62e6f97b08f6f8ea2b2b1ba491102c1ba0297d",
+      "reviewNote": "Reviewed the full CI screenshot and compared against unchanged main run 44746536673. The compact shared footer intentionally shortens the page and centres smaller social icons and legal links. Main content and navigation remain present without clipping; fingerprint tolerances are unchanged."
     },
     "registration-desktop": {
       "width": 1440,
@@ -20,15 +23,21 @@
     },
     "cisco-mobile": {
       "width": 390,
-      "height": 6516,
-      "dhash": "308000e080800000",
-      "avgLuma": 235.1
+      "height": 6782,
+      "dhash": "8a008400b0000080",
+      "avgLuma": 234.453125,
+      "sourceWorkflowRun": 44682397770,
+      "sourceHead": "5f36220941795afde9a3b8c92d22a3ee6026dfec",
+      "reviewNote": "Reviewed the full mobile screenshot against the earlier baseline. The current page includes the Networking Academy mark and membership block added since that baseline; the course list and footer are visible without horizontal overflow."
     },
     "microsoft-mobile": {
       "width": 390,
-      "height": 11575,
-      "dhash": "0180c08030600100",
-      "avgLuma": 233.7
+      "height": 11577,
+      "dhash": "0190c00100000100",
+      "avgLuma": 215.171875,
+      "sourceWorkflowRun": 44682397770,
+      "sourceHead": "5f36220941795afde9a3b8c92d22a3ee6026dfec",
+      "reviewNote": "Reviewed the complete mobile screenshot against the earlier baseline. The new light header and the training sections, catalogue and footer render without clipping or horizontal overflow."
     },
     "registration-mobile": {
       "width": 390,
@@ -38,69 +47,84 @@
     },
     "self-paced-mobile": {
       "width": 390,
-      "height": 21357,
-      "dhash": "c800b400800090ae",
-      "avgLuma": 221.8125
+      "height": 21863,
+      "dhash": "4900800000002890",
+      "avgLuma": 236.34375,
+      "sourceWorkflowRun": 43798183126,
+      "sourceHead": "d2572384aab690cb0c9738118691d5d4c4a119f6",
+      "reviewNote": "Reviewed the actual November 16 CI screenshot at native resolution. The catalogue renders 38 legible cards including MB-800-PREP, with the canonical loaded logo/header, search controls, course actions and footer intact. The 506px height increase matches the added course card. No clipping or horizontal overflow was observed. All fingerprint tolerances remain unchanged."
     },
     "home-mobile": {
       "width": 390,
-      "height": 9953,
-      "dhash": "93001a0065004001",
-      "avgLuma": 212.984375,
-      "sourceWorkflowRun": 41339834712,
-      "sourceHead": "831448805d535f4e2a389d42754f8f5fb71223e9",
-      "reviewNote": "Reviewed CI mobile screenshot: horizontal Cisco logo fits its card; current homepage sections remain readable without horizontal overflow."
+      "height": 10509,
+      "dhash": "80c0000000004000",
+      "avgLuma": 219.984375,
+      "sourceWorkflowRun": 46644989007,
+      "sourceHead": "761e28fcf10e6d06a65c64fdd7b92f546fa94335",
+      "reviewNote": "Reviewed actual mobile PNG from artifact 15487117003 and compared the full page with the previously approved PNG from run 44749756254, artifact 14633704686. Both screenshot fingerprints independently recomputed from PNG pixels. Intentional refreshed hero retains all four learning links, editorial commitments, shared header, eight partner cards, content sections and footer. Scoped colour correction restores readable hero headings, copy and buttons; rendered contrast and brand-navigation checks remain mandatory. The Linux Foundation artwork is the previously merged local logo. Only this intentional mobile baseline is refreshed; desktop and all other fingerprints and global tolerances are unchanged."
     },
     "ibm-desktop": {
       "width": 1440,
-      "height": 3421,
-      "dhash": "0080000181000080",
-      "avgLuma": 251.296875,
-      "sourceWorkflowRun": 42113041801,
-      "sourceHead": "e829617a7c62e9f970f0b74c4bf35954f463ea5e",
-      "reviewNote": "Inspected corrected CI screenshot: canonical black header appears once; legacy blue masthead removed; IBM banner, text, filters, cards and footer remain visible with no horizontal overflow."
+      "height": 4541,
+      "dhash": "88000000d4000000",
+      "avgLuma": 220.640625,
+      "sourceWorkflowRun": 45549928716,
+      "sourceHead": "288a28ac6dfd76ffaf9b17dbc37a337de6afe3c8",
+      "reviewNote": "Reviewed the full CI screenshot against run 43447211862. The single shared header moves the page content upward by 56px; aligned main-content pixels are identical across rows 160-4199 of the current capture. The catalogue retains 104 matching courses, 400 references, 12 cards and page 1 of 9. The compact footer and page content remain visible without clipping. All fingerprint tolerances are unchanged."
     },
     "learn-desktop": {
       "width": 1440,
-      "height": 4649,
-      "dhash": "f880019004510000",
-      "avgLuma": 209
+      "height": 4460,
+      "dhash": "9888019090031124",
+      "avgLuma": 211.515625,
+      "sourceWorkflowRun": 45549928716,
+      "sourceHead": "288a28ac6dfd76ffaf9b17dbc37a337de6afe3c8",
+      "reviewNote": "Reviewed the complete CI screenshot against run 44749756254. Removing the approved second navigation row shortens the page by 44px; the aligned hero, five learning-route cards, five vendor cards, capability links, process, FAQs and footer retain their layout. All fingerprint tolerances are unchanged."
     },
     "comptia-desktop": {
       "width": 1440,
-      "height": 3467,
-      "dhash": "9492aaa151202080",
-      "avgLuma": 211.515625,
-      "sourceWorkflowRun": 42113041801,
-      "sourceHead": "e829617a7c62e9f970f0b74c4bf35954f463ea5e",
-      "reviewNote": "Inspected corrected CI screenshot: dark hero heading is readable on its light surface; live computed contrast assertion passes; catalogue cards and footer retain layout. Thresholds unchanged."
+      "height": 3278,
+      "dhash": "4c11aa51a155a020",
+      "avgLuma": 221.765625,
+      "sourceWorkflowRun": 45549928716,
+      "sourceHead": "288a28ac6dfd76ffaf9b17dbc37a337de6afe3c8",
+      "reviewNote": "Reviewed the complete CI screenshot against run 44749756254. Removing the approved second navigation row shortens the page by 44px; the aligned readable heading, 13 certification cards, actions, pricing note and footer retain their layout. All fingerprint tolerances are unchanged."
     },
     "ibm-mobile": {
       "width": 390,
-      "height": 6472,
-      "dhash": "890041010101a400",
-      "avgLuma": 245.90625,
-      "sourceWorkflowRun": 42113041801,
-      "sourceHead": "e829617a7c62e9f970f0b74c4bf35954f463ea5e",
-      "reviewNote": "Inspected corrected CI screenshot at390px: one canonical header, IBM banner fully shown after animation completion, stacked cards and complete footer without horizontal overflow."
+      "height": 10225,
+      "dhash": "0000000000002000",
+      "avgLuma": 241.15625,
+      "sourceWorkflowRun": 43447211862,
+      "sourceHead": "a6f478f3975889358fabb6f06c84cf6f100ce497",
+      "reviewNote": "Reviewed November 13 CI screenshot; IBM course grid has expanded while canonical page header, search/filters, cards and footer remain usable without horizontal overflow."
     },
     "publisher-mobile": {
       "width": 390,
-      "height": 2069,
-      "dhash": "0080000024000000",
-      "avgLuma": 242.3
+      "height": 1665,
+      "dhash": "00948800c8406c00",
+      "avgLuma": 243.296875,
+      "sourceWorkflowRun": 44749756254,
+      "sourceHead": "9e62e6f97b08f6f8ea2b2b1ba491102c1ba0297d",
+      "reviewNote": "Reviewed the full CI screenshot and compared against unchanged main run 44746536673. The compact shared footer intentionally shortens the page and centres smaller social icons and legal links. Main content and navigation remain present without clipping; fingerprint tolerances are unchanged."
     },
     "forms-mobile": {
       "width": 390,
-      "height": 5570,
-      "dhash": "aa40790140018000",
-      "avgLuma": 195.4375
+      "height": 5154,
+      "dhash": "8080412901010108",
+      "avgLuma": 199.328125,
+      "sourceWorkflowRun": 44749756254,
+      "sourceHead": "9e62e6f97b08f6f8ea2b2b1ba491102c1ba0297d",
+      "reviewNote": "Reviewed the full CI screenshot and compared against unchanged main run 44746536673. The compact shared footer intentionally shortens the page and centres smaller social icons and legal links. Main content and navigation remain present without clipping; fingerprint tolerances are unchanged."
     },
     "self-paced-desktop": {
       "width": 1440,
-      "height": 7383,
-      "dhash": "c08001a501060101",
-      "avgLuma": 241.4
+      "height": 7807,
+      "dhash": "4001118101a5d101",
+      "avgLuma": 243.78125,
+      "sourceWorkflowRun": 45549928716,
+      "sourceHead": "288a28ac6dfd76ffaf9b17dbc37a337de6afe3c8",
+      "reviewNote": "Reviewed the full CI screenshot against run 43444390166, including catalogue and footer details. The current page uses the single shared header and compact footer, and contains 38 course cards including MB-800-PREP compared with the historical baseline of 37. Search filters, course actions, featured links and footer remain legible without clipping. All fingerprint tolerances are unchanged."
     },
     "forms-desktop": {
       "width": 1440,
@@ -110,24 +134,30 @@
     },
     "learn-mobile": {
       "width": 390,
-      "height": 7826,
-      "dhash": "2580000100090900",
-      "avgLuma": 219.5
+      "height": 7721,
+      "dhash": "1b08881a08400000",
+      "avgLuma": 219.21875,
+      "sourceWorkflowRun": 44749756254,
+      "sourceHead": "9e62e6f97b08f6f8ea2b2b1ba491102c1ba0297d",
+      "reviewNote": "Reviewed the full CI screenshot and compared against unchanged main run 44746536673. The compact shared footer intentionally shortens the page and centres smaller social icons and legal links. Main content and navigation remain present without clipping; fingerprint tolerances are unchanged."
     },
     "home-desktop": {
       "width": 1440,
-      "height": 5265,
-      "dhash": "1000010009840000",
-      "avgLuma": 229.34375,
-      "sourceWorkflowRun": 41294615488,
-      "sourceHead": "02a1e4f67f504984186b6cdbda8c52d438aebbfe",
-      "reviewNote": "Reviewed captured PNG: official NetAcad programme mark and membership content; homepage has six cards in two desktop rows. No clipping or horizontal overflow. Tolerances unchanged."
+      "height": 5648,
+      "dhash": "0280040000080100",
+      "avgLuma": 216.25,
+      "sourceWorkflowRun": 43447211862,
+      "sourceHead": "a6f478f3975889358fabb6f06c84cf6f100ce497",
+      "reviewNote": "Reviewed November 13 desktop/mobile CI screenshot with eight partner/resource cards. Badge images decoded before capture; all partner cards render and no horizontal overflow."
     },
     "microsoft-desktop": {
       "width": 1440,
-      "height": 5636,
-      "dhash": "5001990101010109",
-      "avgLuma": 210.7
+      "height": 5522,
+      "dhash": "100111aa01010109",
+      "avgLuma": 209.234375,
+      "sourceWorkflowRun": 44749756254,
+      "sourceHead": "9e62e6f97b08f6f8ea2b2b1ba491102c1ba0297d",
+      "reviewNote": "Reviewed the full CI screenshot and compared against unchanged main run 44746536673. The compact shared footer intentionally shortens the page and centres smaller social icons and legal links. Main content and navigation remain present without clipping; fingerprint tolerances are unchanged."
     },
     "cisco-desktop": {
       "width": 1440,

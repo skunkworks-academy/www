@@ -44,3 +44,26 @@ before changing dates or tiers; update both the homepage and Partners page.
 
 Review the directory listing and current programme brand resources before future
 changes. No membership start or expiry date is inferred from the agreement template.
+
+## GitHub (13 November 2026)
+
+- The existing `/partners/images/gh-logo.png` file is reused from the Academy's
+  pre-existing GitHub information page. It is a referential GitHub logo, not
+  a badge indicating a formal education or training partner designation.
+- Official logo / branding guidance: https://brand.github.com/foundations/logo
+- Official learning references: https://github.com/education,
+  https://github.com/education/teachers/toolbox, https://learn.github.com/certifications.
+- Prior permission may be required for logo use under GitHub's trademark guidelines.
+  Confirm the asset's source, version and appropriate rights before a production
+  marketing rollout; no new partnership mark is created here.
+- GitHub Classroom retired on 28 August 2026; do not present it as an active course
+  delivery product: https://docs.github.com/en/education/manage-coursework-with-github-classroom/get-started-with-github-classroom/about-github-classroom
+
+## The Linux Foundation Education (30 November 2026)
+
+- Canonical Academy artwork: `/assets/partners/the-linux-foundation-education.png`.
+- Source supplied by Skunkworks: `skunkworks-academy/linux-foundation/the-linux-foundation-education.png` at commit `b316f298894a0156a3136f18ed056b2930d2a3d1`.
+- Use this image for visual references to The Linux Foundation across Skunkworks Academy. Do not substitute text nameplates, redraw the mark, recolour it, crop it, apply filters, or combine it with the Skunkworks logo.
+- Preserve the existing programme-status wording: use of the official artwork identifies The Linux Foundation Education and does not by itself claim an Authorized Training Partner designation.
+- Production logo use remains subject to documented trademark clearance; the supplied image alone does not establish permission.
+- Local PNG Git blob SHA: `94fa95599f3b92676312a4237372cec3424f6793` (40,723 bytes), matching the artwork recorded in superseded PR #174. Keep the existing local asset rather than reintroducing an external image dependency.
