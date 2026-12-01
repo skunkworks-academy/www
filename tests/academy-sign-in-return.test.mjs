@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 const source = readFileSync(new URL('../assets/academy-sign-in-return.js', import.meta.url), 'utf8');
 
-function setup(href = 'https://www.skunkworksacademy.com/guides/?q=azure#labs') {
+function setup(href = 'https://www.skunkworksacademy.com/guides/?q=azure#labs', enabled = true) {
   const listeners = new Map();
   let mutation;
   class Element {
@@ -21,6 +21,7 @@ function setup(href = 'https://www.skunkworksacademy.com/guides/?q=azure#labs') 
   const links = [signIn, portal, explicit];
   const document = {
     readyState: 'complete', documentElement: {},
+    querySelector: selector => enabled && selector === 'meta[name="swa-public-return-context"][content="enabled"]' ? {} : null,
     querySelectorAll: () => links,
     addEventListener: (type, fn) => listeners.set(type, fn)
   };
@@ -88,4 +89,12 @@ test('does not rewrite third-party authentication, portal subroutes or account l
 test('is idempotent when the compatibility shell is loaded twice', () => {
   const s = setup(); const callback = s.listeners.get('click'); vm.runInNewContext(source, s.context);
   assert.equal(s.listeners.get('click'), callback);
+});
+
+test('disabled by default outside explicitly opted-in pages', () => {
+  const s = setup(undefined, false);
+  assert.equal(s.window.SKUNKWORKS_ACADEMY_SIGN_IN_RETURN, undefined);
+  assert.equal(s.signIn.href, 'https://portal.skunkworksacademy.com/');
+  assert.equal(s.explicit.href, 'https://portal.skunkworksacademy.com/');
+  assert.equal(s.listeners.size, 0);
 });

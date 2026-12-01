@@ -5,10 +5,10 @@
   var VERSION = "2026.09.08.3";
   var REVISION = "2026.09.08.3";
   var RUNTIME_VERSION = "2026.09.08.3";
-  var NAVIGATION_REVISION = "2026.11.05.2";
+  var NAVIGATION_REVISION = "2026.11.29.1";
   var BRAND_THEME_REVISION = "2026.11.05.2";
   var PAGE_CONTRACT_VERSION = "2026.11.05.2";
-  var FOOTER_REVISION = "2026.09.08.4";
+  var FOOTER_REVISION = "2026.11.20.2";
   var BRAND_THEME_VERSION = "2026.09.08.3";
   var THEME_CONFORMANCE_VERSION = "2026.09.08.3";
   var LEARN_THEME_VERSION = "2026.08.25.1";
@@ -27,11 +27,13 @@
   var BRAND_THEME_ROOT = isLocalPreview ? ORIGIN_ROOT : PUBLIC_ROOT;
 
   if (typeof document === "undefined") return;
-  // Preserve public-page context without modifying the identity callback.
-  // Install before the course-layout guard: this helper never reparents UI.
-  if (!document.querySelector('script[data-academy-sign-in-return]')) {
+  // Navigation hints are separate from the property session rollout.
+  // This meta is intentionally absent from production HTML until the
+  // receiving Portal release and real Entra acceptance are approved.
+  if (document.querySelector('meta[name="swa-public-return-context"][content="enabled"]') &&
+      !document.querySelector('script[data-academy-sign-in-return]')) {
     var signInReturn = document.createElement("script");
-    signInReturn.src = ORIGIN_ROOT + "assets/academy-sign-in-return.js?v=2026.11.10.1";
+    signInReturn.src = ORIGIN_ROOT + "assets/academy-sign-in-return.js?v=2026.12.01.1";
     signInReturn.defer = true;
     signInReturn.referrerPolicy = "strict-origin-when-cross-origin";
     signInReturn.setAttribute("data-academy-sign-in-return", "v1");
@@ -283,3 +285,4 @@
 
   (document.head || document.documentElement).appendChild(script);
 })();
+

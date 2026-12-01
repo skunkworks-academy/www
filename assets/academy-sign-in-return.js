@@ -3,6 +3,9 @@
  * are shared between origins. Keep the redirect-security fixtures in sync. */
 (function () {
   "use strict";
+  // The portal receiving feature is not yet live. Require explicit per-page
+  // staging opt-in even if this script is loaded independently.
+  if (!document.querySelector('meta[name="swa-public-return-context"][content="enabled"]')) return;
   if (window.SKUNKWORKS_ACADEMY_SIGN_IN_RETURN) return;
   window.SKUNKWORKS_ACADEMY_SIGN_IN_RETURN = true;
 const publicHosts = new Set([
