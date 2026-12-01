@@ -10,3 +10,7 @@ This implementation only supplies a navigation hint to the Portal. It is not aut
 - Only after passing those gates and approving rollout may the public navigation hint be enabled. No assumption is made that Docusaurus or every other Academy property imports the compatibility loader.
 
 Run `npm run validate:sign-in-return` for synthetic URL and navigation cases. These tests are not live identity acceptance.
+
+## Superseded public navigation implementation
+
+Website PR #148 originally proposed a separate unconditional sign-in URL rewrite in the shared UI. The merged #149 implementation replaces that approach with an exact host allowlist and explicit opt-in. Do not restore the old broad domain-family match or independently modify the shared sign-in destination. The remaining #148 changes are integration regression tests only, covering default-disabled shared loading, one helper injection, unsafe context cleanup, and the ownership of same-origin BFF login and account actions. Run `npm test --prefix tests/shell-dom` with the existing locked dependencies. Real Portal and Entra acceptance remain required before any activation.
