@@ -186,7 +186,7 @@ jobs:
           npm run build
       - name: Mount ART-101 course and route
         run: |
-          node scripts/mount-subsystem.mjs --source .course-catalog/build --mount courses --landing courses.html --manifest course-manifest.json --asset-dirs assets,img,downloads
+          node scripts/mount-subsystem.mjs --source .course-catalog/build --mount courses --landing courses.html --manifest course-manifest.json --asset-dirs assets,img,downloads --preserve website-hosting-investigation
           test -s courses/professional-articulation.html
           mkdir -p courses/professional-articulation
           cp courses/professional-articulation.html courses/professional-articulation/index.html
@@ -410,7 +410,7 @@ jobs:
             --mount courses \
             --landing courses.html \
             --manifest course-manifest.json \
-            --asset-dirs assets,img,downloads
+            --asset-dirs assets,img,downloads --preserve website-hosting-investigation
 
           # mount-subsystem.mjs already isolates /courses/assets and rewrites
           # dynamic webpack publicPath chunks idempotently; no second rewrite.
@@ -422,6 +422,9 @@ jobs:
               mkdir -p "assets/$dir"
               cp -a "courses/assets/$dir/." "assets/$dir/"
             fi
+          done
+          for route in index.html module-01-web-delivery/index.html module-02-response-headers/index.html module-03-dns-network/index.html module-04-report-conclusions/index.html course.css course.js; do
+            test -s "courses/website-hosting-investigation/$route"
           done
           # Docusaurus emits /courses/professional-articulation.html while
           # users navigate to the extensionless public URL. GitHub Pages and
