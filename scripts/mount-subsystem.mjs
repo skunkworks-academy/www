@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 
 function readArgs(argv) {
   const out = {};
@@ -47,6 +48,14 @@ if (!args.source || !mount) {
 if (!fs.existsSync(source)) throw new Error(`Subsystem source does not exist: ${source}`);
 
 const targetMount = path.resolve(mount);
+// Preserve explicitly named first-party routes when composing an independently built catalogue.
+const preserve = String(args.preserve || "").split(",").filter(Boolean).map(value => safeRelative(value.trim(), "preserved route"));
+const preserved = fs.mkdtempSync(path.join(os.tmpdir(), "academy-mount-"));
+for (const route of preserve) {
+  const existing = path.join(targetMount, route);
+  if (!fs.existsSync(existing)) throw new Error(`Preserved route missing: ${route}`);
+  fs.cpSync(existing, path.join(preserved, route), { recursive: true });
+}
 fs.rmSync(targetMount, { recursive: true, force: true });
 fs.mkdirSync(targetMount, { recursive: true });
 
@@ -54,6 +63,14 @@ const routedSource = path.join(source, mount);
 if (fs.existsSync(routedSource) && fs.statSync(routedSource).isDirectory()) {
   fs.cpSync(routedSource, targetMount, { recursive: true });
 }
+
+for (const route of preserve) {
+  const destination = path.join(targetMount, route);
+  if (fs.existsSync(destination)) throw new Error(`Catalogue conflicts with preserved route: ${route}`);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.cpSync(path.join(preserved, route), destination, { recursive: true });
+}
+fs.rmSync(preserved, { recursive: true, force: true });
 
 const landingSource = path.join(source, landing);
 if (fs.existsSync(landingSource)) {
