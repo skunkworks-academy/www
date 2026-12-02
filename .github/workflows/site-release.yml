@@ -46,6 +46,8 @@ jobs:
           node-version: 24
       - name: Run build, content and WCAG contrast validation
         run: npm run build
+      - name: Test catalogue route preservation
+        run: node --test tests/mount-preserved-course.test.mjs
       - name: Validate Academy platform contract
         run: node scripts/validate-platform-contract.mjs
       - name: Verify custom domain file
