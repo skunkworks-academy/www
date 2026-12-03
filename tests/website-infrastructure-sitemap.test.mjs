@@ -25,11 +25,18 @@ function fixture(t) {
 
 test('publishes all five preserved routes idempotently without changing lessons or course assets', t => {
   const root = fixture(t);
-  const stripShell = html => html
-    .replace(/<script\b[^>]*academy-navigation\.js[^>]*>\s*<\/script>\n?/gi, '')
-    .replace(/<script\b[^>]*academy-navigation-v11\.js[^>]*>\s*<\/script>\n?/gi, '')
-    .replace(/<link\b[^>]*skunkworks-accessibility\.css[^>]*>\n?/gi, '')
-    .replace(/<header data-skunkworks-global-header="WEB-INF-101">/g, '<header>');
+  const stripShell = html => {
+    let previous;
+    do {
+      previous = html;
+      html = html
+        .replace(/<script\b[^>]*academy-navigation\.js[^>]*>\s*<\/script>\n?/gi, '')
+        .replace(/<script\b[^>]*academy-navigation-v11\.js[^>]*>\s*<\/script>\n?/gi, '')
+        .replace(/<link\b[^>]*skunkworks-accessibility\.css[^>]*>\n?/gi, '')
+        .replace(/<header data-skunkworks-global-header="WEB-INF-101">/g, '<header>');
+    } while (html !== previous);
+    return html;
+  };
   const originalPages = COURSE_ROUTES.map(route => fs.readFileSync(path.join(root, route.path, 'index.html'), 'utf8'));
   const originalAssets = ['course.css', 'course.js'].map(file => fs.readFileSync(path.join(root, COURSE_PATH, file)));
   assert.deepEqual(publishWebsiteInfrastructureCourse({root}), {courseId: 'WEB-INF-101', routes: 5});

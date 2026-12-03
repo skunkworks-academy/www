@@ -29,7 +29,9 @@ function decodeHtml(value) {
 }
 
 function plainText(html) {
-  return decodeHtml(html.replace(/<!--[^]*?-->|<(script|style)\b[^>]*>[^]*?<\/\1\s*>/gi, '')
+  // Extract comparison text only; do not concatenate the surrounding tokens
+  // when omitting comments or executable/style content.
+  return decodeHtml(html.replace(/<!--[^]*?-->|<(script|style)\b[^>]*>[^]*?<\/\1\s*>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 }
 

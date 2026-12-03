@@ -102,9 +102,9 @@ test('publication verifier rejects stale shared-shell revisions', async t => {
 
 test('publication verifier rejects a legacy loader without the executable standalone navigation runtime', async t => {
   const root = await fixture(t);
-  const file = path.join(root, COURSE_PATH, 'index.html');
-  const html = await fs.readFile(file, 'utf8');
-  await fs.writeFile(file, html.replace(/<script\b[^>]*data-skunkworks-course-navigation="WEB-INF-101"[^>]*><\/script>/, ''));
+  await replaceIn(root, COURSE_PATH + 'index.html',
+    `src="${COURSE_ORIGIN}/assets/academy-navigation-v11.js`,
+    `data-omitted-src="${COURSE_ORIGIN}/assets/academy-navigation-v11.js`);
   await assert.rejects(verifyWebsiteInfrastructureCourse({root}), /expected one executable Academy navigation runtime/);
 });
 
