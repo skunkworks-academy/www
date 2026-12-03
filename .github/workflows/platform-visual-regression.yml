@@ -8,6 +8,7 @@ on:
     paths:
       - '**/*.html'
       - 'assets/**'
+      - 'tests/brand-navigation.spec.cjs'
       - 'tests/platform-visual-regression.spec.cjs'
       - 'tests/platform-visual-baseline.json'
       - '.github/workflows/platform-visual-regression.yml'
