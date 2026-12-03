@@ -48,25 +48,37 @@ if (!args.source || !mount) {
 if (!fs.existsSync(source)) throw new Error(`Subsystem source does not exist: ${source}`);
 
 const targetMount = path.resolve(mount);
+const routedSource = path.join(source, mount);
 // Preserve explicitly named first-party routes when composing an independently built catalogue.
 const preserve = String(args.preserve || "").split(",").filter(Boolean).map(value => safeRelative(value.trim(), "preserved route"));
-const preserved = fs.mkdtempSync(path.join(os.tmpdir(), "academy-mount-"));
+// Validate all preserved routes before touching the existing mount. Docusaurus
+// can publish a route as either a directory or a flat .html file; the latter
+// can shadow a preserved directory when publication resolves a course URL.
 for (const route of preserve) {
   const existing = path.join(targetMount, route);
   if (!fs.existsSync(existing)) throw new Error(`Preserved route missing: ${route}`);
+  const incoming = path.join(routedSource, route);
+  if (fs.existsSync(incoming) || fs.existsSync(incoming + ".html")) {
+    throw new Error(`Catalogue conflicts with preserved route: ${route}`);
+  }
+}
+const preserved = fs.mkdtempSync(path.join(os.tmpdir(), "academy-mount-"));
+for (const route of preserve) {
+  const existing = path.join(targetMount, route);
   fs.cpSync(existing, path.join(preserved, route), { recursive: true });
 }
 fs.rmSync(targetMount, { recursive: true, force: true });
 fs.mkdirSync(targetMount, { recursive: true });
 
-const routedSource = path.join(source, mount);
 if (fs.existsSync(routedSource) && fs.statSync(routedSource).isDirectory()) {
   fs.cpSync(routedSource, targetMount, { recursive: true });
 }
 
 for (const route of preserve) {
   const destination = path.join(targetMount, route);
-  if (fs.existsSync(destination)) throw new Error(`Catalogue conflicts with preserved route: ${route}`);
+  if (fs.existsSync(destination) || fs.existsSync(destination + ".html")) {
+    throw new Error(`Catalogue conflicts with preserved route: ${route}`);
+  }
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   fs.cpSync(path.join(preserved, route), destination, { recursive: true });
 }

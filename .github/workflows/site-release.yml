@@ -6,6 +6,8 @@ on:
       - '**/*.html'
       - 'assets/**'
       - 'scripts/**'
+      - 'tests/mount-preserved-course.test.mjs'
+      - 'tests/website-infrastructure-*.test.mjs'
       - 'docs/accessibility-contrast.md'
       - 'package.json'
       - 'CNAME'
@@ -46,8 +48,8 @@ jobs:
           node-version: 24
       - name: Run build, content and WCAG contrast validation
         run: npm run build
-      - name: Test catalogue route preservation
-        run: node --test tests/mount-preserved-course.test.mjs
+      - name: Test catalogue preservation and standalone course publication
+        run: node --test tests/mount-preserved-course.test.mjs tests/website-infrastructure-*.test.mjs
       - name: Validate Academy platform contract
         run: node scripts/validate-platform-contract.mjs
       - name: Verify custom domain file
@@ -608,6 +610,9 @@ jobs:
           print(f'Preserved {len(course_pages)} Docusaurus course documents without the legacy DOM-mutating shell.')
           PY
 
+      - name: Publish preserved WEB-INF-101 routes in the canonical sitemap
+        run: node scripts/publish-website-infrastructure-course.mjs
+
       - name: Stage final Pages artifact in _site
         shell: bash
         run: |
@@ -627,7 +632,9 @@ jobs:
           node scripts/stamp-platform-contract.mjs academy-platform-contract.json _site/academy-platform-contract.json
 
       - name: Enforce course publication against final Pages artifact
-        run: node scripts/publish-course-contract.mjs --verify --root _site
+        run: |
+          node scripts/publish-course-contract.mjs --verify --root _site
+          node scripts/verify-website-infrastructure-course.mjs --root _site
 
       - name: Start final composed _site
         shell: bash
@@ -660,7 +667,9 @@ jobs:
       - name: Block Pages artifact unless every course passes browser quality
         env:
           SKW_COURSE_TEST_ORIGIN: http://127.0.0.1:4174
-        run: node scripts/test-course-publishing-experience.mjs
+        run: |
+          node scripts/test-course-publishing-experience.mjs
+          node scripts/test-website-infrastructure-course.mjs
 
       - uses: actions/configure-pages@v5
 
@@ -803,8 +812,22 @@ jobs:
           --base-url https://www.skunkworksacademy.com/
           --routes /,/courses/,/schedule/,/courses/professional-articulation,/learn/,/ibm/,/microsoft/,/cisco/,/comptia/,/course-registration/,/forms/,/self-paced/,/slides/,/beginner/,/beginner/ai/,/beginner/cyber/,/beginner/it-support/,/beginner/microsoft-productivity/,/beginner/cloud/,/digital-platform-courses/,/digital-platform-courses/beginner/,/digital-platform-courses/beginner/ai/,/digital-platform-courses/beginner/cyber/,/digital-platform-courses/beginner/it-support/,/digital-platform-courses/beginner/microsoft-productivity/,/digital-platform-courses/beginner/cloud/
 
-      - name: Browser-verify live Academy navigation
+      - name: Verify live WEB-INF-101 discovery, routes, assets and sitemap
+        shell: bash
+        run: |
+          for attempt in {1..6}; do
+            if node scripts/verify-website-infrastructure-course.mjs --base-url https://www.skunkworksacademy.com/; then
+              exit 0
+            fi
+            if [[ "$attempt" -lt 6 ]]; then sleep 10; fi
+          done
+          exit 1
+
+      - name: Browser-verify live Academy navigation and WEB-INF-101 preview
+        env:
+          SKW_COURSE_TEST_ORIGIN: https://www.skunkworksacademy.com
         run: |
           npm install --no-save --no-audit --no-fund --legacy-peer-deps --workspaces=false @playwright/test@1.55.0
           npx playwright install --with-deps chromium
           npx playwright test tests/live-navigation.spec.cjs --reporter=line --workers=2
+          node scripts/test-website-infrastructure-course.mjs
