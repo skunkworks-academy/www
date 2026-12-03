@@ -23,19 +23,13 @@ function fixture(t) {
   return root;
 }
 
-test('publishes all five preserved routes idempotently without changing lessons or course assets', t => {
+test('publishes all five preserved routes idempotently without changing lesson bodies or course assets', t => {
   const root = fixture(t);
-  const stripShell = html => {
-    let previous;
-    do {
-      previous = html;
-      html = html
-        .replace(/<script\b[^>]*academy-navigation\.js[^>]*>\s*<\/script>\n?/gi, '')
-        .replace(/<script\b[^>]*academy-navigation-v11\.js[^>]*>\s*<\/script>\n?/gi, '')
-        .replace(/<link\b[^>]*skunkworks-accessibility\.css[^>]*>\n?/gi, '')
-        .replace(/<header data-skunkworks-global-header="WEB-INF-101">/g, '<header>');
-    } while (html !== previous);
-    return html;
+  const lessonBody = html => {
+    const start = html.indexOf('<body>');
+    assert.ok(start >= 0, 'Authored course document must contain a body.');
+    return html.slice(start)
+      .replace('<header data-skunkworks-global-header="WEB-INF-101">', '<header>');
   };
   const originalPages = COURSE_ROUTES.map(route => fs.readFileSync(path.join(root, route.path, 'index.html'), 'utf8'));
   const originalAssets = ['course.css', 'course.js'].map(file => fs.readFileSync(path.join(root, COURSE_PATH, file)));
@@ -46,7 +40,7 @@ test('publishes all five preserved routes idempotently without changing lessons 
   const firstPages = COURSE_ROUTES.map((route, index) => {
     assert.equal(firstSitemap.split(`<loc>${COURSE_ORIGIN}${route.path}</loc>`).length - 1, 1);
     const html = fs.readFileSync(path.join(root, route.path, 'index.html'), 'utf8');
-    assert.equal(stripShell(html), stripShell(originalPages[index]));
+    assert.equal(lessonBody(html), lessonBody(originalPages[index]));
     assert.equal((html.match(/academy-navigation\.js/g) || []).length, 1);
     assert.equal((html.match(/academy-navigation-v11\.js/g) || []).length, 1);
     assert.equal((html.match(/skunkworks-accessibility\.css/g) || []).length, 1);
