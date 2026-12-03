@@ -30,7 +30,7 @@ concurrency:
 # The smoke test and final Pages build must use the same reviewed source.
 # Update this SHA only after reviewing and validating the courseware change.
 env:
-  BEGINNER_COURSE_SOURCE_REF: 'ac5413e3cd603a5afdbb66823d824296d493ca74'
+  BEGINNER_COURSE_SOURCE_REF: '97c76eac44dac51bdac603241dc896e5ad43b27a'
 
 jobs:
   validate:
