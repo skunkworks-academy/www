@@ -71,10 +71,19 @@ async function verifyLinuxFoundationArtwork(page, testInfo, {path, theme, size, 
       const translationOnly = !matrix || (matrix.is2D
         && Math.abs(matrix.a - 1) < 1e-6 && Math.abs(matrix.d - 1) < 1e-6
         && Math.abs(matrix.b) < 1e-6 && Math.abs(matrix.c) < 1e-6);
-      if (style.filter !== 'none' || !translationOnly || style.clipPath !== 'none'
+      // Individual scale/rotate properties are not included in that matrix.
+      // Computed rotations end with their angle in degrees, with an optional axis.
+      const unitScale = style.scale === 'none'
+        || style.scale.split(/\s+/).every(value => Number(value) === 1);
+      const rotation = style.rotate.split(/\s+/);
+      const zeroAxis = rotation.length === 4
+        && rotation.slice(0, 3).every(value => Number(value) === 0);
+      const identityRotation = style.rotate === 'none' || zeroAxis
+        || Number.parseFloat(rotation.at(-1)) % 360 === 0;
+      if (style.filter !== 'none' || !translationOnly || !unitScale || !identityRotation || style.clipPath !== 'none'
         || style.mixBlendMode !== 'normal' || style.opacity !== '1') {
         alteredAncestors.push({tag: node.tagName, className: node.className,
-          filter: style.filter, transform: style.transform, clipPath: style.clipPath,
+          filter: style.filter, transform: style.transform, scale: style.scale, rotate: style.rotate, clipPath: style.clipPath,
           mixBlendMode: style.mixBlendMode, opacity: style.opacity});
       }
     }
