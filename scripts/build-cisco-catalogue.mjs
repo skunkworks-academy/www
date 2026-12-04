@@ -6,11 +6,14 @@ const check = process.argv.includes('--check');
 const { courses } = JSON.parse(fs.readFileSync(path.join(root, 'data/cisco-courses.json'), 'utf8'));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
+// The shared brand enforcer adjusts indentation between tags. Preserve strict
+// content checks while allowing that insignificant HTML formatting to settle.
+const comparable = (p, text) => p.endsWith('.html') ? text.replace(/>\s+</g, '><').trim() : text;
 const write = (p, text) => {
   text = text.replace(/[ \t]+$/gm, '');
   const dest = path.join(root, p);
   if (check) {
-    if (!fs.existsSync(dest) || read(p) !== text) throw new Error(`Stale generated Cisco content: ${p}. Run npm run cisco:generate.`);
+    if (!fs.existsSync(dest) || comparable(p,read(p)) !== comparable(p,text)) throw new Error(`Stale generated Cisco content: ${p}. Run npm run cisco:generate.`);
   } else { fs.mkdirSync(path.dirname(dest), {recursive:true}); fs.writeFileSync(dest, text); }
 };
 const block = (html, name, content) => html.replace(new RegExp(`<!-- cisco:${name}:start -->[\\s\\S]*?<!-- cisco:${name}:end -->`), `<!-- cisco:${name}:start -->\n${content}\n<!-- cisco:${name}:end -->`);
@@ -27,7 +30,7 @@ hub = block(hub, 'cards', courses.map(c => `<article class="cisco-course-card" d
 </article>`).join('\n'));
 write('cisco/index.html', hub);
 write('enrol/cisco/index.html', block(read('enrol/cisco/index.html'), 'options', '<option value="">Select a course</option>\n'+subjects.map(s=>`<optgroup label="${esc(s)}">${courses.filter(c=>c.subject===s).map(c=>`<option data-course-id="${c.id}" value="${esc(c.title)}">${esc(c.title)}</option>`).join('')}</optgroup>`).join('\n')));
-function head(title, description, route, index = true) {
+function head(title, description, route, index = true, structuredData = '') {
   let h = hub.slice(0, hub.indexOf('</head>'));
   return h.replace(/<title>.*?<\/title>/, `<title>${esc(title)} | Skunkworks Academy</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(description)}">`)
@@ -38,7 +41,9 @@ function head(title, description, route, index = true) {
     .replace(/href="cisco.css"/, 'href="/cisco/cisco.css"')
     .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(title)} | Skunkworks Academy">`)
     .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(description)}">`)
-    .replace(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="https://www.skunkworksacademy.com${route}">`);
+    .replace(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="https://www.skunkworksacademy.com${route}">`)
+    // Brand enforcement keeps these two shared assets at the end of the head.
+    .replace(/(<link\b[^>]*data-skunkworks-brand-theme="canonical"[^>]*>)/, `${structuredData}\n$1`);
 }
 const start = '<body data-ad-inventory="ineligible" class="swa-learn-page" data-swa-section="learn"><a class="cisco-skip-link" href="#cisco-main">Skip to Cisco learning content</a><main id="cisco-main" class="cisco-page cisco-detail">';
 const end = '<p class="cisco-trademark cisco-shell">Cisco and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p></main></body></html>\n';
@@ -50,7 +55,7 @@ for (const c of courses.filter(c=>c.summary)) {
     {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Cisco courses',item:'https://www.skunkworksacademy.com/cisco/'},{'@type':'ListItem',position:2,name:c.title,item:`https://www.skunkworksacademy.com${route}`}]}]}).replace(/</g,'\\u003c');
   const related = c.next.map(id=>courses.find(n=>n.id===id));
   if (related.some(n=>!n)) throw new Error(`Unknown next course for ${c.id}`);
-  write(`cisco/${c.id}/index.html`, `${head(c.title,c.summary,route)}<script type="application/ld+json">${json}</script>\n</head>\n${start}
+  write(`cisco/${c.id}/index.html`, `${head(c.title,c.summary,route,true,`<script type="application/ld+json">${json}</script>`)}\n</head>\n${start}
 <section class="cisco-hero"><div class="cisco-shell">
   <nav aria-label="Breadcrumb"><a href="/cisco/#catalogue">Cisco courses</a> / <span>${esc(c.title)}</span></nav>
   <p class="cisco-eyebrow">${esc(c.subject)} · Cisco Networking Academy</p><h1>${esc(c.title)}</h1><p class="cisco-lead">${esc(c.summary)}</p>
