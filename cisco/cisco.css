@@ -29,6 +29,7 @@
 .cisco-page *, .cisco-page *::before, .cisco-page *::after { box-sizing: border-box; }
 .cisco-page :is(h1, h2, h3, p) { margin-top: 0; }
 .cisco-page a { color: inherit; }
+body.swa-learn-page .cisco-page p a { text-decoration: underline; text-underline-offset: .18em; }
 .cisco-page [hidden] { display: none !important; }
 .cisco-page :is(a, button):focus-visible { outline: 3px solid var(--cisco-accent); outline-offset: 4px; }
 .cisco-page .cisco-button--primary { color: var(--cisco-primary-label); }
