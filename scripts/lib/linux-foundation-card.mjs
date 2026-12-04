@@ -1,5 +1,5 @@
 // Card-scoped validation for authored Academy HTML; no sanitised HTML is generated.
-const logo = "/assets/partners/the-linux-foundation-education.png";
+const logo = "/assets/partners/lfeducation_white.svg";
 
 function invariant(condition,message){if(!condition)throw new Error(message);}
 
