@@ -1,5 +1,5 @@
 /* Shared partnership presentation for the homepage and Partners hub.
-   Official artwork stays intact on white, including its original clear space. */
+   Official artwork stays intact with its original clear space and suitable contrast. */
 body.swa-partners-page[data-ad-inventory] {
   background: #f5f7fa !important;
   color: #172033 !important;
@@ -150,4 +150,18 @@ main .swa-partnerships .swa-partner .swa-partner__link {
   font-weight: 750;
   line-height: 1.2;
   text-align: center;
+}
+
+/* Supplied white Linux Foundation Education artwork stays on ink navy in both themes. */
+.swa-partnerships .swa-partner__art--linux-foundation {
+  background: #172033 !important;
+}
+
+.swa-partnerships .swa-partner__art--linux-foundation img {
+  width: 100%;
+  height: auto;
+  max-width: 360px;
+  max-height: 100%;
+  object-fit: contain;
+  filter: none;
 }
