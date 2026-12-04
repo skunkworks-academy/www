@@ -12,7 +12,13 @@
   function sync() { id.value = select.selectedOptions[0]?.dataset.courseId || ''; }
   if (match) { select.value = match.value; help.textContent = `Selected: ${match.textContent}. Availability, fees, language and version are confirmed by the training team.`; }
   else if (requested) help.textContent = 'That course link was not recognised. Please choose a course from the catalogue.';
-  sync(); select.addEventListener('change', sync);
+  sync();
+  select.addEventListener('change', () => {
+    sync();
+    help.textContent = select.value
+      ? `Selected: ${select.selectedOptions[0].textContent}. Availability, fees, language and version are confirmed by the training team.`
+      : 'Choose a course from the catalogue. Availability, fees, language and version are confirmed by the training team.';
+  });
   search.hidden = false;
   search.addEventListener('input', () => {
     const q = search.value.trim().toLowerCase(); const selected = select.value;

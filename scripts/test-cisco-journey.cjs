@@ -63,6 +63,8 @@ const server = http.createServer((req,res)=>{
     await page.getByRole('button',{name:'Submit Cisco enrolment request'}).click();
     const post=new URLSearchParams((await request).postData());assert.equal(post.get('Course ID'),'python-essentials-1');assert.equal(post.get('Existing Cisco Account'),'No');assert.equal(post.get('_next'),'https://www.skunkworksacademy.com/enrol/cisco/thank-you/');
     await page.goto(base+'/enrol/cisco/?course=%3Cscript%3E');assert.equal(await page.locator('#course').inputValue(),'');assert.match(await page.locator('#courseHelp').textContent(),/not recognised/);
+    await page.locator('#course').selectOption({label:'Networking Basics'});assert.match(await page.locator('#courseHelp').textContent(),/^Selected: Networking Basics\./);
+    await page.locator('#course').selectOption({label:'Python Essentials 1'});assert.match(await page.locator('#courseHelp').textContent(),/^Selected: Python Essentials 1\./);assert.equal(await page.locator('#courseId').inputValue(),'python-essentials-1');
     await context.unrouteAll({behavior:'wait'});await context.close();
     const plain=await browser.newContext({javaScriptEnabled:false});await prepare(plain);const nojs=await plain.newPage();
     await nojs.goto(base+'/cisco/');assert.equal(await nojs.locator('.cisco-course-card:visible').count(),data.courses.length);
