@@ -48,6 +48,9 @@ jobs:
       - name: Validate platform contract
         run: node scripts/validate-platform-contract.mjs
 
+      - name: Check Cisco catalogue and enrolment journey without sending requests
+        run: node scripts/test-cisco-journey.cjs
+
       - name: Build canonical course catalog
         working-directory: .course-catalog
         run: |
