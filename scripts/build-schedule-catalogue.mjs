@@ -7,7 +7,14 @@ import vm from 'node:vm';
 const root = resolve(import.meta.dirname, '..');
 const read = p => readFileSync(join(root, p), 'utf8');
 const json = p => JSON.parse(read(p));
-const write = (p, value) => { mkdirSync(resolve(root, p, '..'), {recursive:true}); writeFileSync(join(root,p), JSON.stringify(value,null,2)+'\n'); };
+const write = (p, value) => {
+  const output = JSON.stringify(value,null,2)+'\n';
+  if (process.argv.includes('--check')) {
+    if (read(p).replaceAll('\r\n','\n') !== output) throw Error(`Schedule catalogue is stale: ${p}. Run node scripts/build-schedule-catalogue.mjs.`);
+    return;
+  }
+  mkdirSync(resolve(root, p, '..'), {recursive:true}); writeFileSync(join(root,p), output);
+};
 const normal = s => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9+]+/g,' ').trim();
 function array(source, pattern) {
   const match = source.match(pattern);
@@ -44,11 +51,13 @@ vm.runInNewContext(read('assets/course-catalog.generated.js'),sandbox,{timeout:1
 const legacy=sandbox.window.SKUNKWORKS_COURSE_CATALOG_DATA;
 add('website-catalogue',legacy.courses.map(row=>Object.fromEntries(legacy.fields.map((f,i)=>[f,row[i]]))));
 add('website-self-paced',json('self-paced/catalog.json').courses.map(c=>({courseId:c.code,title:c.title,category:c.category,deliveryMode:c.delivery,courseUrl:c.href})));
-const cisco = array(read('cisco/catalogue.js'),/const OFFERINGS = Object.freeze\((\[[\s\S]*?\n\s*\])\);/);
+const cisco = json('data/cisco-courses.json').courses;
 add('cisco-netacad',cisco.map(c=>({courseId:'netacad:'+normal(c.title).replaceAll(' ','-'),title:c.title,vendor:'Cisco',category:c.subject,courseUrl:'/cisco/',platformIds:['cisco-netacad']})));
 const comptia=[...read('comptia/index.html').matchAll(/<h3>(CompTIA[^<]+)<\/h3>/g)].map(m=>m[1]);
 add('comptia-offerings',comptia.map(title=>({courseId:'comptia:'+normal(title).replaceAll(' ','-'),title,vendor:'CompTIA',courseUrl:'/comptia/',contentStatus:'Certification / voucher listing; training scope requires confirmation'})));
-const ibm=array(read('ibm/index.html'),/const courses\s*=\s*(\[[\s\S]*?\n\s*\]);/);
+// The IBM hub now reads its own feed. Preserve the existing three curated
+// schedule entries independently; the full IBM reference feed is added below.
+const ibm=json('data/schedule/ibm-offerings.json').courses;
 add('ibm-offerings',ibm.map(c=>({courseId:'ibm:'+normal(c.title).replaceAll(' ','-'),title:c.title,vendor:'IBM',courseUrl:c.link,deliveryMode:c.duration==='Self-Paced'?'Self-Paced':'',contentStatus:'Partner listing; current availability requires confirmation'})));
 const courses=[], byId=new Map(),byTitle=new Map();
 const ibmFeed=json('data/schedule/ibm-catalogue.json');
@@ -71,6 +80,13 @@ for(const row of rows){
   course.catalogueScope=row.catalogueScope||'academy-listing';
   course.schedulingEligibility=row.schedulingEligibility||'staff-review';
   if(row.partnerMetadata)course.partnerMetadata=row.partnerMetadata;
+}
+// Preserve reviewed publication descriptions that are more precise than the
+// generic source snapshots. Overrides never change identifiers or availability.
+const editorialOverrides=json('data/schedule/editorial-overrides.json');
+for(const course of courses) {
+  const override=editorialOverrides[course.courseId];
+  if(override?.contentStatus) course.contentStatus=override.contentStatus;
 }
 courses.sort((a,b)=>a.title.localeCompare(b.title));
 const payload={schema:'academy-schedule-catalogue/v1',sourceCommit:upstream.commit,counts:{sources:counts,centralCatalogue:main.size,websiteSnapshot:legacy.courses.length,uniqueOfferings:courses.length,additionalToCentral:courses.filter(c=>!c.sources.includes('central-catalogue')).length},courses};
