@@ -37,7 +37,8 @@ for (const c of data.courses) {
   assert.ok(!schema['@graph'][0].offers,'Do not publish unconfirmed prices');
   for (const id of c.next) assert.ok(data.courses.some(n=>n.id===id));
 }
-assert.ok(enrol.includes('https://www.skunkworksacademy.com/enrol/cisco/thank-you/'));
+const nextUrl = enrol.match(/name="_next" value="([^"]+)"/)?.[1];
+assert.equal(nextUrl, 'https://www.skunkworksacademy.com/enrol/cisco/thank-you/');
 assert.ok(!enrol.includes('/course-registration/thank-you.html'));
 assert.match(enrol,/Contact email \*/);
 assert.match(enrol,/third-party email service/);

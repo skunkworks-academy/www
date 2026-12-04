@@ -43,7 +43,7 @@ const server = http.createServer((req,res)=>{
         assert.deepEqual(violations,[],`${route} ${width} ${theme}`);
         await page.screenshot({path:path.join(output,`${route.replace(/\W+/g,'-')}-${width}-${theme}.png`),fullPage:true});
       }
-      assert.deepEqual(errors,[]);await context.close();
+      assert.deepEqual(errors,[]);await context.unrouteAll({behavior:'wait'});await context.close();
     }
     const context=await browser.newContext();await prepare(context);const page=await context.newPage();
     await page.goto(base+'/cisco/?subject=Programming&q=python#catalogue');
@@ -63,11 +63,11 @@ const server = http.createServer((req,res)=>{
     await page.getByRole('button',{name:'Submit Cisco enrolment request'}).click();
     const post=new URLSearchParams((await request).postData());assert.equal(post.get('Course ID'),'python-essentials-1');assert.equal(post.get('Existing Cisco Account'),'No');assert.equal(post.get('_next'),'https://www.skunkworksacademy.com/enrol/cisco/thank-you/');
     await page.goto(base+'/enrol/cisco/?course=%3Cscript%3E');assert.equal(await page.locator('#course').inputValue(),'');assert.match(await page.locator('#courseHelp').textContent(),/not recognised/);
-    await context.close();
+    await context.unrouteAll({behavior:'wait'});await context.close();
     const plain=await browser.newContext({javaScriptEnabled:false});await prepare(plain);const nojs=await plain.newPage();
     await nojs.goto(base+'/cisco/');assert.equal(await nojs.locator('.cisco-course-card:visible').count(),data.courses.length);
     for(const c of data.courses.filter(c=>c.summary)) {const res=await nojs.goto(base+`/cisco/${c.id}/`);assert.equal(res.status(),200);assert.equal(await nojs.locator('h1').textContent(),c.title);}
     await nojs.goto(base+'/enrol/cisco/');assert.equal(await nojs.locator('#course option[data-course-id]').count(),data.courses.length);
-    await plain.close();console.log('Cisco browser checks passed: responsive light/dark, accessibility, filtering, URL reload, prefill, no-account POST (intercepted), invalid ID and no-JavaScript routes.');
-  } finally {await browser.close();server.close();}
+    await plain.unrouteAll({behavior:'wait'});await plain.close();console.log('Cisco browser checks passed: responsive light/dark, accessibility, filtering, URL reload, prefill, no-account POST (intercepted), invalid ID and no-JavaScript routes.');
+  } finally {for(const context of browser.contexts()) await context.unrouteAll({behavior:'ignoreErrors'});await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exit(1);});
