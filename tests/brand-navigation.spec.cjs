@@ -31,7 +31,7 @@ async function verifyLinuxFoundationArtwork(page, testInfo, {path, theme, size, 
   await expect(card).toHaveCount(1);
   const art = card.locator('.swa-partner__art');
   const image = art.locator('img');
-  const artworkSource = '/assets/partners/the-linux-foundation-education.png';
+  const artworkSource = '/assets/partners/lfeducation_white.svg';
   await expect(image).toHaveCount(1);
   await expect(image).toHaveAttribute('src', artworkSource);
   const alt = await image.getAttribute('alt');
@@ -53,7 +53,7 @@ async function verifyLinuxFoundationArtwork(page, testInfo, {path, theme, size, 
   expect(natural.height, 'Linux Foundation artwork decoded height').toBeGreaterThan(0);
   await expect(image).toBeInViewport({ratio: 1});
   await expect(art).toBeInViewport({ratio: 1});
-  await expect(art).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(art).toHaveCSS('background-color', 'rgb(23, 32, 51)');
   await expect(image).toHaveCSS('object-fit', 'contain');
   await expect(image).toHaveCSS('object-position', '50% 50%');
   const geometry = await image.evaluate(element => {
