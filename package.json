@@ -18,7 +18,7 @@
     "audit:theme": "node scripts/audit-theme-governance.mjs",
     "validate:theme": "node scripts/validate-theme-conformance.mjs",
     "validate:learn": "node scripts/validate-learn-section.mjs",
-    "validate:cisco": "node scripts/build-cisco-catalogue.mjs --check && node scripts/validate-cisco-page.mjs",
+    "validate:cisco": "node scripts/build-cisco-catalogue.mjs --check && node scripts/validate-cisco-page.mjs && node --test tests/cisco-generator.test.mjs",
     "validate:partners": "node scripts/validate-partners-page.mjs",
     "validate:course-registration": "node scripts/validate-course-registration.mjs",
     "validate:comptia-analytics": "node scripts/validate-comptia-analytics.mjs",
