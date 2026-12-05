@@ -23,12 +23,10 @@
     },
     "cisco-mobile": {
       "width": 390,
-      "height": 6782,
-      "dhash": "8a008400b0000080",
-      "avgLuma": 234.453125,
-      "sourceWorkflowRun": 44682397770,
-      "sourceHead": "5f36220941795afde9a3b8c92d22a3ee6026dfec",
-      "reviewNote": "Reviewed the full mobile screenshot against the earlier baseline. The current page includes the Networking Academy mark and membership block added since that baseline; the course list and footer are visible without horizontal overflow."
+      "height": 9326,
+      "dhash": "0000000000008000",
+      "avgLuma": 251.234375,
+      "reviewNote": "Reviewed local Chromium screenshots at the exact baseline viewports on 2026-12-04: actionable course cards, learning pathways and responsive filters intentionally change page height. Full content and shared header/footer remain visible without horizontal overflow. Thresholds unchanged."
     },
     "microsoft-mobile": {
       "width": 390,
@@ -161,12 +159,10 @@
     },
     "cisco-desktop": {
       "width": 1440,
-      "height": 4308,
-      "dhash": "0101a0012118d100",
-      "avgLuma": 235.734375,
-      "sourceWorkflowRun": 41294615488,
-      "sourceHead": "02a1e4f67f504984186b6cdbda8c52d438aebbfe",
-      "reviewNote": "Reviewed captured PNG: official NetAcad programme mark and membership content; homepage has six cards in two desktop rows. No clipping or horizontal overflow. Tolerances unchanged."
+      "height": 4921,
+      "dhash": "8525000105011800",
+      "avgLuma": 238.546875,
+      "reviewNote": "Reviewed local Chromium screenshots at the exact baseline viewports on 2026-12-04: actionable course cards, learning pathways and responsive filters intentionally change page height. Full content and shared header/footer remain visible without horizontal overflow. Thresholds unchanged."
     },
     "comptia-mobile": {
       "width": 390,

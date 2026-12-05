@@ -306,7 +306,9 @@ for (const [surface, path] of surfaces) {
         });
         const linuxLogo=page.locator('.swa-partnerships a[href="/partners/#linux-foundation"] img');
         await expect(linuxLogo).toHaveCount(1);
-        await expect(linuxLogo).toHaveAttribute('src','/assets/partners/the-linux-foundation-education.png');
+        await expect(linuxLogo).toHaveAttribute('src','/assets/partners/lfeducation_white.svg');
+        await expect(linuxLogo.locator('..')).toHaveCSS('background-color', 'rgb(23, 32, 51)');
+        await expect(linuxLogo).toHaveCSS('filter', 'none');
         await linuxLogo.evaluate(img=>img.decode());
         expect(await linuxLogo.evaluate(img=>img.naturalWidth),'Linux Foundation logo must decode successfully').toBeGreaterThan(0);
       }

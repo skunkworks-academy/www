@@ -59,11 +59,13 @@ changes. No membership start or expiry date is inferred from the agreement templ
 - GitHub Classroom retired on 28 August 2026; do not present it as an active course
   delivery product: https://docs.github.com/en/education/manage-coursework-with-github-classroom/get-started-with-github-classroom/about-github-classroom
 
-## The Linux Foundation Education (30 November 2026)
+## The Linux Foundation Education (4 December 2026)
 
-- Canonical Academy artwork: `/assets/partners/the-linux-foundation-education.png`.
-- Source supplied by Skunkworks: `skunkworks-academy/linux-foundation/the-linux-foundation-education.png` at commit `b316f298894a0156a3136f18ed056b2930d2a3d1`.
-- Use this image for visual references to The Linux Foundation across Skunkworks Academy. Do not substitute text nameplates, redraw the mark, recolour it, crop it, apply filters, or combine it with the Skunkworks logo.
-- Preserve the existing programme-status wording: use of the official artwork identifies The Linux Foundation Education and does not by itself claim an Authorized Training Partner designation.
-- Production logo use remains subject to documented trademark clearance; the supplied image alone does not establish permission.
-- Local PNG Git blob SHA: `94fa95599f3b92676312a4237372cec3424f6793` (40,723 bytes), matching the artwork recorded in superseded PR #174. Keep the existing local asset rather than reintroducing an external image dependency.
+- Canonical website artwork: `/assets/partners/lfeducation_white.svg` (viewBox `0 0 1000 180`).
+- Supplied raster alternative: `/assets/partners/lfeducation_white.png`.
+- Both files are copied from [skunkworks-academy/the-linux-foundation at 791572606b0b5fc5d9e9eaaf43985923443d5dc0](https://github.com/skunkworks-academy/the-linux-foundation/tree/791572606b0b5fc5d9e9eaaf43985923443d5dc0).
+- SVG source Git blob: `72afdd05207d593408a39d970603bd5263b6f8a9`; PNG source Git blob: `726a221d3e068f74175ff04b907c9053004b7fd7`.
+- Use the SVG for all Academy website placements. The white artwork requires the shared `swa-partner__art--linux-foundation` ink-navy surface in both themes, with `data-swa-contrast="preserve"` to protect the artwork area from automatic theme classification.
+- Preserve the aspect ratio and clear space. Do not redraw, recolour, crop, apply filters, or combine the mark with the Skunkworks logo.
+- The homepage and partners hub are the two current website placements; both use the same local asset. The old `the-linux-foundation-education.png` is retained only for existing external URLs and is no longer used by website markup.
+- Programme-status wording is unchanged: the artwork identifies The Linux Foundation Education and does not itself claim an Authorized Training Partner designation.
