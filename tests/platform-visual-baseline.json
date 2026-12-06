@@ -159,10 +159,12 @@
     },
     "cisco-desktop": {
       "width": 1440,
-      "height": 4921,
-      "dhash": "8525000105011800",
-      "avgLuma": 238.546875,
-      "reviewNote": "Reviewed local Chromium screenshots at the exact baseline viewports on 2026-12-04: actionable course cards, learning pathways and responsive filters intentionally change page height. Full content and shared header/footer remain visible without horizontal overflow. Thresholds unchanged."
+      "height": 4969,
+      "dhash": "a11244a501800000",
+      "avgLuma": 228.109375,
+      "sourceWorkflowRun": 47661549023,
+      "sourceHead": "567e1f89840a5f524e284d1e2f649c59042f3c3e",
+      "reviewNote": "Reviewed the full rendered CI desktop PNG from artifact 15992846911 on 2026-12-06, with detailed catalogue inspection and independent fingerprint recomputation from image pixels. The intentionally released PR #187 course discovery design retains the approved single header, Cisco membership/logo, four goal cards, search/filter controls, 18 of 89 catalogue cards, enrolment actions, delivery sections and footer with no visible clipping. The prior Dec 4 desktop reference was from local Chromium; the measured CI height is 4969px (+48px), luma 228.109375. Refresh only this desktop reference to the reviewed CI image; all other fingerprints and global tolerances remain unchanged."
     },
     "comptia-mobile": {
       "width": 390,
