@@ -363,6 +363,8 @@
     [
       ["Skunkworks Africa", "https://www.skunkworks.africa/"],
       ["Skunkworks Store", "https://store.skunkworks.africa/"],
+      ["Skunkworks Qatar", "https://skunkworksqatar.com/"],
+      ["Qatar Store", "https://store.skunkworksqatar.com/"],
       ["Skunkworks Academy", "https://www.skunkworksacademy.com/"],
       ["Academy Portal", "https://portal.skunkworksacademy.com/"]
     ].forEach(function (item) {

@@ -132,6 +132,17 @@ for (const path of ['/', '/partners/']) {
         await page.goto(origin + path, {waitUntil: 'domcontentloaded'});
         const header = page.locator('.swa-global-nav');
         await expect(header).toBeVisible();
+        const switcher = header.locator(".swa-global-nav__ecosystem");
+        const switcherTrigger = switcher.locator("summary");
+        await switcherTrigger.click();
+        for (const [name, url] of [["Skunkworks Qatar", "https://skunkworksqatar.com/"], ["Qatar Store", "https://store.skunkworksqatar.com/"]]) {
+          const link = switcher.getByRole("link", {name, exact: true});
+          await expect(link).toBeVisible();
+          await expect(link).toHaveAttribute("href", url);
+        }
+        await page.keyboard.press("Escape");
+        await expect(switcher).not.toHaveAttribute("open", "");
+        await expect(switcherTrigger).toBeFocused();
         await expect(header.locator('.swa-global-nav__brand-text')).toHaveText(path === '/' ? 'Home' : 'Partners');
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
         if (path === '/') {
