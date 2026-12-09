@@ -4,103 +4,16 @@
   <meta name="robots" content="noindex, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hands-on Lab - VoIP Phone and SIP Configuration</title>
+    <title>VoIP Phone and SIP Configuration | Skunkworks Academy</title>
   <meta name="color-scheme" content="light dark" data-skunkworks-color-scheme="canonical" />
   <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" data-skunkworks-favicon="canonical" />
   <link rel="shortcut icon" type="image/png" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" data-skunkworks-favicon="canonical" />
   <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" media="(prefers-color-scheme: light)" data-skunkworks-favicon="canonical" />
   <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search-dark.png?v=2026.11.05.2" media="(prefers-color-scheme: dark)" data-skunkworks-favicon="canonical" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://www.skunkworksacademy.com/images/apple-touch-icon.png?v=2026.11.05.2" data-skunkworks-touch-icon="canonical" />
-  <link rel="stylesheet" href="https://github.com/skunkworksza/Courses/blob/01882983f090495a5d0f3549bd04c378aa3a3398/css/main.css">
-    <link rel="stylesheet" href="https://unpkg.com/carbon-components/css/carbon-components.min.css">
-    <style>
-        body {
-            font-family: 'IBM Plex Sans', sans-serif;
-            background-color: #f4f4f4;
-            color: #333;
-            margin: 0;
-            padding: 0;
-        }
-
-        header {
-            background-color: #0f62fe;
-            color: white;
-            padding: 20px 0;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            margin: 0;
-        }
-
-        nav ul {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-        }
-
-        nav ul li {
-            margin: 0 15px;
-        }
-
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        main {
-            max-width: 1200px;
-            margin: 20px auto;
-            padding: 20px;
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        section {
-            margin-bottom: 40px;
-        }
-
-        h2 {
-            color: #0f62fe;
-            margin-bottom: 20px;
-        }
-
-        h3 {
-            color: #333;
-            margin-top: 20px;
-        }
-
-        pre code {
-            background-color: #f4f4f4;
-            display: block;
-            padding: 10px;
-            border-left: 3px solid #0f62fe;
-            overflow-x: auto;
-        }
-
-        footer {
-            background-color: #0f62fe;
-            color: white;
-            text-align: center;
-            padding: 20px 0;
-            margin-top: 20px;
-        }
-
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 2rem;
-            }
-
-            h2 {
-                font-size: 1.5rem;
-            }
-        }
-    </style>
+  
+    
+    
   <script defer src="https://www.skunkworksacademy.com/assets/academy-navigation.js?v=2026.07.04" data-skunkworks-global-nav="v3"></script>
   
   
@@ -117,83 +30,27 @@
                                                                       <link rel="canonical" href="https://www.skunkworksacademy.com/asterisk/voip-phone-and-sip-configuration.html">
                                                                                                                                                                                                                                                                                                                                                                                   <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
   <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2" data-skunkworks-page-contract="runtime"></script>
+
+<style>
+main.ast-lesson{max-width:68rem;margin:0 auto;padding:clamp(1rem,4vw,3rem);color:var(--sk-text-primary);font-family:var(--sk-font-sans)}
+.ast-lesson section{margin-block:2rem}
+.ast-lesson h1{font-size:clamp(2rem,4vw,3.25rem);line-height:1.15}
+.ast-lesson h2{font-size:clamp(1.35rem,3vw,2rem)}
+.ast-lesson p,.ast-lesson li{line-height:1.6}
+.ast-lesson pre{overflow-x:auto;padding:1rem;border:1px solid var(--sk-border-subtle);border-radius:var(--sk-radius-sm);background:var(--sk-layer-02);color:var(--sk-text-primary);font-family:var(--sk-font-mono)}
+.ast-lesson a{text-decoration:underline;text-underline-offset:.18em}
+.ast-lesson a:focus-visible{outline:2px solid var(--sk-focus);outline-offset:3px}
+.ast-lesson .ast-note{padding:1rem;border:1px solid var(--sk-border-strong);border-radius:var(--sk-radius-sm);background:var(--sk-layer-01)}
+.ast-lesson .ast-eyebrow{color:var(--sk-text-secondary);font-weight:600}
+.ast-lesson code{overflow-wrap:anywhere}
+.ast-lesson pre code{overflow-wrap:normal;white-space:pre}
+</style>
 </head>
-<body data-ad-inventory="ineligible">
-    <header>
-        <nav>
-            <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="/training">Training</a></li>
-                <li><a href="/services">Services</a></li>
-                <li><a href="/contact">Contact</a></li>
-            </ul>
-        </nav>
-        <h1>Hands-on Lab - VoIP Phone and SIP Configuration</h1>
-    </header>
-    <main>
-        <section>
-            <h2>Introduction</h2>
-            <p>In this hands-on lab, you will configure a VoIP phone and set up SIP (Session Initiation Protocol) in Asterisk. By the end of this lab, you will be able to:</p>
-            <ul>
-                <li>Configure and register a VoIP phone with Asterisk.</li>
-                <li>Set up SIP settings in Asterisk.</li>
-                <li>Test and troubleshoot VoIP phone and SIP configurations.</li>
-            </ul>
-            <p>This practical exercise will provide you with the skills needed to deploy and manage VoIP phones and SIP configurations using Asterisk.</p>
-        </section>
-
-        <section>
-            <h2>Step-by-Step Instructions</h2>
-
-            <h3>1. Configure VoIP Phone</h3>
-
-            <h4>Access VoIP Phone Web Interface</h4>
-            <p>Connect your VoIP phone to the network. Open a web browser and enter the IP address of the VoIP phone (e.g., <code>http://192.168.1.100</code>).</p>
-
-            <h4>Log In to the VoIP Phone Interface</h4>
-            <p>Enter the default username and password (check the phone's manual for these details).</p>
-
-            <h4>Configure SIP Account on VoIP Phone</h4>
-            <p>Navigate to the SIP settings or Account settings. Enter the following details:</p>
-            <ul>
-                <li>SIP Server: <code>&lt;IP_of_Asterisk_Server&gt;</code></li>
-                <li>Username: <code>1001</code></li>
-                <li>Password: <code>welcome123</code></li>
-            </ul>
-            <p>Save the settings and apply the changes.</p>
-        </section>
-
-        <section>
-            <h3>2. Test VoIP Phone</h3>
-
-            <h4>Make a Call Using the VoIP Phone</h4>
-            <p>Dial <code>1002</code> from the VoIP phone and press <code>Call</code>. Verify that the call is received on the SIP client configured for 1002.</p>
-
-            <h4>Check VoIP Phone Registration</h4>
-            <p>Open Asterisk CLI:</p>
-            <pre><code>sudo asterisk -r</code></pre>
-            <p>Check the SIP registration status:</p>
-            <pre><code>sip show peers</code></pre>
-        </section>
-
-        <section>
-            <h3>3. Troubleshoot SIP Configuration</h3>
-
-            <h4>Verify SIP Settings</h4>
-            <p>Ensure the SIP server address, username, and password are correctly configured on the VoIP phone.</p>
-
-            <h4>Check Network Connectivity</h4>
-            <p>Ensure the VoIP phone is properly connected to the network and can reach the Asterisk server.</p>
-        </section>
-
-        <section>
-            <h2>Conclusion</h2>
-            <p>By following these detailed hands-on labs, you will build a comprehensive understanding of Asterisk, starting from basic installation and configuration to advanced telecommunication solutions. Each lab builds upon the previous one, ensuring a smooth learning curve and avoiding redundancy.</p>
-        </section>
-    </main>
-    <footer>
-        <p>© 2024 Skunkworks. All rights reserved.</p>
-    </footer>
-    <script src="https://unpkg.com/carbon-components/scripts/carbon-components.min.js"></script>
+<body data-ad-inventory="ineligible"><noscript><nav aria-label="Academy fallback navigation"><a href="/">Academy home</a> · <a href="/asterisk/">Asterisk course</a> · <a href="/learn/">Learning</a></nav></noscript>
+<main id="main-content" class="ast-lesson"><p class="ast-eyebrow"><a href="/asterisk/">Mastering Asterisk</a> · AST-102 · Registration</p><h1>VoIP Phone and SIP Configuration</h1>
+<p class="ast-note"><strong>AST-102 draft:</strong> Asterisk 22.12.0 LTS is the candidate baseline; live runtime acceptance is pending. The <a href="https://github.com/skunkworks-academy/labs-guides/tree/main/tracks/asterisk/AST-102">AST-102 learner guide</a> owns installation, configuration, evidence and cleanup. Run only in an instructor-approved isolated sandbox.</p><section><h2>Configure an approved client</h2><p>Use an isolated resettable phone or approved softphone; replace any default device administrator credential before connecting. Registrar: assigned private PBX IP and UDP 5060. Username/auth username: 1000, 1001 or 1002. Password: that endpoint’s unique generated secret. Codec: G.711 mu-law. No real provider, external provisioning or STUN/TURN.</p></section><section><h2>Observe registration and media</h2><pre><code>pjsip show endpoint 1001
+pjsip show aor 1001
+pjsip show contacts</code></pre><p>Verify the contact appears only after authentication. Call a registered synthetic account and confirm bidirectional media. On a fresh unregistered profile, test a wrong password and confirm no contact appears; restore the correct credential.</p></section><section><h2>Troubleshooting and teardown</h2><p>Check the assigned address, transport, auth username, AoR contact and internal context. Never expose public SIP ports to fix registration. See <a href="troubleshooting-common-issues.html">the diagnostic reference</a>. Close clients and revoke credentials after assessment.</p></section>
+</main>
 </body>
 </html>
