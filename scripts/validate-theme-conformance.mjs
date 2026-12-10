@@ -108,6 +108,20 @@ requireText('forms', '@media (forced-colors:active)', 'forced-colours support');
 requireText('forms', 'minmax(0,1fr)', 'the shrinkable mobile layout');
 if (source.forms) {
   const formPage = source.forms;
+  // Keep guided discovery above the full-width intake; avoid a narrow sidebar embed.
+  const guided = formPage.indexOf('id="guided-assessments"');
+  const intake = formPage.indexOf('id="assessment-form"');
+  const operations = formPage.indexOf('class="panel assessment-operations"');
+  if (!(guided >= 0 && guided < intake && intake < operations)) {
+    fail('Forms landing must present guided discovery, full intake and response operations in learner-first order.');
+  }
+  if (!formPage.includes('repeat(4,minmax(0,1fr))') || !formPage.includes('repeat(2,minmax(0,1fr))') ||
+      !formPage.includes('.process { grid-template-columns:minmax(0,1fr); }')) {
+    fail('Forms landing must retain responsive four-, two- and one-column assessment cards.');
+  }
+  if (/<script[^>]*src="[^"]*(?:googletagmanager|adsbygoogle|analytics)/i.test(formPage)) {
+    fail('Forms landing must not introduce analytics or advertising scripts.');
+  }
   if ((formPage.match(/data-skunkworks-global-nav=/g) || []).length !== 1) {
     fail('Forms landing must load exactly one global navigation entry point.');
   }

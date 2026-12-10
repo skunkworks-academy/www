@@ -156,11 +156,11 @@
       font-weight:700; letter-spacing:-.035em; opacity:1 !important;
     }
     #main.career-assessment h1 {
-      font-size:clamp(2.25rem,5vw,4.5rem) !important;
+      font-size:clamp(2.25rem,4.5vw,3.75rem) !important;
       line-height:1.04; margin-bottom:var(--ca-space-6); overflow-wrap:break-word;
     }
     #main.career-assessment h2 {
-      font-size:clamp(1.25rem,2vw,1.65rem) !important;
+      font-size:clamp(1.375rem,2.5vw,2rem) !important;
       line-height:1.25; margin-bottom:var(--ca-space-3);
     }
     #main.career-assessment :where(p,li,.lead,.signal-list span:not(.tick),.status-card span,.assessment-card span) {
@@ -168,7 +168,7 @@
     }
     #main.career-assessment strong { color:var(--ca-text) !important; }
     #main.career-assessment .eyebrow {
-      color:var(--ca-link) !important; margin:0 0 var(--ca-space-4);
+      color:var(--ca-muted) !important; margin:0 0 var(--ca-space-4);
       font-size:.75rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
     }
     #main.career-assessment .lead { font-size:clamp(1rem,1.6vw,1.2rem); max-width:65ch; margin-bottom:0; }
@@ -212,18 +212,30 @@
       font:600 .875rem/1 var(--ca-mono); color:var(--ca-text) !important; background:var(--ca-surface) !important;
     }
     #main.career-assessment .main-content { padding:0; scroll-margin-top:100px; background:var(--ca-bg) !important; }
-    #main.career-assessment .layout { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr); gap:var(--ca-space-6); align-items:start; }
+    #main.career-assessment .layout { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--ca-space-12); align-items:start; }
     #main.career-assessment .panel { background:var(--ca-bg) !important; }
     #main.career-assessment :is(.panel-inner,.form-frame-header,.form-access,.fallback) {
       min-width:0; padding:clamp(16px,3vw,24px); background:var(--ca-bg) !important; color:var(--ca-text) !important;
     }
-    #main.career-assessment .sticky { position:static; }
-    #main.career-assessment .process { display:grid; gap:var(--ca-space-3); margin:var(--ca-space-6) 0 0; }
+    #main.career-assessment :is(#guided-assessments,#assessment-form) { scroll-margin-top:100px; }
+    #main.career-assessment .assessment-options { border-top:1px solid var(--ca-border) !important; padding-top:var(--ca-space-8); min-width:0; }
+    #main.career-assessment .assessment-options > p:not(.eyebrow) { max-width:68ch; }
+    #main.career-assessment .process { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--ca-space-4); margin:var(--ca-space-6) 0 0; }
+    #main.career-assessment .assessment-card__index { font:600 .75rem/1.5 var(--ca-mono); letter-spacing:.08em; color:var(--ca-muted) !important; }
+    #main.career-assessment .hero-card h2 { font-size:1.25rem !important; }
+    #main.career-assessment .hero-card .signal-list strong { display:block; }
+    #main.career-assessment .hero-card .signal-list p { margin:0; }
+    #main.career-assessment .hero-card .signal-list a { color:var(--ca-link) !important; display:inline-block; min-height:44px; padding-block:10px; }
+    #main.career-assessment .assessment-operations { padding:var(--ca-space-6); min-width:0; }
+    #main.career-assessment .assessment-operations summary { display:list-item; min-height:44px; padding-block:var(--ca-space-3); font-weight:600; cursor:pointer; color:var(--ca-text) !important; }
+    #main.career-assessment .assessment-operations summary:focus-visible { outline:3px solid var(--ca-focus) !important; outline-offset:3px; }
+    #main.career-assessment .assessment-operations .signal-list { margin-top:var(--ca-space-4); }
     #main.career-assessment .assessment-card {
-      display:grid; gap:var(--ca-space-2); padding:var(--ca-space-4);
-      text-decoration:none; overflow-wrap:anywhere; transition:background-color var(--ca-duration) var(--ca-ease);
+      display:grid; grid-template-rows:auto auto 1fr auto; gap:var(--ca-space-3); padding:var(--ca-space-6);
+      min-height:44px; text-decoration:none; overflow-wrap:anywhere; transition:background-color var(--ca-duration) var(--ca-ease);
     }
     #main.career-assessment .assessment-card:hover { background:var(--ca-hover) !important; border-color:var(--ca-control-border) !important; }
+    #main.career-assessment .assessment-card strong { font-size:1.125rem; line-height:1.35; }
     #main.career-assessment .assessment-card .assessment-card__cta {
       color:var(--ca-link) !important; font-weight:600; text-decoration:underline; text-underline-offset:.18em;
     }
@@ -234,7 +246,8 @@
     #main.career-assessment .status-card { padding:var(--ca-space-4); overflow-wrap:anywhere; font-size:.875rem; }
     #main.career-assessment .status-card strong { display:block; margin-bottom:var(--ca-space-1); }
     #main.career-assessment .form-frame-wrap { overflow:visible; }
-    #main.career-assessment .form-frame-header { border-radius:var(--ca-radius) var(--ca-radius) 0 0; }
+    #main.career-assessment .form-frame-header { border-radius:var(--ca-radius) var(--ca-radius) 0 0; padding:clamp(24px,4vw,40px); }
+    #main.career-assessment .form-frame-header p:not(.eyebrow) { max-width:72ch; }
     #main.career-assessment .form-frame-header p:last-of-type { margin-bottom:0; }
     #main.career-assessment .form-access {
       background:var(--ca-surface) !important; border-block:1px solid var(--ca-border) !important;
@@ -255,6 +268,9 @@
     }
     #main.career-assessment .fallback { border-top:1px solid var(--ca-border); border-radius:0 0 var(--ca-radius) var(--ca-radius); }
     #main.career-assessment .fallback p { margin:0 0 var(--ca-space-4); }
+    @media (max-width:1100px) {
+      #main.career-assessment .process { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
     @media (max-width:900px) {
       #main.career-assessment :is(.hero,.layout) { grid-template-columns:minmax(0,1fr); }
       #main.career-assessment iframe { height:1020px; }
@@ -264,13 +280,15 @@
       #main.career-assessment .hero { padding:var(--ca-space-8) 0; gap:var(--ca-space-6); }
       #main.career-assessment .btn { width:100%; }
       #main.career-assessment iframe { height:940px; }
-      #main.career-assessment .layout { gap:var(--ca-space-4); }
+      #main.career-assessment .layout { gap:var(--ca-space-8); }
+      #main.career-assessment .process { grid-template-columns:minmax(0,1fr); }
+      #main.career-assessment .assessment-card, #main.career-assessment .assessment-operations { padding:var(--ca-space-4); }
     }
     @media (prefers-reduced-motion:reduce) {
       #main.career-assessment *, #main.career-assessment *::before, #main.career-assessment *::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
     }
     @media (forced-colors:active) {
-      #main.career-assessment a:focus-visible { outline-color:Highlight !important; }
+      #main.career-assessment :is(a,summary):focus-visible { outline-color:Highlight !important; }
       #main.career-assessment :is(.btn,.assessment-card) { border-color:ButtonText !important; }
     }
     @media print {
@@ -296,7 +314,7 @@
     }
   </style>
   <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-forms.css?v=2026.09.07.1" data-skunkworks-forms-style="canonical" />
-  <script defer src="https://www.skunkworksacademy.com/assets/academy-navigation.js?v=2026.09.08.3&rev=2026.09.08.3" data-skunkworks-global-nav="forms-canonical"></script>
+  <script defer src="https://www.skunkworksacademy.com/assets/academy-navigation.js?v=2026.09.08.3&rev=2026.12.06.1" data-skunkworks-global-nav="forms-canonical"></script>
   <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
   <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2" data-skunkworks-page-contract="runtime"></script>
 </head>
@@ -304,80 +322,73 @@
   <main id="main" class="career-assessment" data-swa-contrast="preserve">
     <section class="shell hero" aria-labelledby="career-assessment-title">
       <div>
-        <p class="eyebrow">Forms • Career Pathways • Learner Intake</p>
+        <p class="eyebrow">Academy / Forms / Career pathways</p>
         <h1 id="career-assessment-title">Career Growth and Learning Assessment</h1>
         <p class="lead">
           Complete the assessment to help Skunkworks Academy map your current capability, preferred learning style,
           professional development goals, technology interests and certification pathway.
         </p>
         <div class="actions">
-          <a class="btn primary" href="#assessment-form">Start Assessment</a>
+          <a class="btn primary" href="#assessment-form">Start full assessment</a>
           <a class="btn secondary" href="https://forms.cloud.microsoft/r/QNJTXN6VDF?origin=lprLink" target="_blank" rel="noopener noreferrer">Open in Microsoft Forms</a>
         </div>
       </div>
 
-      <aside class="hero-card" aria-label="Assessment response workflow">
-        <h2>Response workflow</h2>
-        <p>Use the Microsoft Forms assessment to submit your learner onboarding information.</p>
+      <aside class="hero-card" aria-labelledby="assessment-route-title">
+        <p class="eyebrow">Your learning journey</p>
+        <h2 id="assessment-route-title">Choose how to begin.</h2>
         <ul class="signal-list">
-          <li><span class="tick">1</span><span>Responses are submitted through Microsoft Forms.</span></li>
-          <li><span class="tick">2</span><span>Training operations can review and export responses in Excel.</span></li>
-          <li><span class="tick">3</span><span>Power Automate should route a formatted copy to training@skunkworksacademy.com.</span></li>
+          <li><span class="tick" aria-hidden="true">01</span><div><strong>Explore a specific topic</strong><p>Choose one of four focused, AI-guided assessments.</p><a href="#guided-assessments">Explore guided assessments →</a></div></li>
+          <li><span class="tick" aria-hidden="true">02</span><div><strong>Complete your learner intake</strong><p>Use the official Microsoft Form to submit the full assessment.</p><a href="#assessment-form">Go to full assessment →</a></div></li>
         </ul>
       </aside>
     </section>
 
-    <section class="shell main-content" id="assessment-form">
+    <div class="shell main-content">
       <div class="layout">
-        <aside class="panel sticky">
-          <div class="panel-inner">
-            <h2>Assessment coverage</h2>
-            <p>This intake captures the information required to recommend a fit-for-purpose Skunkworks Academy learning path.</p>
+        <section class="assessment-options" id="guided-assessments" aria-labelledby="guided-assessments-title">
+            <p class="eyebrow">01 / Guided discovery</p>
+            <h2 id="guided-assessments-title">Explore your learning needs.</h2>
+            <p>Choose an assessment to focus on one aspect of your professional development. These guided experiences complement the full learner intake below.</p>
             <div class="process" aria-label="Choose an AI-guided assessment">
               <a class="assessment-card" href="/forms/assessments/member-profile/">
+                <span class="assessment-card__index" aria-hidden="true">01</span>
                 <strong>Member profile</strong>
                 <span>Current role, work context, prior learning and the evidence you already have.</span>
                 <span class="assessment-card__cta">Start AI assessment →</span>
               </a>
               <a class="assessment-card" href="/forms/assessments/professional-preferences/">
+                <span class="assessment-card__index" aria-hidden="true">02</span>
                 <strong>Professional preferences</strong>
                 <span>Technology domains, partner alignment, project interests and possible specialisations.</span>
                 <span class="assessment-card__cta">Start AI assessment →</span>
               </a>
               <a class="assessment-card" href="/forms/assessments/career-goals/">
+                <span class="assessment-card__index" aria-hidden="true">03</span>
                 <strong>Career goals</strong>
                 <span>Short-, medium- and long-term outcomes, target roles and evidence of progress.</span>
                 <span class="assessment-card__cta">Start AI assessment →</span>
               </a>
               <a class="assessment-card" href="/forms/assessments/learning-readiness/">
+                <span class="assessment-card__index" aria-hidden="true">04</span>
                 <strong>Learning readiness</strong>
                 <span>Time allocation, preferred learning mode, technical baseline, work style and mentoring needs.</span>
                 <span class="assessment-card__cta">Start AI assessment →</span>
               </a>
             </div>
 
-            <div class="notice">
-              <strong>Operational note</strong>
-              The public page hosts the form. Excel storage and email routing are controlled inside Microsoft 365 using the form response workbook and a Power Automate notification flow.
-            </div>
-          </div>
-        </aside>
+        </section>
 
-        <section class="panel form-frame-wrap" aria-labelledby="form-title">
+        <section class="panel form-frame-wrap" id="assessment-form" aria-labelledby="form-title">
           <div class="form-frame-header">
-            <p class="eyebrow">Microsoft Forms Embed</p>
-            <h2 id="form-title">Complete the full Career Growth and Learning Assessment</h2>
+            <p class="eyebrow">02 / Full learner intake · Microsoft Forms</p>
+            <h2 id="form-title">Complete your full assessment.</h2>
             <p>Use the four AI-guided assessments above for focused discovery, or complete the full Microsoft Form for pathway mapping and training-team follow-up.</p>
-            <div class="meta-grid">
-              <div class="status-card"><strong>Destination</strong><span>training@skunkworksacademy.com</span></div>
-              <div class="status-card"><strong>Reporting</strong><span>Excel response workbook</span></div>
-              <div class="status-card"><strong>Form link</strong><span>QNJTXN6VDF</span></div>
-            </div>
           </div>
 
           <div class="form-access">
             <p><strong>Start here:</strong> Open the official onboarding assessment directly in Microsoft Forms. The embedded view is provided below for convenience.</p>
-            <a class="btn primary" href="https://forms.cloud.microsoft/r/QNJTXN6VDF?origin=lprLink" target="_blank" rel="noopener noreferrer">Complete onboarding assessment ↗</a>
+            <a class="btn primary" href="https://forms.cloud.microsoft/r/QNJTXN6VDF?origin=lprLink" target="_blank" rel="noopener noreferrer">Open full assessment in Microsoft Forms ↗</a>
             <p class="form-status-note">If Microsoft Forms says “not accepting responses”, the form owner must enable <strong>Accept responses</strong> in Microsoft Forms settings. Website styling cannot override this Microsoft 365 restriction.</p>
           </div>
           <iframe loading="lazy" width="640" height="900"
@@ -394,11 +405,26 @@
             <a class="btn primary" href="https://forms.cloud.microsoft/r/QNJTXN6VDF?origin=lprLink" target="_blank" rel="noopener noreferrer">Open Assessment Form</a>
           </div>
         </section>
+        <details class="panel assessment-operations">
+          <summary>How responses are processed</summary>
+          <p>Use Microsoft Forms to submit your learner onboarding information.</p>
+          <ul class="signal-list">
+          <li><span class="tick">1</span><span>Responses are submitted through Microsoft Forms.</span></li>
+          <li><span class="tick">2</span><span>Training operations can review and export responses in Excel.</span></li>
+          <li><span class="tick">3</span><span>Power Automate should route a formatted copy to training@skunkworksacademy.com.</span></li>
+        </ul>
+            <div class="meta-grid">
+              <div class="status-card"><strong>Destination</strong><span>training@skunkworksacademy.com</span></div>
+              <div class="status-card"><strong>Reporting</strong><span>Excel response workbook</span></div>
+              <div class="status-card"><strong>Form link</strong><span>QNJTXN6VDF</span></div>
+            </div>
+            <div class="notice">
+              <strong>Operational note</strong>
+              The public page hosts the form. Excel storage and email routing are controlled inside Microsoft 365 using the form response workbook and a Power Automate notification flow.
+            </div>
+        </details>
       </div>
-
-      <!-- Operational Microsoft 365 setup steps belong in the administrator handbook, not the learner-facing assessment. -->
-
-    </section>
+    </div>
   </main>
 
   <script>
