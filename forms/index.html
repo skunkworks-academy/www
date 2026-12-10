@@ -167,7 +167,7 @@
       font-size:clamp(1.25rem,2vw,1.65rem) !important;
       line-height:1.25; margin-bottom:var(--ca-space-3);
     }
-    #main.career-assessment :is(p,li,.lead,.signal-list span:not(.tick),.status-card span,.assessment-card span) {
+    #main.career-assessment :where(p,li,.lead,.signal-list span:not(.tick),.status-card span,.assessment-card span) {
       color:var(--ca-muted) !important; opacity:1 !important;
     }
     #main.career-assessment strong { color:var(--ca-text) !important; }
@@ -279,20 +279,20 @@
     }
     @media print {
       :root.career-assessment-root {
-      --ca-bg: #ffffff;
-      --ca-surface: #f2f2f2;
-      --ca-layer: #fafafa;
-      --ca-text: #111111;
-      --ca-muted: #595959;
-      --ca-border: #d4d4d4;
-      --ca-control-border: #767676;
-      --ca-action: #111111;
-      --ca-on-action: #ffffff;
-      --ca-hover: #e5e5e5;
-      --ca-focus: #005fcc;
-      --ca-link: #005fcc;
-      --ca-warning: #805600;
-        color-scheme:light;
+      --ca-bg: #ffffff !important;
+      --ca-surface: #f2f2f2 !important;
+      --ca-layer: #fafafa !important;
+      --ca-text: #111111 !important;
+      --ca-muted: #595959 !important;
+      --ca-border: #d4d4d4 !important;
+      --ca-control-border: #767676 !important;
+      --ca-action: #111111 !important;
+      --ca-on-action: #ffffff !important;
+      --ca-hover: #e5e5e5 !important;
+      --ca-focus: #005fcc !important;
+      --ca-link: #005fcc !important;
+      --ca-warning: #805600 !important;
+        color-scheme:light !important;
       }
       #main.career-assessment :is(.hero,.layout) { display:block; }
       #main.career-assessment :is(.hero-card,.panel) { margin-bottom:var(--ca-space-4); }
