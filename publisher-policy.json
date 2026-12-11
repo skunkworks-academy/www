@@ -14,7 +14,13 @@
     "learn/index.html",
     "instructor-led/index.html",
     "self-paced/index.html",
-    "plugins/academy-learning-design/index.html"
+    "plugins/academy-learning-design/index.html",
+    "cisco/index.html",
+    "cisco/ccna-introduction-to-networks/index.html",
+    "cisco/getting-started-with-cisco-packet-tracer/index.html",
+    "cisco/introduction-to-cybersecurity/index.html",
+    "cisco/networking-basics/index.html",
+    "cisco/python-essentials-1/index.html"
   ],
   "adsenseEligiblePages": [
     "index.html",
@@ -24,6 +30,12 @@
     "guides/zero-trust-lab-controls.html"
   ],
   "lastModifiedOverrides": {
-    "plugins/academy-learning-design/index.html": "2026-11-01"
+    "plugins/academy-learning-design/index.html": "2026-11-01",
+    "cisco/index.html": "2026-12-04",
+    "cisco/ccna-introduction-to-networks/index.html": "2026-12-04",
+    "cisco/getting-started-with-cisco-packet-tracer/index.html": "2026-12-04",
+    "cisco/introduction-to-cybersecurity/index.html": "2026-12-04",
+    "cisco/networking-basics/index.html": "2026-12-04",
+    "cisco/python-essentials-1/index.html": "2026-12-04"
   }
 }

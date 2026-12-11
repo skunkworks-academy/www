@@ -4,103 +4,13 @@
   <meta name="robots" content="noindex, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hands-on Lab - Setting Up a Basic VoIP Environment</title>
+    <title>Setting Up a Basic VoIP Environment | Skunkworks Academy</title>
   <meta name="color-scheme" content="light dark" data-skunkworks-color-scheme="canonical" />
   <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" data-skunkworks-favicon="canonical" />
   <link rel="shortcut icon" type="image/png" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" data-skunkworks-favicon="canonical" />
   <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" media="(prefers-color-scheme: light)" data-skunkworks-favicon="canonical" />
   <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search-dark.png?v=2026.11.05.2" media="(prefers-color-scheme: dark)" data-skunkworks-favicon="canonical" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://www.skunkworksacademy.com/images/apple-touch-icon.png?v=2026.11.05.2" data-skunkworks-touch-icon="canonical" />
-  <link rel="stylesheet" href="https://github.com/skunkworksza/Courses/blob/01882983f090495a5d0f3549bd04c378aa3a3398/css/main.css">
-    <link rel="stylesheet" href="https://unpkg.com/carbon-components/css/carbon-components.min.css">
-    <style>
-        body {
-            font-family: 'IBM Plex Sans', sans-serif;
-            background-color: #f4f4f4;
-            color: #333;
-            margin: 0;
-            padding: 0;
-        }
-
-        header {
-            background-color: #0f62fe;
-            color: white;
-            padding: 20px 0;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            margin: 0;
-        }
-
-        nav ul {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-        }
-
-        nav ul li {
-            margin: 0 15px;
-        }
-
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        main {
-            max-width: 1200px;
-            margin: 20px auto;
-            padding: 20px;
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        section {
-            margin-bottom: 40px;
-        }
-
-        h2 {
-            color: #0f62fe;
-            margin-bottom: 20px;
-        }
-
-        h3 {
-            color: #333;
-            margin-top: 20px;
-        }
-
-        pre code {
-            background-color: #f4f4f4;
-            display: block;
-            padding: 10px;
-            border-left: 3px solid #0f62fe;
-            overflow-x: auto;
-        }
-
-        footer {
-            background-color: #0f62fe;
-            color: white;
-            text-align: center;
-            padding: 20px 0;
-            margin-top: 20px;
-        }
-
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 2rem;
-            }
-
-            h2 {
-                font-size: 1.5rem;
-            }
-        }
-    </style>
   <script defer src="https://www.skunkworksacademy.com/assets/academy-navigation.js?v=2026.07.04" data-skunkworks-global-nav="v3"></script>
   
   
@@ -115,126 +25,28 @@
   
   
                                                                       <link rel="canonical" href="https://www.skunkworksacademy.com/asterisk/basic-voip-setup.html">
-                                                                                                                                                                                                                                                                      <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
+                                                                                                                                                                                                                                                                                                                                                                                  <style>
+main.ast-lesson{max-width:68rem;margin:0 auto;padding:clamp(1rem,4vw,3rem);color:var(--sk-text-primary);font-family:var(--sk-font-sans)}
+.ast-lesson section{margin-block:2rem}
+.ast-lesson h1{font-size:clamp(2rem,4vw,3.25rem);line-height:1.15}
+.ast-lesson h2{font-size:clamp(1.35rem,3vw,2rem)}
+.ast-lesson p,.ast-lesson li{line-height:1.6}
+.ast-lesson pre{overflow-x:auto;padding:1rem;border:1px solid var(--sk-border-subtle);border-radius:var(--sk-radius-sm);background:var(--sk-layer-02);color:var(--sk-text-primary);font-family:var(--sk-font-mono)}
+.ast-lesson a{text-decoration:underline;text-underline-offset:.18em}
+.ast-lesson a:focus-visible{outline:2px solid var(--sk-focus);outline-offset:3px}
+.ast-lesson .ast-note{padding:1rem;border:1px solid var(--sk-border-strong);border-radius:var(--sk-radius-sm);background:var(--sk-layer-01)}
+.ast-lesson .ast-eyebrow{color:var(--sk-text-secondary);font-weight:600}
+.ast-lesson code{overflow-wrap:anywhere}
+.ast-lesson pre code{overflow-wrap:normal;white-space:pre}
+</style>
+          <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
   <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2" data-skunkworks-page-contract="runtime"></script>
 </head>
-<body data-ad-inventory="ineligible">
-    <header>
-        <nav>
-            <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="/training">Training</a></li>
-                <li><a href="/services">Services</a></li>
-                <li><a href="/contact">Contact</a></li>
-            </ul>
-        </nav>
-        <h1>Hands-on Lab - Setting Up a Basic VoIP Environment</h1>
-    </header>
-    <main>
-        <section>
-            <h2>Introduction</h2>
-            <p>Setting up a basic VoIP environment is an essential step in understanding how VoIP technology works and how it can be leveraged for modern communication systems. This hands-on lab will guide you through the process of installing and configuring Asterisk, creating SIP accounts, and testing your setup to ensure it operates correctly.</p>
-        </section>
-
-        <section>
-            <h2>Step 1: Installing Asterisk</h2>
-            <h3>Update System Packages</h3>
-            <p>Ensure your system is up to date by running the following commands:</p>
-            <pre><code>sudo apt-get update
-sudo apt-get upgrade</code></pre>
-
-            <h3>Install Dependencies</h3>
-            <p>Install necessary dependencies for Asterisk:</p>
-            <pre><code>sudo apt-get install -y build-essential libncurses5-dev libssl-dev libxml2-dev libsqlite3-dev uuid-dev libjansson-dev libedit-dev</code></pre>
-
-            <h3>Download Asterisk</h3>
-            <p>Download the latest version of Asterisk from the official website:</p>
-            <pre><code>cd /usr/src
-sudo wget http://downloads.asterisk.org/pub/telephony/asterisk/asterisk-18-current.tar.gz
-sudo tar -zxvf asterisk-18-current.tar.gz
-cd asterisk-18.*</code></pre>
-
-            <h3>Compile and Install Asterisk</h3>
-            <p>Compile and install Asterisk using the following commands:</p>
-            <pre><code>sudo ./configure
-sudo make
-sudo make install
-sudo make samples
-sudo make config</code></pre>
-
-            <h3>Start Asterisk</h3>
-            <p>Start the Asterisk service and enable it to start on boot:</p>
-            <pre><code>sudo systemctl start asterisk
-sudo systemctl enable asterisk</code></pre>
-
-            <h3>Verify Installation</h3>
-            <p>Verify that Asterisk is running correctly:</p>
-            <pre><code>sudo asterisk -rvvv</code></pre>
-        </section>
-
-        <section>
-            <h2>Step 2: Configuring Asterisk</h2>
-            <h3>Edit sip.conf</h3>
-            <p>Configure SIP accounts by editing the <code>sip.conf</code> file:</p>
-            <pre><code>sudo nano /etc/asterisk/sip.conf</code></pre>
-            <p>Add the following configuration for two SIP accounts:</p>
-            <pre><code>[general]
-context=default
-bindport=5060
-bindaddr=0.0.0.0
-allow=ulaw
-
-[1001]
-type=friend
-host=dynamic
-secret=welcome1
-context=default
-
-[1002]
-type=friend
-host=dynamic
-secret=welcome2
-context=default</code></pre>
-
-            <h3>Edit extensions.conf</h3>
-            <p>Configure dial plan by editing the <code>extensions.conf</code> file:</p>
-            <pre><code>sudo nano /etc/asterisk/extensions.conf</code></pre>
-            <p>Add the following configuration:</p>
-            <pre><code>[default]
-exten => 1001,1,Dial(SIP/1001)
-exten => 1002,1,Dial(SIP/1002)</code></pre>
-
-            <h3>Reload Asterisk Configuration</h3>
-            <p>Reload the Asterisk configuration to apply the changes:</p>
-            <pre><code>sudo asterisk -rx "reload"</code></pre>
-        </section>
-
-        <section>
-            <h2>Step 3: Testing the VoIP Setup</h2>
-            <h3>Install a SIP Client</h3>
-            <p>Install a SIP client on your computer or mobile device (e.g., Zoiper, X-Lite).</p>
-
-            <h3>Configure SIP Client</h3>
-            <p>Configure the SIP client with the following settings:</p>
-            <ul>
-                <li>Account Name: 1001</li>
-                <li>SIP Server: IP address of your Asterisk server</li>
-                <li>Username: 1001</li>
-                <li>Password: welcome1</li>
-            </ul>
-
-            <h3>Register and Test Call</h3>
-            <p>Register the SIP client and test calling between the two SIP accounts (1001 and 1002) to ensure the setup is functioning correctly.</p>
-        </section>
-
-        <section>
-            <h2>Conclusion</h2>
-            <p>Setting up a basic VoIP environment with Asterisk provides a hands-on understanding of VoIP technology and its practical applications. By following this lab, you have learned how to install and configure Asterisk, create SIP accounts, and test your VoIP setup. This foundational knowledge will be crucial as you move forward with more advanced configurations and implementations using Asterisk.</p>
-        </section>
-    </main>
-    <footer>
-        <p>© 2024 Skunkworks. All rights reserved.</p>
-    </footer>
-    <script src="https://unpkg.com/carbon-components/scripts/carbon-components.min.js"></script>
+<body data-ad-inventory="ineligible"><noscript><nav aria-label="Academy fallback navigation"><a href="/">Academy home</a> · <a href="/asterisk/">Asterisk course</a> · <a href="/learn/">Learning</a></nav></noscript>
+<main id="main-content" class="ast-lesson"><p class="ast-eyebrow"><a href="/asterisk/">Mastering Asterisk</a> · AST-102 · Signalling and media</p><h1>Setting Up a Basic VoIP Environment</h1>
+<p class="ast-note"><strong>AST-102 draft:</strong> Asterisk 22.12.0 LTS is the candidate baseline; live runtime acceptance is pending. The <a href="https://github.com/skunkworks-academy/labs-guides/tree/main/tracks/asterisk/AST-102">AST-102 learner guide</a> owns installation, configuration, evidence and cleanup. Run only in an instructor-approved isolated sandbox.</p><section><h2>Purpose</h2><p>Distinguish SIP signalling from RTP media. This is a companion lesson, not a second installation or assessment. Follow the <a href="installing-asterisk-and-basic-configuration.html">installation lesson</a> and canonical AST-102 guide.</p></section><section><h2>Register synthetic accounts</h2><p>Use the assigned private PBX address, UDP 5060, numeric username 1000/1001/1002 and its unique generated secret. Select G.711 mu-law. Disable external provisioning, proxies and STUN/TURN.</p><pre><code>pjsip show endpoints
+pjsip show contacts
+dialplan show internal</code></pre></section><section><h2>Verify the media path</h2><p>Call 1001 from 1000, 1002 from 1001 and 1000 from 1002. Confirm ringing, answering, audio in both directions and channel clearing. Complete the negative tests for unknown numbers, unavailable contact, invalid authentication and no-answer. Registration alone does not prove media success.</p><pre><code>core show channels</code></pre><p>Use the AST-102 evidence template privately. Stop the PBX and reset the lab.</p></section>
+</main>
 </body>
 </html>

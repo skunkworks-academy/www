@@ -1,10 +1,17 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {filterCourses,dayInZone,requestUrl} from '../assets/schedule-model.mjs';
 import {transformIbmFeed} from '../scripts/import-ibm-schedule-catalogue.mjs';
 const catalogue=JSON.parse(readFileSync(new URL('../data/schedule/catalogue.json',import.meta.url)));
 const defaults={query:'',vendor:'',format:'',from:'',to:'',status:'',timezone:'Africa/Johannesburg',mode:'all'};
+
+test('schedule regenerates from current sources including the shared Cisco catalogue',()=>{
+  execFileSync(process.execPath,['scripts/build-schedule-catalogue.mjs','--check'],{cwd:new URL('..',import.meta.url),stdio:'pipe'});
+  const cisco=JSON.parse(readFileSync(new URL('../data/cisco-courses.json',import.meta.url)));
+  for(const c of cisco.courses) assert.ok(catalogue.courses.some(row=>row.title===c.title&&row.sources.includes('cisco-netacad')),c.title);
+});
 test('every central source course is discoverable, with no fixed catalogue size',()=>{
   const upstream=JSON.parse(readFileSync(new URL('../data/schedule/upstream-catalogue.json',import.meta.url)));
   for(const row of [...upstream.generated,...upstream.published,...upstream.manifest,...upstream.curated])assert.ok(catalogue.courses.some(c=>c.courseId===row.courseId||c.aliases.includes(row.courseId)),row.courseId);

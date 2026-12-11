@@ -17,6 +17,7 @@ const files = {
   shell: 'assets/academy-navigation.js',
   brand: 'assets/academy-brand-theme.css',
   pageContract: 'assets/academy-page-contract.js',
+  forms: 'forms/index.html',
 };
 
 const source = {};
@@ -87,6 +88,45 @@ requireText('shell', 'academy-brand-theme.css', 'the consolidated theme styleshe
 requireText('shell', 'applyIndependentThemeScope()', 'the cross-property theme isolation bootstrap');
 requireText('shell', 'main[data-swa-contrast="preserve"]', 'the independent content contrast signal');
 requireText('pageContract', 'element.closest(\'[data-swa-theme-scope="isolated"]\')', 'the isolated surface-classification guard');
+
+
+// Forms landing: Group monochrome contract and privacy-preserving integration.
+requireText('forms', 'id="career-assessment-group-theme"', 'the scoped Group token snapshot');
+requireText('forms', '--ca-bg: #ffffff;', 'the Group light canvas');
+requireText('forms', '--ca-bg: #111111;', 'the Group dark canvas');
+requireText('forms', '--ca-action: #111111;', 'the Group light action');
+requireText('forms', '--ca-action: #f5f5f5;', 'the Group dark action');
+requireText('forms', ':root.career-assessment-root[data-theme="dark"]', 'explicit dark selection');
+requireText('forms', ':root.career-assessment-root:not([data-theme="light"]):not([data-theme="dark"]):not([data-swa-theme="light"]):not([data-swa-theme="dark"])', 'system fallback that respects explicit light and dark choices');
+requireText('forms', 'data-swa-contrast="preserve"', 'local contrast ownership');
+requireText('forms', 'data-skunkworks-global-nav="forms-canonical"', 'the canonical navigation include');
+requireText('forms', 'data-skunkworks-page-contract="runtime"', 'the shared page contract');
+requireText('forms', 'data-ad-inventory="ineligible"', 'the no-ad form policy');
+requireText('forms', 'content="noindex, follow"', 'the form indexing policy');
+requireText('forms', '@media (prefers-reduced-motion:reduce)', 'reduced-motion support');
+requireText('forms', '@media (forced-colors:active)', 'forced-colours support');
+requireText('forms', 'minmax(0,1fr)', 'the shrinkable mobile layout');
+if (source.forms) {
+  const formPage = source.forms;
+  if ((formPage.match(/data-skunkworks-global-nav=/g) || []).length !== 1) {
+    fail('Forms landing must load exactly one global navigation entry point.');
+  }
+  if (/career-assessment-(contrast-fix|final-overrides|dark-theme-v2)/.test(formPage)) {
+    fail('Forms landing must not reinstate competing legacy theme overrides.');
+  }
+  const formLinks = [...formPage.matchAll(/href="(https:\/\/forms\.cloud\.microsoft\/r\/[^"]+)"/g)].map(match => match[1]);
+  if (formLinks.length !== 3 || new Set(formLinks).size !== 1) {
+    fail('Forms landing must retain consistent Microsoft Forms direct and fallback links.');
+  }
+  if (!/<iframe\b[^>]*\bsrc="https:\/\/forms\.cloud\.microsoft\/Pages\/ResponsePage\.aspx\?[^"]*&embed=true"/i.test(formPage)) {
+    fail('Forms landing must retain the Microsoft-hosted assessment embed.');
+  }
+  for (const route of ['member-profile', 'professional-preferences', 'career-goals', 'learning-readiness']) {
+    if (!formPage.includes('href="/forms/assessments/' + route + '/"')) {
+      fail('Forms landing is missing the ' + route + ' assessment route.');
+    }
+  }
+}
 
 if (failures.length) {
   console.error('Theme conformance validation failed:\n');

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA">
+<html lang="en-ZA" class="career-assessment-root">
 <head>
   <!-- Skunkworks Academy global shell: managed -->
   <meta name="skunkworks:org" content="skunkworks-academy" />
@@ -27,9 +27,6 @@
 
   <link rel="canonical" href="https://www.skunkworksacademy.com/forms/">
 
-  
-  
-
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Skunkworks Academy" />
   <meta property="og:title" content="Career Growth and Learning Assessment | Skunkworks Academy" />
@@ -56,474 +53,259 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  
-
-  <style>
-    :root {
-      --bg: #050505;
-      --panel: #101010;
-      --panel-2: #171717;
-      --text: #f5f5f5;
-      --muted: #a3a3a3;
-      --line: #2a2a2a;
-      --soft-line: rgba(255, 255, 255, 0.12);
-      --accent: #7c3aed;
-      --accent-2: #06b6d4;
-      --green: #22c55e;
-      --warning: #f59e0b;
-      --radius: 24px;
-      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
-      --max: 1180px;
+  <link rel="stylesheet" href="/assets/assessment-chat.css?v=2026.09.08.1" />
+  <style id="career-assessment-group-theme">
+    /* Skunkworks Group semantic tokens v1.0.0, reviewed snapshot.
+       Source: https://github.com/skunkworks-africa/brand/blob/main/tokens.css
+       Blob: 30d32113d811cc7ac52312518290a800fcb239cc
+       Prefix isolates the Group roles from legacy Academy --sk-* aliases.
+       The Academy shell retains ownership of navigation, footer and theme selection. */
+    :root.career-assessment-root {
+      color-scheme: light;
+      --ca-bg: #ffffff;
+      --ca-surface: #f2f2f2;
+      --ca-layer: #fafafa;
+      --ca-text: #111111;
+      --ca-muted: #595959;
+      --ca-border: #d4d4d4;
+      --ca-control-border: #767676;
+      --ca-action: #111111;
+      --ca-on-action: #ffffff;
+      --ca-hover: #e5e5e5;
+      --ca-focus: #005fcc;
+      --ca-link: #005fcc;
+      --ca-warning: #805600;
+      --ca-font: Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --ca-mono: 'Cascadia Code', Consolas, monospace;
+      --ca-space-1: 4px;
+      --ca-space-2: 8px;
+      --ca-space-3: 12px;
+      --ca-space-4: 16px;
+      --ca-space-6: 24px;
+      --ca-space-8: 32px;
+      --ca-space-12: 48px;
+      --ca-space-16: 64px;
+      --ca-radius: 8px;
+      --ca-duration: 160ms;
+      --ca-ease: cubic-bezier(.2,0,.2,1);
     }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: Inter, "IBM Plex Sans", Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      background:
-        radial-gradient(circle at top left, rgba(124, 58, 237, 0.24), transparent 34rem),
-        radial-gradient(circle at top right, rgba(6, 182, 212, 0.2), transparent 30rem),
-        linear-gradient(180deg, #050505 0%, #070707 48%, #f4f7fb 48%, #f4f7fb 100%);
-      color: var(--text);
-      line-height: 1.6;
+    :root.career-assessment-root[data-theme="dark"],
+    :root.career-assessment-root:not([data-theme="light"]):not([data-theme="dark"])[data-swa-theme="dark"] {
+      color-scheme: dark;
+      --ca-bg: #111111;
+      --ca-surface: #202020;
+      --ca-layer: #171717;
+      --ca-text: #f5f5f5;
+      --ca-muted: #b8b8b8;
+      --ca-border: #454545;
+      --ca-control-border: #999999;
+      --ca-action: #f5f5f5;
+      --ca-on-action: #111111;
+      --ca-hover: #303030;
+      --ca-focus: #91caff;
+      --ca-link: #91caff;
+      --ca-warning: #f2cc70;
     }
-
-    a { color: inherit; }
-
-    .shell {
-      width: min(var(--max), calc(100% - 32px));
-      margin: auto;
-    }
-
-    .hero {
-      padding: 76px 0 42px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      margin: 0 0 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: #a5f3fc;
-      font-size: 12px;
-      font-weight: 900;
-    }
-
-    h1,
-    h2,
-    h3,
-    p { margin-top: 0; }
-
-    h1 {
-      margin-bottom: 20px;
-      font-size: clamp(44px, 7.6vw, 88px);
-      line-height: 0.92;
-      letter-spacing: -0.075em;
-    }
-
-    .lead {
-      max-width: 760px;
-      margin-bottom: 0;
-      color: #d8d8d8;
-      font-size: clamp(18px, 2vw, 23px);
-      line-height: 1.45;
-    }
-
-    .actions {
-      margin-top: 28px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      cursor: pointer;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 10px 14px;
-      text-decoration: none;
-      color: var(--muted);
-      font-weight: 800;
-      transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
-    }
-
-    .btn:hover {
-      color: var(--text);
-      border-color: #555;
-      transform: translateY(-1px);
-    }
-
-    .primary {
-      color: #fff !important;
-      border: 0 !important;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 18px 48px rgba(6, 182, 212, 0.2);
-    }
-
-    .secondary {
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .hero-card,
-    .panel,
-    .status-card {
-      border: 1px solid var(--soft-line);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.035));
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .hero-card {
-      padding: 26px;
-    }
-
-    .hero-card h2 {
-      margin-bottom: 12px;
-      font-size: 24px;
-      letter-spacing: -0.035em;
-    }
-
-    .hero-card p { color: var(--muted); }
-
-    .signal-list {
-      display: grid;
-      gap: 12px;
-      margin: 22px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .signal-list li {
-      display: grid;
-      grid-template-columns: 28px 1fr;
-      gap: 12px;
-      color: #d6d6d6;
-      align-items: start;
-    }
-
-    .tick {
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      display: inline-grid;
-      place-items: center;
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
-      font-weight: 900;
-      font-size: 13px;
-    }
-
-    .main-content {
-      padding: 6px 0 84px;
-      color: #111827;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 0.72fr 1.28fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .panel {
-      background: #fff;
-      border-color: #d9e2ef;
-      color: #111827;
-    }
-
-    .panel-inner { padding: 26px; }
-
-    .panel h2 {
-      margin-bottom: 12px;
-      font-size: 26px;
-      line-height: 1.1;
-      letter-spacing: -0.04em;
-    }
-
-    .panel p,
-    .panel li { color: #5b6577; }
-
-    .sticky { position: sticky; top: 100px; }
-
-    .process {
-      display: grid;
-      gap: 14px;
-      margin: 20px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .process li {
-      border: 1px solid #e1e8f3;
-      border-radius: 18px;
-      padding: 16px;
-      background: #f8fafc;
-    }
-
-    .process strong {
-      display: block;
-      margin-bottom: 4px;
-      color: #111827;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    .status-card {
-      padding: 16px;
-      color: #111827;
-      background: #f8fafc;
-      border-color: #e1e8f3;
-      box-shadow: none;
-    }
-
-    .status-card strong {
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .status-card span {
-      color: #64748b;
-      font-size: 0.94rem;
-    }
-
-    .form-frame-wrap {
-      overflow: hidden;
-      border-radius: var(--radius);
-    }
-
-    .form-frame-header {
-      padding: 24px 26px;
-      border-bottom: 1px solid #d9e2ef;
-      background: linear-gradient(135deg, #ffffff, #f7fbff);
-    }
-
-    .form-frame-header p { margin-bottom: 0; }
-
-    iframe {
-      display: block;
-      width: 100%;
-      height: 1180px;
-      border: 0;
-      background: #fff;
-    }
-
-    .fallback {
-      padding: 18px 26px 26px;
-      border-top: 1px solid #d9e2ef;
-      background: #fff;
-    }
-
-    .fallback p {
-      margin: 0 0 14px;
-      color: #5b6577;
-    }
-
-    .notice {
-      margin-top: 24px;
-      padding: 18px;
-      border-radius: 18px;
-      border: 1px solid #fde68a;
-      background: #fffbeb;
-      color: #713f12;
-    }
-
-    .notice strong { display: block; margin-bottom: 4px; }
-
-    .ops {
-      margin-top: 24px;
-    }
-
-    .ops code {
-      word-break: break-word;
-      border-radius: 8px;
-      padding: 2px 6px;
-      background: #eef2ff;
-      color: #3730a3;
-    }
-
-    .footer {
-      padding: 28px 0 36px;
-      color: #68758b;
-      text-align: center;
-    }
-
-    @media (max-width: 920px) {
-      .hero,
-      .layout,
-      .meta-grid { grid-template-columns: 1fr; }
-      .sticky { position: static; }
-      iframe { height: 1020px; }
-    }
-
-    @media (max-width: 700px) {
-      /* CSS Grid's default 1fr min-content size forced the Forms hero
-         beyond the 390px viewport. Keep both columns shrinkable. */
-      .hero, .layout, .meta-grid { grid-template-columns: minmax(0, 1fr); }
-      .hero > *, .layout > *, .meta-grid > * {
-        min-width: 0;
-        max-width: 100%;
-        overflow-wrap: anywhere;
-      }
-      .hero { padding-top: 48px; }
-      .panel-inner,
-      .form-frame-header,
-      .fallback,
-      .hero-card { padding: 22px; }
-      .btn { width: 100%; }
-      iframe { height: 940px; }
-    }
-  </style>
-  <script defer src="https://www.skunkworksacademy.com/assets/academy-navigation.js?v=2026.07.04" data-skunkworks-global-nav="v3"></script>
-  
-  
-    
-  
-    
-  
-    
-  
-    
-  
-  
-  
-                                                                                                                <link rel="stylesheet" href="/assets/assessment-chat.css?v=2026.09.08.1" />
-                                                                                            <!-- Page-local accessibility repairs: load after Academy theme styles. -->
-  <style id="career-assessment-contrast-fix">
-    body[data-ad-inventory="ineligible"] { background:#f7f9fc; color:#15171a; }
-    body[data-ad-inventory="ineligible"] .hero { color:#fff; background:#03033a; border-radius:0 0 24px 24px; padding-inline:clamp(16px,3vw,32px); }
-    body[data-ad-inventory="ineligible"] .hero h1,
-    body[data-ad-inventory="ineligible"] .hero h2,
-    body[data-ad-inventory="ineligible"] .hero .lead,
-    body[data-ad-inventory="ineligible"] .hero .signal-list li { color:#fff; }
-    body[data-ad-inventory="ineligible"] .hero .eyebrow { color:#bed8ff; }
-    body[data-ad-inventory="ineligible"] .hero-card { background:#151735; border:1px solid #536085; box-shadow:none; }
-    body[data-ad-inventory="ineligible"] .hero-card p { color:#e5e7eb; }
-    body[data-ad-inventory="ineligible"] .main-content,
-    body[data-ad-inventory="ineligible"] .main-content .panel,
-    body[data-ad-inventory="ineligible"] .main-content .panel-inner,
-    body[data-ad-inventory="ineligible"] .main-content .form-frame-header,
-    body[data-ad-inventory="ineligible"] .main-content .fallback { color:#15171a; }
-    body[data-ad-inventory="ineligible"] .main-content .panel { background:#fff; border:1px solid #d8dee8; box-shadow:0 8px 30px rgba(3,3,58,.07); }
-    body[data-ad-inventory="ineligible"] .main-content .panel h2,
-    body[data-ad-inventory="ineligible"] .main-content .panel h3,
-    body[data-ad-inventory="ineligible"] .main-content .panel strong,
-    body[data-ad-inventory="ineligible"] .main-content .panel p,
-    body[data-ad-inventory="ineligible"] .main-content .panel li,
-    body[data-ad-inventory="ineligible"] .main-content .panel span { color:#15171a; }
-    body[data-ad-inventory="ineligible"] .main-content .status-card { background:#f1f5f9; border:1px solid #c7d2df; }
-    body[data-ad-inventory="ineligible"] .main-content .status-card span { color:#334155; overflow-wrap:anywhere; }
-    body[data-ad-inventory="ineligible"] .main-content .process li { background:#f7f9fc !important; border-color:#cbd5e1 !important; }
-    body[data-ad-inventory="ineligible"] .main-content .process li strong,
-    body[data-ad-inventory="ineligible"] .main-content .process li span { color:#15171a; }
-    body[data-ad-inventory="ineligible"] .main-content .assessment-card { display:grid; gap:5px; padding:16px; border:1px solid #cbd5e1; border-radius:14px; background:#f7f9fc; color:#15171a; text-decoration:none; }
-    body[data-ad-inventory="ineligible"] .main-content .assessment-card span { color:#334155; }
-    body[data-ad-inventory="ineligible"] .main-content .assessment-card .assessment-card__cta { color:#155bb5; font-weight:700; }
-    body[data-ad-inventory="ineligible"] .main-content .assessment-card:hover { border-color:#1e6bd0; }
-    body[data-ad-inventory="ineligible"] .main-content .notice { background:#fff8e8; border-color:#d4a017; color:#513600; }
-    body[data-ad-inventory="ineligible"] .main-content .notice strong { color:#513600; }
-    body[data-ad-inventory="ineligible"] .main-content .ops code { color:#1e40af; }
-    body[data-ad-inventory="ineligible"] .btn.primary { background:#1e6bd0; color:#fff !important; border:2px solid #1e6bd0 !important; }
-    body[data-ad-inventory="ineligible"] .btn.secondary { color:#fff; border:2px solid #cbd5e1; }
-    body[data-ad-inventory="ineligible"] .main-content .btn { color:#15171a; }
-    body[data-ad-inventory="ineligible"] a:focus-visible { outline:3px solid #f24208; outline-offset:3px; }
-    body[data-ad-inventory="ineligible"] .form-frame-header .eyebrow { color:#155bb5 !important; }
-    body[data-ad-inventory="ineligible"] .form-access { padding:20px 26px; background:#eff6ff; border-block:1px solid #bfdbfe; }
-    body[data-ad-inventory="ineligible"] .form-access p { color:#1e3a5f; margin-bottom:12px; }
-    body[data-ad-inventory="ineligible"] .form-access .btn { width:auto; }
-    body[data-ad-inventory="ineligible"] .form-status-note { border-left:4px solid #b45309; padding:10px 14px; background:#fffbeb; color:#713f12 !important; margin-top:16px; }
-    body[data-ad-inventory="ineligible"] iframe { min-height:900px; background:#fff; }
-    @media(max-width:700px) {
-      body[data-ad-inventory="ineligible"] .hero { padding:32px 18px; }
-      body[data-ad-inventory="ineligible"] .form-access { padding:20px; }
-      body[data-ad-inventory="ineligible"] .form-access .btn { width:100%; }
-      body[data-ad-inventory="ineligible"] iframe { min-height:900px; }
-      body[data-ad-inventory="ineligible"] .main-content { padding-top:24px; }
-    }
-  </style>
-  <style id="career-assessment-final-overrides">
-    /* Override externally loaded legacy Academy surface rules in BOTH theme modes. */
-    html body[data-ad-inventory="ineligible"] #assessment-form,
-    html body[data-ad-inventory="ineligible"] #assessment-form .layout { color:#15171a !important; }
-    html body[data-ad-inventory="ineligible"] #assessment-form .panel,
-    html body[data-ad-inventory="ineligible"] #assessment-form .panel-inner,
-    html body[data-ad-inventory="ineligible"] #assessment-form .form-frame-header,
-    html body[data-ad-inventory="ineligible"] #assessment-form .fallback { background:#fff !important; color:#15171a !important; }
-    html body[data-ad-inventory="ineligible"] #assessment-form .panel h2,
-    html body[data-ad-inventory="ineligible"] #assessment-form .panel h3,
-    html body[data-ad-inventory="ineligible"] #assessment-form .panel p,
-    html body[data-ad-inventory="ineligible"] #assessment-form .panel li,
-    html body[data-ad-inventory="ineligible"] #assessment-form .panel strong,
-    html body[data-ad-inventory="ineligible"] #assessment-form .panel span { color:#15171a !important; opacity:1 !important; }
-    html body[data-ad-inventory="ineligible"] #assessment-form .assessment-card,
-    html body[data-ad-inventory="ineligible"] #assessment-form .status-card { background:#f7f9fc !important; border:1px solid #cbd5e1 !important; color:#15171a !important; }
-    html body[data-ad-inventory="ineligible"] #assessment-form .assessment-card .assessment-card__cta { color:#155bb5 !important; }
-    html body[data-ad-inventory="ineligible"] #assessment-form .form-access { background:#eff6ff !important; }
-    html body[data-ad-inventory="ineligible"] #assessment-form .form-access p { color:#1e3a5f !important; }
-    html body[data-ad-inventory="ineligible"] #assessment-form .form-status-note { color:#713f12 !important; background:#fffbeb !important; }
-    html body[data-ad-inventory="ineligible"] #assessment-form .btn.primary { color:#fff !important; background:#1e6bd0 !important; }
-  </style>
-  <style id="career-assessment-dark-theme-v2">
-    /* This override MUST load after shared Academy styles. */
     @media (prefers-color-scheme: dark) {
-      html body[data-ad-inventory="ineligible"] { background:#05070f !important; color:#f5f7ff !important; }
-      html body[data-ad-inventory="ineligible"] #assessment-form,
-      html body[data-ad-inventory="ineligible"] #assessment-form .layout { background:transparent !important; color:#f5f7ff !important; }
-      html body[data-ad-inventory="ineligible"] #assessment-form .panel,
-      html body[data-ad-inventory="ineligible"] #assessment-form .panel-inner,
-      html body[data-ad-inventory="ineligible"] #assessment-form .form-frame-header,
-      html body[data-ad-inventory="ineligible"] #assessment-form .fallback { background:#151923 !important; border-color:#394253 !important; color:#f5f7ff !important; }
-      html body[data-ad-inventory="ineligible"] #assessment-form .panel h2,
-      html body[data-ad-inventory="ineligible"] #assessment-form .panel h3,
-      html body[data-ad-inventory="ineligible"] #assessment-form .panel strong,
-      html body[data-ad-inventory="ineligible"] #assessment-form .panel p,
-      html body[data-ad-inventory="ineligible"] #assessment-form .panel li,
-      html body[data-ad-inventory="ineligible"] #assessment-form .panel span { color:#f1f5f9 !important; opacity:1 !important; }
-      html body[data-ad-inventory="ineligible"] #assessment-form .assessment-card,
-      html body[data-ad-inventory="ineligible"] #assessment-form .status-card,
-      html body[data-ad-inventory="ineligible"] #assessment-form .process li { background:#222938 !important; border:1px solid #536075 !important; color:#f5f7ff !important; }
-      html body[data-ad-inventory="ineligible"] #assessment-form .assessment-card span,
-      html body[data-ad-inventory="ineligible"] #assessment-form .status-card span { color:#dce5f3 !important; }
-      html body[data-ad-inventory="ineligible"] #assessment-form .assessment-card .assessment-card__cta { color:#8fc1ff !important; }
-      html body[data-ad-inventory="ineligible"] #assessment-form .notice { background:#302719 !important; color:#ffe5ae !important; border-color:#a67c3a !important; }
-      html body[data-ad-inventory="ineligible"] #assessment-form .form-access { background:#182943 !important; border-color:#42618a !important; }
-      html body[data-ad-inventory="ineligible"] #assessment-form .form-access p { color:#e7f0ff !important; }
-      html body[data-ad-inventory="ineligible"] #assessment-form .form-status-note { background:#302719 !important; color:#ffe5ae !important; border-color:#ffbb53 !important; }
-      html body[data-ad-inventory="ineligible"] #assessment-form .form-frame-header .eyebrow { color:#8fc1ff !important; }
-      html body[data-ad-inventory="ineligible"] #assessment-form .btn.primary { background:#1e6bd0 !important; color:#fff !important; }
-      html body[data-ad-inventory="ineligible"] #assessment-form .ops code { background:#222938 !important; color:#bbd7ff !important; }
+      :root.career-assessment-root:not([data-theme="light"]):not([data-theme="dark"]):not([data-swa-theme="light"]):not([data-swa-theme="dark"]) {
+        color-scheme: dark;
+        --ca-bg: #111111;
+        --ca-surface: #202020;
+        --ca-layer: #171717;
+        --ca-text: #f5f5f5;
+        --ca-muted: #b8b8b8;
+        --ca-border: #454545;
+        --ca-control-border: #999999;
+        --ca-action: #f5f5f5;
+        --ca-on-action: #111111;
+        --ca-hover: #303030;
+        --ca-focus: #91caff;
+        --ca-link: #91caff;
+        --ca-warning: #f2cc70;
+      }
     }
-    /* Respect Academy's explicitly selected dark mode when OS preference is light. */
-    html[data-theme="dark"] body[data-ad-inventory="ineligible"] #assessment-form .panel,
-    body[data-theme="dark"][data-ad-inventory="ineligible"] #assessment-form .panel { background:#151923 !important; color:#f5f7ff !important; }
-    html[data-theme="dark"] body[data-ad-inventory="ineligible"] #assessment-form .panel p,
-    html[data-theme="dark"] body[data-ad-inventory="ineligible"] #assessment-form .panel strong,
-    html[data-theme="dark"] body[data-ad-inventory="ineligible"] #assessment-form .panel span { color:#f1f5f9 !important; }
+    /* Explicitly scoped specificity is required because the shared Academy
+       compatibility styles are loaded again by the global shell. */
+    html.career-assessment-root,
+    body#career-assessment-page {
+      background: var(--ca-bg) !important;
+      color: var(--ca-text) !important;
+    }
+    body#career-assessment-page { min-height:100vh; margin:0; padding-inline:0 !important; }
+    #main.career-assessment {
+      box-sizing:border-box; min-width:0; width:100%; max-width:none;
+      margin:0; padding:0 0 var(--ca-space-16);
+      font:400 1rem/1.6 var(--ca-font) !important;
+      background:var(--ca-bg) !important; color:var(--ca-text) !important;
+    }
+    #main.career-assessment *, #main.career-assessment *::before, #main.career-assessment *::after { box-sizing:border-box; }
+    #main.career-assessment .shell {
+      width:min(1200px, calc(100% - clamp(32px, 6vw, 96px)));
+      max-width:1200px; margin-inline:auto; min-width:0;
+    }
+    #main.career-assessment .hero {
+      display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+      gap:clamp(24px,5vw,64px); align-items:center;
+      padding:clamp(32px,7vw,64px) 0 var(--ca-space-12);
+      background:var(--ca-bg) !important; color:var(--ca-text) !important;
+      border-radius:0; box-shadow:none;
+    }
+    #main.career-assessment :is(h1,h2,h3,p) { margin-top:0; }
+    #main.career-assessment :is(h1,h2,h3) {
+      font-family:var(--ca-font) !important; color:var(--ca-text) !important;
+      font-weight:700; letter-spacing:-.035em; opacity:1 !important;
+    }
+    #main.career-assessment h1 {
+      font-size:clamp(2.25rem,5vw,4.5rem) !important;
+      line-height:1.04; margin-bottom:var(--ca-space-6); overflow-wrap:break-word;
+    }
+    #main.career-assessment h2 {
+      font-size:clamp(1.25rem,2vw,1.65rem) !important;
+      line-height:1.25; margin-bottom:var(--ca-space-3);
+    }
+    #main.career-assessment :where(p,li,.lead,.signal-list span:not(.tick),.status-card span,.assessment-card span) {
+      color:var(--ca-muted) !important; opacity:1 !important;
+    }
+    #main.career-assessment strong { color:var(--ca-text) !important; }
+    #main.career-assessment .eyebrow {
+      color:var(--ca-link) !important; margin:0 0 var(--ca-space-4);
+      font-size:.75rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    }
+    #main.career-assessment .lead { font-size:clamp(1rem,1.6vw,1.2rem); max-width:65ch; margin-bottom:0; }
+    #main.career-assessment .actions { display:flex; flex-wrap:wrap; gap:var(--ca-space-3); margin-top:var(--ca-space-6); }
+    #main.career-assessment .btn {
+      display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+      max-width:100%; padding:12px 16px; border:1px solid var(--ca-control-border) !important;
+      border-radius:var(--ca-radius) !important; font:600 .9375rem/1.3 var(--ca-font) !important;
+      text-decoration:none !important; text-align:center; cursor:pointer; white-space:normal;
+      overflow-wrap:anywhere; box-shadow:none !important; transition:background-color var(--ca-duration) var(--ca-ease);
+    }
+    #main.career-assessment .btn.primary {
+      background:var(--ca-action) !important; color:var(--ca-on-action) !important;
+      border-color:var(--ca-action) !important;
+    }
+    #main.career-assessment .btn.secondary {
+      background:var(--ca-bg) !important; color:var(--ca-text) !important;
+    }
+    #main.career-assessment .btn:hover {
+      background:var(--ca-hover) !important; color:var(--ca-text) !important;
+      border-color:var(--ca-control-border) !important; transform:none;
+    }
+    #main.career-assessment a:focus-visible {
+      outline:3px solid var(--ca-focus) !important; outline-offset:3px !important;
+    }
+    #main.career-assessment :is(.hero-card,.panel,.status-card,.assessment-card) {
+      min-width:0; border:1px solid var(--ca-border) !important; border-radius:var(--ca-radius);
+      background:var(--ca-layer) !important; color:var(--ca-text) !important; box-shadow:none !important;
+    }
+    #main.career-assessment .hero-card { padding:clamp(20px,3vw,32px); }
+    #main.career-assessment .hero-card p { margin-bottom:var(--ca-space-4); }
+    #main.career-assessment .signal-list { list-style:none; display:grid; gap:0; padding:0; margin:0; }
+    #main.career-assessment .signal-list li {
+      display:grid; grid-template-columns:32px minmax(0,1fr); align-items:start;
+      gap:var(--ca-space-3); padding:var(--ca-space-4) 0; border-top:1px solid var(--ca-border);
+      overflow-wrap:anywhere;
+    }
+    #main.career-assessment .signal-list li:last-child { padding-bottom:0; }
+    #main.career-assessment .tick {
+      display:grid; place-items:center; width:28px; height:28px; border-radius:var(--ca-radius);
+      font:600 .875rem/1 var(--ca-mono); color:var(--ca-text) !important; background:var(--ca-surface) !important;
+    }
+    #main.career-assessment .main-content { padding:0; scroll-margin-top:100px; background:var(--ca-bg) !important; }
+    #main.career-assessment .layout { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr); gap:var(--ca-space-6); align-items:start; }
+    #main.career-assessment .panel { background:var(--ca-bg) !important; }
+    #main.career-assessment :is(.panel-inner,.form-frame-header,.form-access,.fallback) {
+      min-width:0; padding:clamp(16px,3vw,24px); background:var(--ca-bg) !important; color:var(--ca-text) !important;
+    }
+    #main.career-assessment .sticky { position:static; }
+    #main.career-assessment .process { display:grid; gap:var(--ca-space-3); margin:var(--ca-space-6) 0 0; }
+    #main.career-assessment .assessment-card {
+      display:grid; gap:var(--ca-space-2); padding:var(--ca-space-4);
+      text-decoration:none; overflow-wrap:anywhere; transition:background-color var(--ca-duration) var(--ca-ease);
+    }
+    #main.career-assessment .assessment-card:hover { background:var(--ca-hover) !important; border-color:var(--ca-control-border) !important; }
+    #main.career-assessment .assessment-card .assessment-card__cta {
+      color:var(--ca-link) !important; font-weight:600; text-decoration:underline; text-underline-offset:.18em;
+    }
+    #main.career-assessment .meta-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));
+      gap:var(--ca-space-3); margin-top:var(--ca-space-6);
+    }
+    #main.career-assessment .status-card { padding:var(--ca-space-4); overflow-wrap:anywhere; font-size:.875rem; }
+    #main.career-assessment .status-card strong { display:block; margin-bottom:var(--ca-space-1); }
+    #main.career-assessment .form-frame-wrap { overflow:visible; }
+    #main.career-assessment .form-frame-header { border-radius:var(--ca-radius) var(--ca-radius) 0 0; }
+    #main.career-assessment .form-frame-header p:last-of-type { margin-bottom:0; }
+    #main.career-assessment .form-access {
+      background:var(--ca-surface) !important; border-block:1px solid var(--ca-border) !important;
+    }
+    #main.career-assessment .form-access p { margin:0 0 var(--ca-space-3); }
+    #main.career-assessment :is(.notice,.form-status-note) {
+      margin-top:var(--ca-space-6); padding:var(--ca-space-4); border:1px solid var(--ca-border) !important;
+      border-inline-start:4px solid var(--ca-warning) !important; border-radius:var(--ca-radius);
+      background:var(--ca-layer) !important; color:var(--ca-text) !important; overflow-wrap:anywhere;
+    }
+    #main.career-assessment .notice strong { display:block; margin-bottom:var(--ca-space-1); }
+    #main.career-assessment .form-status-note { margin-bottom:0; font-size:.875rem; }
+    /* Microsoft hosts the assessment document; its own theme and controls are
+       independent of this parent. Keep the existing white iframe canvas. */
+    #main.career-assessment iframe {
+      display:block; width:100%; max-width:100%; height:1180px; min-height:900px;
+      border:0; background:#fff !important; color-scheme:light;
+    }
+    #main.career-assessment .fallback { border-top:1px solid var(--ca-border); border-radius:0 0 var(--ca-radius) var(--ca-radius); }
+    #main.career-assessment .fallback p { margin:0 0 var(--ca-space-4); }
+    @media (max-width:900px) {
+      #main.career-assessment :is(.hero,.layout) { grid-template-columns:minmax(0,1fr); }
+      #main.career-assessment iframe { height:1020px; }
+    }
+    @media (max-width:560px) {
+      #main.career-assessment { padding-bottom:var(--ca-space-12); }
+      #main.career-assessment .hero { padding:var(--ca-space-8) 0; gap:var(--ca-space-6); }
+      #main.career-assessment .btn { width:100%; }
+      #main.career-assessment iframe { height:940px; }
+      #main.career-assessment .layout { gap:var(--ca-space-4); }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      #main.career-assessment *, #main.career-assessment *::before, #main.career-assessment *::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+    }
+    @media (forced-colors:active) {
+      #main.career-assessment a:focus-visible { outline-color:Highlight !important; }
+      #main.career-assessment :is(.btn,.assessment-card) { border-color:ButtonText !important; }
+    }
+    @media print {
+      :root.career-assessment-root {
+      --ca-bg: #ffffff !important;
+      --ca-surface: #f2f2f2 !important;
+      --ca-layer: #fafafa !important;
+      --ca-text: #111111 !important;
+      --ca-muted: #595959 !important;
+      --ca-border: #d4d4d4 !important;
+      --ca-control-border: #767676 !important;
+      --ca-action: #111111 !important;
+      --ca-on-action: #ffffff !important;
+      --ca-hover: #e5e5e5 !important;
+      --ca-focus: #005fcc !important;
+      --ca-link: #005fcc !important;
+      --ca-warning: #805600 !important;
+        color-scheme:light !important;
+      }
+      #main.career-assessment :is(.hero,.layout) { display:block; }
+      #main.career-assessment :is(.hero-card,.panel) { margin-bottom:var(--ca-space-4); }
+      #main.career-assessment iframe { display:none; }
+    }
   </style>
-                                                                                                                                <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-forms.css?v=2026.09.07.1" data-skunkworks-forms-style="canonical" />
+      <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-forms.css?v=2026.09.07.1" data-skunkworks-forms-style="canonical" />
   <script defer src="https://www.skunkworksacademy.com/assets/academy-navigation.js?v=2026.09.08.3&rev=2026.09.08.3" data-skunkworks-global-nav="forms-canonical"></script>
   <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
   <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2" data-skunkworks-page-contract="runtime"></script>
 </head>
-<body data-ad-inventory="ineligible">
-  <main>
-    <section class="shell hero">
+<body id="career-assessment-page" data-ad-inventory="ineligible">
+  <main id="main" class="career-assessment" data-swa-contrast="preserve">
+    <section class="shell hero" aria-labelledby="career-assessment-title">
       <div>
         <p class="eyebrow">Forms • Career Pathways • Learner Intake</p>
-        <h1>Career Growth and Learning Assessment</h1>
+        <h1 id="career-assessment-title">Career Growth and Learning Assessment</h1>
         <p class="lead">
           Complete the assessment to help Skunkworks Academy map your current capability, preferred learning style,
           professional development goals, technology interests and certification pathway.
@@ -583,7 +365,7 @@
 
         <section class="panel form-frame-wrap" aria-labelledby="form-title">
           <div class="form-frame-header">
-            <p class="eyebrow" style="color:#2563eb;margin-bottom:10px;">Microsoft Forms Embed</p>
+            <p class="eyebrow">Microsoft Forms Embed</p>
             <h2 id="form-title">Complete the full Career Growth and Learning Assessment</h2>
             <p>Use the four AI-guided assessments above for focused discovery, or complete the full Microsoft Form for pathway mapping and training-team follow-up.</p>
             <div class="meta-grid">
@@ -615,7 +397,6 @@
       </div>
 
       <!-- Operational Microsoft 365 setup steps belong in the administrator handbook, not the learner-facing assessment. -->
-
 
     </section>
   </main>

@@ -11,6 +11,7 @@ const read = name => fs.readFileSync(new URL('../' + name, import.meta.url), 'ut
 const bootstrap = read('assets/academy-navigation.js');
 const runtime = read('assets/academy-navigation-v11.js');
 const ui = read('assets/skunkworks-ui.js');
+const publicReturn = read('assets/academy-sign-in-return.js');
 const staticThemeTag = read('index.html').match(/<link\b[^>]*data-skunkworks-brand-theme="canonical"[^>]*>/)?.[0];
 assert.ok(staticThemeTag, 'homepage provides the stylesheet before scripts run');
 
@@ -137,4 +138,95 @@ test('Python exercise exceptions are displayed as text, never interpreted as mar
   assert.equal(dom.window.document.querySelector('#output').textContent, 'Error: ' + message);
   assert.equal(dom.window.document.querySelector('#output img'), null);
   assert.equal(dom.window.injected, undefined);
+});
+
+
+// Exercise the real shared loader and UI, not just an isolated link stub.
+// No production opt-in, network calls or identity provider credentials.
+const returnMeta = 'meta[name="swa-public-return-context"][content="enabled"]';
+const returnScript = 'script[data-academy-sign-in-return]';
+const portalRoot = 'https://portal.skunkworksacademy.com/';
+function optInReturn(f) {
+  const meta = f.window.document.createElement('meta');
+  meta.name = 'swa-public-return-context';
+  meta.content = 'enabled';
+  f.window.document.head.appendChild(meta);
+}
+function headerSignIn(f) {
+  const link = f.query('.swa-global-nav__sign-in');
+  assert.ok(link, 'actual Academy header sign-in control exists');
+  return link;
+}
+function focusSignIn(f, link) {
+  link.dispatchEvent(new f.window.Event('focusin', { bubbles: true }));
+}
+
+for (const url of [
+  'https://www.skunkworksacademy.com/',
+  'https://microsoft.skunkworksacademy.com/paths/data/',
+  'https://www.skunkworksacademy.com/courses/example/',
+]) {
+  test('public return is disabled in the actual shared shell: ' + url, t => {
+    const f = fixture(t, url);
+    assert.equal(f.query(returnMeta), null);
+    f.window.eval(bootstrap);
+    f.window.eval(ui);
+    f.window.eval(publicReturn);
+    assert.equal(f.query(returnScript), null);
+    assert.equal(f.window.SKUNKWORKS_ACADEMY_SIGN_IN_RETURN, undefined);
+    const signIn = headerSignIn(f);
+    assert.equal(signIn.href, portalRoot);
+    focusSignIn(f, signIn);
+    assert.equal(signIn.href, portalRoot);
+  });
+}
+
+test('opted-in shared loader loads only one helper and preserves the current approved vendor destination', t => {
+  const url = 'https://microsoft.skunkworksacademy.com/paths/data/?q=cloud#outline';
+  const f = fixture(t, url);
+  optInReturn(f);
+  f.window.eval(bootstrap);
+  f.window.eval(bootstrap);
+  const scripts = f.window.document.querySelectorAll(returnScript);
+  assert.equal(scripts.length, 1);
+  assert.equal(scripts[0].src, 'https://www.skunkworksacademy.com/assets/academy-sign-in-return.js?v=2026.12.01.1');
+  assert.equal(scripts[0].referrerPolicy, 'strict-origin-when-cross-origin');
+  f.window.eval(ui);
+  f.window.eval(publicReturn);
+  const signIn = headerSignIn(f);
+  assert.equal(new URL(signIn.href).origin, new URL(portalRoot).origin);
+  assert.equal(new URL(signIn.href).searchParams.get('returnTo'), url);
+  f.window.history.replaceState(null, '', '/paths/data/?q=security#labs');
+  focusSignIn(f, signIn);
+  assert.equal(new URL(signIn.href).searchParams.get('returnTo'), f.window.location.href);
+  f.window.history.replaceState(null, '', '/paths/data/#/route?state=synthetic-oauth');
+  focusSignIn(f, signIn);
+  assert.equal(signIn.href, portalRoot, 'unsafe context clears the previously valid hint');
+});
+
+test('return-context opt-in does not take over same-origin BFF login or native account actions', t => {
+  const url = 'https://jobs.skunkworksacademy.com/workspace/';
+  const f = fixture(t, url);
+  optInReturn(f);
+  const loginUrl = 'https://jobs.skunkworksacademy.com/auth/login?returnTo=%2Fworkspace%2F';
+  const account = { source: 'property-session', authenticated: false, status: 'anonymous', loginUrl };
+  f.window.SKUNKWORKS_ACADEMY_NAV_ACCOUNT = account;
+  f.window.SKUNKWORKS_ACADEMY_PROPERTY_SESSION = { owns: value => value === account };
+  f.window.eval(ui);
+  f.window.eval(publicReturn);
+  const signIn = headerSignIn(f);
+  focusSignIn(f, signIn);
+  assert.equal(signIn.href, loginUrl, 'the property session consumer owns its local login URL');
+  let calls = 0;
+  f.window.SKUNKWORKS_ACADEMY_NAV_ACCOUNT = { authenticated: true, signOut: () => calls++ };
+  f.window.dispatchEvent(new f.window.Event('skunkworksacademy:account-change'));
+  assert.equal(signIn.textContent, 'Sign out');
+  assert.equal(signIn.getAttribute('role'), 'button');
+  assert.equal(signIn.getAttribute('href'), '#');
+  signIn.click();
+  assert.equal(calls, 1, 'logout remains owned by the original account action');
+  f.window.SKUNKWORKS_ACADEMY_NAV_ACCOUNT = undefined;
+  f.window.dispatchEvent(new f.window.Event('skunkworksacademy:account-change'));
+  focusSignIn(f, signIn);
+  assert.equal(new URL(signIn.href).searchParams.get('returnTo'), url);
 });
