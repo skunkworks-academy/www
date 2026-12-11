@@ -29,10 +29,14 @@
 .cisco-page *, .cisco-page *::before, .cisco-page *::after { box-sizing: border-box; }
 .cisco-page :is(h1, h2, h3, p) { margin-top: 0; }
 .cisco-page a { color: inherit; }
+body.swa-learn-page .cisco-page p a { text-decoration: underline; text-underline-offset: .18em; }
+.cisco-page [hidden] { display: none !important; }
+.cisco-page :is(a, button):focus-visible { outline: 3px solid var(--cisco-accent); outline-offset: 4px; }
+.cisco-page .cisco-button--primary { color: var(--cisco-primary-label); }
 .cisco-shell { margin-inline: auto; width: min(100% - 2rem, var(--swa-content-max, 75rem)); }
 
 .cisco-skip-link {
-  background: var(--cisco-ink);
+  background: #10233d;
   border-radius: .5rem;
   color: #fff;
   left: 1rem;
@@ -91,6 +95,30 @@
 .cisco-course-card__beta { background: var(--cisco-beta-surface); color: var(--cisco-beta-text); }
 .cisco-catalogue__more { display: flex; margin: 1.2rem auto 0; }
 .cisco-catalogue__more[hidden] { display: none; }
+.cisco-pathways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.cisco-pathways a { display: grid; gap: .75rem; padding: 1.25rem; border: 1px solid var(--cisco-line); border-radius: .75rem; background: var(--cisco-surface); text-decoration: none; }
+.cisco-pathways a:hover { border-color: var(--cisco-accent); }
+.cisco-pathways span, .cisco-course-card p { color: var(--cisco-muted); line-height: 1.55; font-size: .92rem; }
+.cisco-card-actions { display: flex; flex-direction: column; gap: .8rem; align-items: flex-start; margin-top: auto; }
+.cisco-card-actions a { color: var(--cisco-accent-deep); font-weight: 700; text-underline-offset: .2em; }
+.cisco-course-card__facts { font-weight: 650; }
+.cisco-page .cisco-course-card { display: flex; flex-direction: column; }
+.cisco-page .cisco-course-card__metadata { margin-top: 0; }
+.cisco-page .cisco-catalogue__controls { grid-template-columns: minmax(0, 1.25fr) minmax(15rem, .75fr) auto; }
+.cisco-detail nav { margin-bottom: 2rem; line-height: 1.6; }
+.cisco-detail h1 { font-size: clamp(2.2rem, 5vw, 4.5rem); max-width: 22ch; line-height: 1.08; overflow-wrap: anywhere; }
+.cisco-detail h2 { font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; }
+.cisco-detail :is(p, li) { line-height: 1.65; }
+.cisco-detail li { margin-bottom: .6rem; }
+.cisco-detail-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem; }
+.cisco-detail-grid section { margin-bottom: 2.75rem; }
+.cisco-detail-panel { padding: 1.5rem; background: var(--cisco-surface); border: 1px solid var(--cisco-line); border-radius: .75rem; }
+.cisco-facts { display: flex; flex-wrap: wrap; gap: 1.75rem; margin-top: 2rem; }
+.cisco-facts dt { color: var(--cisco-muted); font-size: .88rem; }
+.cisco-facts dd { margin: .3rem 0 0; font-weight: 700; }
+.cisco-detail-note, .cisco-source { color: var(--cisco-muted); font-size: .9rem; }
+.cisco-detail-note { margin-top: 1.25rem; max-width: 70ch; }
+.cisco-source { padding-bottom: 3rem; }
 .cisco-catalogue__empty, .cisco-catalogue__fallback { color: var(--cisco-muted); grid-column: 1 / -1; line-height: 1.55; margin: 0; padding: 1.25rem; }
 
 .cisco-delivery { align-items: start; display: grid; gap: clamp(2.25rem, 6vw, 6rem); grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
@@ -114,6 +142,8 @@
 .cisco-trademark { color: var(--cisco-muted); font-size: .75rem; line-height: 1.5; padding-bottom: 2.4rem; }
 
 @media (max-width: 840px) {
+  .cisco-pathways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cisco-detail-grid { grid-template-columns: 1fr; gap: 1rem; }
   .cisco-hero__grid, .cisco-section-heading, .cisco-delivery, .cisco-plan { grid-template-columns: 1fr; }
   .cisco-hero__panel { max-width: 38rem; }
   .cisco-section-heading { gap: .85rem; }
@@ -121,6 +151,8 @@
 }
 
 @media (max-width: 540px) {
+  .cisco-page .cisco-catalogue__controls { grid-template-columns: 1fr; }
+  .cisco-pathways { grid-template-columns: 1fr; }
   .cisco-shell { width: min(100% - 1.25rem, var(--swa-content-max, 75rem)); }
   .cisco-hero { padding-top: 3.35rem; }
   .cisco-catalogue__controls, .cisco-catalogue__results { grid-template-columns: 1fr; }

@@ -4,102 +4,13 @@
   <meta name="robots" content="noindex, follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hands-on Lab - Troubleshooting Common Issues</title>
+    <title>Troubleshooting Common Issues | Skunkworks Academy</title>
   <meta name="color-scheme" content="light dark" data-skunkworks-color-scheme="canonical" />
-  <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search.png" data-skunkworks-favicon="canonical" />
-  <link rel="shortcut icon" type="image/png" href="https://www.skunkworksacademy.com/images/favicon-search.png" data-skunkworks-favicon="canonical" />
-  <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search.png" media="(prefers-color-scheme: light)" data-skunkworks-favicon="canonical" />
-  <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search-dark.png" media="(prefers-color-scheme: dark)" data-skunkworks-favicon="canonical" />
-  <link rel="stylesheet" href="https://github.com/skunkworksza/Courses/blob/01882983f090495a5d0f3549bd04c378aa3a3398/css/main.css">
-    <link rel="stylesheet" href="https://unpkg.com/carbon-components/css/carbon-components.min.css">
-    <style>
-        body {
-            font-family: 'IBM Plex Sans', sans-serif;
-            background-color: #f4f4f4;
-            color: #333;
-            margin: 0;
-            padding: 0;
-        }
-
-        header {
-            background-color: #0f62fe;
-            color: white;
-            padding: 20px 0;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            margin: 0;
-        }
-
-        nav ul {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-        }
-
-        nav ul li {
-            margin: 0 15px;
-        }
-
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        main {
-            max-width: 1200px;
-            margin: 20px auto;
-            padding: 20px;
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        section {
-            margin-bottom: 40px;
-        }
-
-        h2 {
-            color: #0f62fe;
-            margin-bottom: 20px;
-        }
-
-        h3 {
-            color: #333;
-            margin-top: 20px;
-        }
-
-        pre code {
-            background-color: #f4f4f4;
-            display: block;
-            padding: 10px;
-            border-left: 3px solid #0f62fe;
-            overflow-x: auto;
-        }
-
-        footer {
-            background-color: #0f62fe;
-            color: white;
-            text-align: center;
-            padding: 20px 0;
-            margin-top: 20px;
-        }
-
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 2rem;
-            }
-
-            h2 {
-                font-size: 1.5rem;
-            }
-        }
-    </style>
+  <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" data-skunkworks-favicon="canonical" />
+  <link rel="shortcut icon" type="image/png" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" data-skunkworks-favicon="canonical" />
+  <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" media="(prefers-color-scheme: light)" data-skunkworks-favicon="canonical" />
+  <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search-dark.png?v=2026.11.05.2" media="(prefers-color-scheme: dark)" data-skunkworks-favicon="canonical" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://www.skunkworksacademy.com/images/apple-touch-icon.png?v=2026.11.05.2" data-skunkworks-touch-icon="canonical" />
   <script defer src="https://www.skunkworksacademy.com/assets/academy-navigation.js?v=2026.07.04" data-skunkworks-global-nav="v3"></script>
   
   
@@ -114,94 +25,32 @@
   
   
                                                                       <link rel="canonical" href="https://www.skunkworksacademy.com/asterisk/troubleshooting-common-issues.html">
-                                                                                                                                                            <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3" data-skunkworks-brand-theme="canonical" />
-  <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.09.07.1" data-skunkworks-page-contract="runtime"></script>
+                                                                                                                                                                                                                                                                                                                                                                                  <style>
+main.ast-lesson{max-width:68rem;margin:0 auto;padding:clamp(1rem,4vw,3rem);color:var(--sk-text-primary);font-family:var(--sk-font-sans)}
+.ast-lesson section{margin-block:2rem}
+.ast-lesson h1{font-size:clamp(2rem,4vw,3.25rem);line-height:1.15}
+.ast-lesson h2{font-size:clamp(1.35rem,3vw,2rem)}
+.ast-lesson p,.ast-lesson li{line-height:1.6}
+.ast-lesson pre{overflow-x:auto;padding:1rem;border:1px solid var(--sk-border-subtle);border-radius:var(--sk-radius-sm);background:var(--sk-layer-02);color:var(--sk-text-primary);font-family:var(--sk-font-mono)}
+.ast-lesson a{text-decoration:underline;text-underline-offset:.18em}
+.ast-lesson a:focus-visible{outline:2px solid var(--sk-focus);outline-offset:3px}
+.ast-lesson .ast-note{padding:1rem;border:1px solid var(--sk-border-strong);border-radius:var(--sk-radius-sm);background:var(--sk-layer-01)}
+.ast-lesson .ast-eyebrow{color:var(--sk-text-secondary);font-weight:600}
+.ast-lesson code{overflow-wrap:anywhere}
+.ast-lesson pre code{overflow-wrap:normal;white-space:pre}
+</style>
+        <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
+  <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2" data-skunkworks-page-contract="runtime"></script>
 </head>
-<body data-ad-inventory="ineligible">
-    <header>
-        <nav>
-            <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="/training">Training</a></li>
-                <li><a href="/services">Services</a></li>
-                <li><a href="/contact">Contact</a></li>
-            </ul>
-        </nav>
-        <h1>Hands-on Lab - Troubleshooting Common Issues</h1>
-    </header>
-    <main>
-        <section>
-            <h2>Introduction</h2>
-            <p>In this hands-on lab, you will learn how to troubleshoot common issues encountered in Asterisk deployments. By the end of this lab, you will be able to:</p>
-            <ul>
-                <li>Identify common problems in Asterisk setups.</li>
-                <li>Use diagnostic tools and commands to troubleshoot issues.</li>
-                <li>Apply best practices in resolving and preventing common problems.</li>
-            </ul>
-            <p>This practical exercise will equip you with the skills needed to effectively troubleshoot and maintain a reliable Asterisk telecommunication system.</p>
-        </section>
-
-        <section>
-            <h2>Step-by-Step Instructions</h2>
-
-            <h3>1. Common Problems and Solutions</h3>
-
-            <h4>No Audio on Calls</h4>
-            <p>Check Firewall Settings:</p>
-            <pre><code>Ensure that the necessary ports (e.g., 5060 for SIP, 10000-20000 for RTP) are open.</code></pre>
-            <p>Verify NAT Settings:</p>
-            <pre><code>sudo nano /etc/asterisk/sip.conf
-
-Add the following under [general]:
-
-nat=yes
-externip=<Your_Public_IP>
-localnet=192.168.1.0/255.255.255.0</code></pre>
-
-            <h4>Registration Issues</h4>
-            <p>Check SIP Credentials:</p>
-            <pre><code>Ensure the correct username and password are used in the SIP client configuration.</code></pre>
-            <p>Verify Network Connectivity:</p>
-            <pre><code>Ensure the SIP client can reach the Asterisk server.</code></pre>
-        </section>
-
-        <section>
-            <h3>2. Diagnostic Tools and Commands</h3>
-
-            <h4>Asterisk CLI Commands</h4>
-            <p>Check SIP Peers:</p>
-            <pre><code>sip show peers</code></pre>
-            <p>Check Channels:</p>
-            <pre><code>core show channels</code></pre>
-
-            <h4>Log Files</h4>
-            <p>Asterisk Log:</p>
-            <pre><code>sudo tail -f /var/log/asterisk/full</code></pre>
-            <p>System Log:</p>
-            <pre><code>sudo tail -f /var/log/syslog</code></pre>
-        </section>
-
-        <section>
-            <h3>3. Best Practices</h3>
-
-            <h4>Regular Updates</h4>
-            <p>Keep Asterisk and all related packages up to date to avoid known issues.</p>
-
-            <h4>Backup Configurations</h4>
-            <p>Regularly back up configuration files to prevent data loss.</p>
-
-            <h4>Monitor System Performance</h4>
-            <p>Use monitoring tools to track the performance of the Asterisk server and identify issues early.</p>
-        </section>
-
-        <section>
-            <h2>Conclusion</h2>
-            <p>By following these detailed hands-on labs, you will build a comprehensive understanding of Asterisk, starting from basic installation and configuration to advanced telecommunication solutions. Each lab builds upon the previous one, ensuring a smooth learning curve and avoiding redundancy.</p>
-        </section>
-    </main>
-    <footer>
-        <p>© 2024 Skunkworks. All rights reserved.</p>
-    </footer>
-    <script src="https://unpkg.com/carbon-components/scripts/carbon-components.min.js"></script>
+<body data-ad-inventory="ineligible"><noscript><nav aria-label="Academy fallback navigation"><a href="/">Academy home</a> · <a href="/asterisk/">Asterisk course</a> · <a href="/learn/">Learning</a></nav></noscript>
+<main id="main-content" class="ast-lesson"><p class="ast-eyebrow"><a href="/asterisk/">Mastering Asterisk</a> · AST-102 diagnostics · AST-105 reference</p><h1>Troubleshooting Common Issues</h1>
+<p>AST-102 contains an independent fault diagnosis. The more comprehensive AST-105 assessment is planned; this reference is not an additional approved lab.</p><section><h2>Diagnose signalling, routing and media</h2><pre><code>core show version
+module show like chan_pjsip.so
+pjsip show transports
+pjsip show endpoints
+pjsip show contacts
+dialplan show internal
+core show channels</code></pre><p>Check version and modules, matching endpoint/auth/AoR, contact state and context. Compare credentials locally without logging secrets. Registration may succeed when routing fails.</p></section><section><h2>No audio or one-way audio</h2><p>Confirm common ulaw codec, direct_media=no, private routing and assigned RTP UDP 10000–10100 with return/client media rules. Do not open public ports or add public NAT addresses. NAT and TLS/SRTP are separate advanced subjects; consult the <a href="https://docs.asterisk.org/Configuration/Channel-Drivers/SIP/Configuring-res_pjsip/">current PJSIP documentation</a>.</p></section><section><h2>Recovery and evidence</h2><p>Take a known-good sandbox snapshot, make one change, capture before/after observations and retest both the failed case and a positive call. Restart on transport changes and otherwise use targeted reloads. Redact logs; never submit raw SIP traces or credentials. Apply supported security patches after instructor approval.</p></section>
+</main>
 </body>
 </html>

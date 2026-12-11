@@ -1,30 +1,176 @@
 {
   "schemaVersion": 1,
-  "sourceWorkflowRun": 34156115011,
-  "sourceHead": "91d351204bf598ed18e6624e0a58df0c3730c54d",
+  "sourceWorkflowRun": 41289305691,
+  "sourceHead": "85ac72de23a10cb84f86e90f2fb6e4dfa50259d2",
   "maxDHashDistance": 12,
   "maxHeightRatioDelta": 0.08,
   "maxAverageLumaDelta": 18,
   "cases": {
-    "publisher-desktop": {"width":1440,"height":1239,"dhash":"0001010145800000","avgLuma":214.5},
-    "registration-desktop": {"width":1440,"height":3531,"dhash":"0007202131212121","avgLuma":184.1},
-    "cisco-mobile": {"width":390,"height":6516,"dhash":"308000e080800000","avgLuma":235.1},
-    "microsoft-mobile": {"width":390,"height":11575,"dhash":"0180c08030600100","avgLuma":233.7},
-    "registration-mobile": {"width":390,"height":5590,"dhash":"08000000000094a0","avgLuma":210.3},
-    "self-paced-mobile": {"width":390,"height":19576,"dhash":"00008000000000d3","avgLuma":246.7},
-    "home-mobile": {"width":390,"height":6035,"dhash":"84d60020a0000000","avgLuma":175.3},
-    "ibm-desktop": {"width":1440,"height":3489,"dhash":"0049a80001010000","avgLuma":228.6},
-    "learn-desktop": {"width":1440,"height":4592,"dhash":"f8c894c904a20021","avgLuma":198.0},
-    "comptia-desktop": {"width":1440,"height":3436,"dhash":"546aaa5151242000","avgLuma":229.8},
-    "ibm-mobile": {"width":390,"height":6658,"dhash":"304099e10101a800","avgLuma":240.6},
-    "publisher-mobile": {"width":390,"height":2069,"dhash":"0080000024000000","avgLuma":242.3},
-    "forms-mobile": {"width":390,"height":5745,"dhash":"c001010101804000","avgLuma":246.9},
-    "self-paced-desktop": {"width":1440,"height":7383,"dhash":"c08001a501060101","avgLuma":241.4},
-    "forms-desktop": {"width":1440,"height":3346,"dhash":"4001a12181710000","avgLuma":246.3},
-    "learn-mobile": {"width":390,"height":7826,"dhash":"2580000100090900","avgLuma":219.5},
-    "home-desktop": {"width":1440,"height":3497,"dhash":"002b0000c1080000","avgLuma":186.0},
-    "microsoft-desktop": {"width":1440,"height":5636,"dhash":"5001990101010109","avgLuma":210.7},
-    "cisco-desktop": {"width":1440,"height":4216,"dhash":"00060e0101101120","avgLuma":239.2},
-    "comptia-mobile": {"width":390,"height":9529,"dhash":"800101010181c001","avgLuma":219.5}
+    "publisher-desktop": {
+      "width": 1440,
+      "height": 1125,
+      "dhash": "0001010180010000",
+      "avgLuma": 253.90625,
+      "sourceWorkflowRun": 44749756254,
+      "sourceHead": "9e62e6f97b08f6f8ea2b2b1ba491102c1ba0297d",
+      "reviewNote": "Reviewed the full CI screenshot and compared against unchanged main run 44746536673. The compact shared footer intentionally shortens the page and centres smaller social icons and legal links. Main content and navigation remain present without clipping; fingerprint tolerances are unchanged."
+    },
+    "registration-desktop": {
+      "width": 1440,
+      "height": 3531,
+      "dhash": "0007202131212121",
+      "avgLuma": 184.1
+    },
+    "cisco-mobile": {
+      "width": 390,
+      "height": 9326,
+      "dhash": "0000000000008000",
+      "avgLuma": 251.234375,
+      "reviewNote": "Reviewed local Chromium screenshots at the exact baseline viewports on 2026-12-04: actionable course cards, learning pathways and responsive filters intentionally change page height. Full content and shared header/footer remain visible without horizontal overflow. Thresholds unchanged."
+    },
+    "microsoft-mobile": {
+      "width": 390,
+      "height": 11577,
+      "dhash": "0190c00100000100",
+      "avgLuma": 215.171875,
+      "sourceWorkflowRun": 44682397770,
+      "sourceHead": "5f36220941795afde9a3b8c92d22a3ee6026dfec",
+      "reviewNote": "Reviewed the complete mobile screenshot against the earlier baseline. The new light header and the training sections, catalogue and footer render without clipping or horizontal overflow."
+    },
+    "registration-mobile": {
+      "width": 390,
+      "height": 5590,
+      "dhash": "08000000000094a0",
+      "avgLuma": 210.3
+    },
+    "self-paced-mobile": {
+      "width": 390,
+      "height": 21863,
+      "dhash": "4900800000002890",
+      "avgLuma": 236.34375,
+      "sourceWorkflowRun": 43798183126,
+      "sourceHead": "d2572384aab690cb0c9738118691d5d4c4a119f6",
+      "reviewNote": "Reviewed the actual November 16 CI screenshot at native resolution. The catalogue renders 38 legible cards including MB-800-PREP, with the canonical loaded logo/header, search controls, course actions and footer intact. The 506px height increase matches the added course card. No clipping or horizontal overflow was observed. All fingerprint tolerances remain unchanged."
+    },
+    "home-mobile": {
+      "width": 390,
+      "height": 10509,
+      "dhash": "80c0000000004000",
+      "avgLuma": 219.984375,
+      "sourceWorkflowRun": 46644989007,
+      "sourceHead": "761e28fcf10e6d06a65c64fdd7b92f546fa94335",
+      "reviewNote": "Reviewed actual mobile PNG from artifact 15487117003 and compared the full page with the previously approved PNG from run 44749756254, artifact 14633704686. Both screenshot fingerprints independently recomputed from PNG pixels. Intentional refreshed hero retains all four learning links, editorial commitments, shared header, eight partner cards, content sections and footer. Scoped colour correction restores readable hero headings, copy and buttons; rendered contrast and brand-navigation checks remain mandatory. The Linux Foundation artwork is the previously merged local logo. Only this intentional mobile baseline is refreshed; desktop and all other fingerprints and global tolerances are unchanged."
+    },
+    "ibm-desktop": {
+      "width": 1440,
+      "height": 4541,
+      "dhash": "88000000d4000000",
+      "avgLuma": 220.640625,
+      "sourceWorkflowRun": 45549928716,
+      "sourceHead": "288a28ac6dfd76ffaf9b17dbc37a337de6afe3c8",
+      "reviewNote": "Reviewed the full CI screenshot against run 43447211862. The single shared header moves the page content upward by 56px; aligned main-content pixels are identical across rows 160-4199 of the current capture. The catalogue retains 104 matching courses, 400 references, 12 cards and page 1 of 9. The compact footer and page content remain visible without clipping. All fingerprint tolerances are unchanged."
+    },
+    "learn-desktop": {
+      "width": 1440,
+      "height": 4460,
+      "dhash": "9888019090031124",
+      "avgLuma": 211.515625,
+      "sourceWorkflowRun": 45549928716,
+      "sourceHead": "288a28ac6dfd76ffaf9b17dbc37a337de6afe3c8",
+      "reviewNote": "Reviewed the complete CI screenshot against run 44749756254. Removing the approved second navigation row shortens the page by 44px; the aligned hero, five learning-route cards, five vendor cards, capability links, process, FAQs and footer retain their layout. All fingerprint tolerances are unchanged."
+    },
+    "comptia-desktop": {
+      "width": 1440,
+      "height": 3278,
+      "dhash": "4c11aa51a155a020",
+      "avgLuma": 221.765625,
+      "sourceWorkflowRun": 45549928716,
+      "sourceHead": "288a28ac6dfd76ffaf9b17dbc37a337de6afe3c8",
+      "reviewNote": "Reviewed the complete CI screenshot against run 44749756254. Removing the approved second navigation row shortens the page by 44px; the aligned readable heading, 13 certification cards, actions, pricing note and footer retain their layout. All fingerprint tolerances are unchanged."
+    },
+    "ibm-mobile": {
+      "width": 390,
+      "height": 10225,
+      "dhash": "0000000000002000",
+      "avgLuma": 241.15625,
+      "sourceWorkflowRun": 43447211862,
+      "sourceHead": "a6f478f3975889358fabb6f06c84cf6f100ce497",
+      "reviewNote": "Reviewed November 13 CI screenshot; IBM course grid has expanded while canonical page header, search/filters, cards and footer remain usable without horizontal overflow."
+    },
+    "publisher-mobile": {
+      "width": 390,
+      "height": 1665,
+      "dhash": "00948800c8406c00",
+      "avgLuma": 243.296875,
+      "sourceWorkflowRun": 44749756254,
+      "sourceHead": "9e62e6f97b08f6f8ea2b2b1ba491102c1ba0297d",
+      "reviewNote": "Reviewed the full CI screenshot and compared against unchanged main run 44746536673. The compact shared footer intentionally shortens the page and centres smaller social icons and legal links. Main content and navigation remain present without clipping; fingerprint tolerances are unchanged."
+    },
+    "forms-mobile": {
+      "width": 390,
+      "height": 5154,
+      "dhash": "8080412901010108",
+      "avgLuma": 199.328125,
+      "sourceWorkflowRun": 44749756254,
+      "sourceHead": "9e62e6f97b08f6f8ea2b2b1ba491102c1ba0297d",
+      "reviewNote": "Reviewed the full CI screenshot and compared against unchanged main run 44746536673. The compact shared footer intentionally shortens the page and centres smaller social icons and legal links. Main content and navigation remain present without clipping; fingerprint tolerances are unchanged."
+    },
+    "self-paced-desktop": {
+      "width": 1440,
+      "height": 7807,
+      "dhash": "4001118101a5d101",
+      "avgLuma": 243.78125,
+      "sourceWorkflowRun": 45549928716,
+      "sourceHead": "288a28ac6dfd76ffaf9b17dbc37a337de6afe3c8",
+      "reviewNote": "Reviewed the full CI screenshot against run 43444390166, including catalogue and footer details. The current page uses the single shared header and compact footer, and contains 38 course cards including MB-800-PREP compared with the historical baseline of 37. Search filters, course actions, featured links and footer remain legible without clipping. All fingerprint tolerances are unchanged."
+    },
+    "forms-desktop": {
+      "width": 1440,
+      "height": 3161,
+      "dhash": "8080a0a1a1212100",
+      "avgLuma": 213
+    },
+    "learn-mobile": {
+      "width": 390,
+      "height": 7721,
+      "dhash": "1b08881a08400000",
+      "avgLuma": 219.21875,
+      "sourceWorkflowRun": 44749756254,
+      "sourceHead": "9e62e6f97b08f6f8ea2b2b1ba491102c1ba0297d",
+      "reviewNote": "Reviewed the full CI screenshot and compared against unchanged main run 44746536673. The compact shared footer intentionally shortens the page and centres smaller social icons and legal links. Main content and navigation remain present without clipping; fingerprint tolerances are unchanged."
+    },
+    "home-desktop": {
+      "width": 1440,
+      "height": 5648,
+      "dhash": "0280040000080100",
+      "avgLuma": 216.25,
+      "sourceWorkflowRun": 43447211862,
+      "sourceHead": "a6f478f3975889358fabb6f06c84cf6f100ce497",
+      "reviewNote": "Reviewed November 13 desktop/mobile CI screenshot with eight partner/resource cards. Badge images decoded before capture; all partner cards render and no horizontal overflow."
+    },
+    "microsoft-desktop": {
+      "width": 1440,
+      "height": 5522,
+      "dhash": "100111aa01010109",
+      "avgLuma": 209.234375,
+      "sourceWorkflowRun": 44749756254,
+      "sourceHead": "9e62e6f97b08f6f8ea2b2b1ba491102c1ba0297d",
+      "reviewNote": "Reviewed the full CI screenshot and compared against unchanged main run 44746536673. The compact shared footer intentionally shortens the page and centres smaller social icons and legal links. Main content and navigation remain present without clipping; fingerprint tolerances are unchanged."
+    },
+    "cisco-desktop": {
+      "width": 1440,
+      "height": 4969,
+      "dhash": "a11244a501800000",
+      "avgLuma": 228.109375,
+      "sourceWorkflowRun": 47661549023,
+      "sourceHead": "567e1f89840a5f524e284d1e2f649c59042f3c3e",
+      "reviewNote": "Reviewed the full rendered CI desktop PNG from artifact 15992846911 on 2026-12-06, with detailed catalogue inspection and independent fingerprint recomputation from image pixels. The intentionally released PR #187 course discovery design retains the approved single header, Cisco membership/logo, four goal cards, search/filter controls, 18 of 89 catalogue cards, enrolment actions, delivery sections and footer with no visible clipping. The prior Dec 4 desktop reference was from local Chromium; the measured CI height is 4969px (+48px), luma 228.109375. Refresh only this desktop reference to the reviewed CI image; all other fingerprints and global tolerances remain unchanged."
+    },
+    "comptia-mobile": {
+      "width": 390,
+      "height": 9529,
+      "dhash": "800101010181c001",
+      "avgLuma": 219.5
+    }
   }
 }
