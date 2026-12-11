@@ -27,13 +27,10 @@ before changing dates or tiers; update both the homepage and Partners page.
 - Public verification: https://www.netacad.com/academy-locator — search By Name
   for `Skunkworks`. Cisco returns Skunkworks Academy in South Africa and links to
   https://www.skunkworksacademy.com/ (checked 1 November 2026).
-- `cisco-networking-academy.svg` is the unmodified horizontal artwork selected by
-  Skunkworks on 1 November 2026.
-- Source: https://commons.wikimedia.org/wiki/File:Cisco_Networking_Academy.svg
-- Original SVG: https://upload.wikimedia.org/wikipedia/commons/5/57/Cisco_Networking_Academy.svg
-- Credit: Cisco Networking Academy, Public domain, via Wikimedia Commons.
-- Copyright classification: Wikimedia Commons PD-textlogo; trademark rights remain applicable.
-- SHA-256: `cc9ba4145f850444b4a82452eb43ec4656c7acd07447e4dce8cbc4455a195d9d`.
+- `cisco-networking-academy.svg` is the unmodified official programme artwork
+  downloaded from https://www.netacad.com/sfa-assets/images/svg/logoNetAcad_Vertical.svg,
+  the logo displayed by Cisco's own Networking Academy site.
+- SHA-256: `2340ff3227e7a309abdf1f74fab92425d7288e66bf68cb9d08783469ee70da57`.
 - Display the logo proportionally on white with clear space. Do not redraw,
   recolour, filter, crop, or combine it with the Skunkworks mark. Keep Skunkworks
   as the site identity and the programme mark within the relevant content.
@@ -44,28 +41,3 @@ before changing dates or tiers; update both the homepage and Partners page.
 
 Review the directory listing and current programme brand resources before future
 changes. No membership start or expiry date is inferred from the agreement template.
-
-## GitHub (13 November 2026)
-
-- The existing `/partners/images/gh-logo.png` file is reused from the Academy's
-  pre-existing GitHub information page. It is a referential GitHub logo, not
-  a badge indicating a formal education or training partner designation.
-- Official logo / branding guidance: https://brand.github.com/foundations/logo
-- Official learning references: https://github.com/education,
-  https://github.com/education/teachers/toolbox, https://learn.github.com/certifications.
-- Prior permission may be required for logo use under GitHub's trademark guidelines.
-  Confirm the asset's source, version and appropriate rights before a production
-  marketing rollout; no new partnership mark is created here.
-- GitHub Classroom retired on 28 August 2026; do not present it as an active course
-  delivery product: https://docs.github.com/en/education/manage-coursework-with-github-classroom/get-started-with-github-classroom/about-github-classroom
-
-## The Linux Foundation Education (4 December 2026)
-
-- Canonical website artwork: `/assets/partners/lfeducation_white.svg` (viewBox `0 0 1000 180`).
-- Supplied raster alternative: `/assets/partners/lfeducation_white.png`.
-- Both files are copied from [skunkworks-academy/the-linux-foundation at 791572606b0b5fc5d9e9eaaf43985923443d5dc0](https://github.com/skunkworks-academy/the-linux-foundation/tree/791572606b0b5fc5d9e9eaaf43985923443d5dc0).
-- SVG source Git blob: `72afdd05207d593408a39d970603bd5263b6f8a9`; PNG source Git blob: `726a221d3e068f74175ff04b907c9053004b7fd7`.
-- Use the SVG for all Academy website placements. The white artwork requires the shared `swa-partner__art--linux-foundation` ink-navy surface in both themes, with `data-swa-contrast="preserve"` to protect the artwork area from automatic theme classification.
-- Preserve the aspect ratio and clear space. Do not redraw, recolour, crop, apply filters, or combine the mark with the Skunkworks logo.
-- The homepage and partners hub are the two current website placements; both use the same local asset. The old `the-linux-foundation-education.png` is retained only for existing external URLs and is no longer used by website markup.
-- Programme-status wording is unchanged: the artwork identifies The Linux Foundation Education and does not itself claim an Authorized Training Partner designation.
