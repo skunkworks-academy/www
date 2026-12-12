@@ -17,9 +17,12 @@
     },
     "registration-desktop": {
       "width": 1440,
-      "height": 3531,
-      "dhash": "0007202131212121",
-      "avgLuma": 184.1
+      "height": 3231,
+      "dhash": "004f21812121210a",
+      "avgLuma": 196.65625,
+      "sourceWorkflowRun": 48978801699,
+      "sourceHead": "8b12c4b24837f8e19b72625ca9ca1bcda831cf90",
+      "reviewNote": "Reviewed the complete desktop CI screenshot from artifact 16618234037. The shorter page is intentional: the extra skip link and repeated copyright are removed, the hero and form spacing is tighter, and the footer remains intact. Hero copy and actions now have readable contrast; all fields and the submission control remain visible. Global fingerprint tolerances are unchanged."
     },
     "cisco-mobile": {
       "width": 390,
@@ -39,9 +42,12 @@
     },
     "registration-mobile": {
       "width": 390,
-      "height": 5590,
-      "dhash": "08000000000094a0",
-      "avgLuma": 210.3
+      "height": 5272,
+      "dhash": "0000600000000000",
+      "avgLuma": 221.015625,
+      "sourceWorkflowRun": 48978801699,
+      "sourceHead": "8b12c4b24837f8e19b72625ca9ca1bcda831cf90",
+      "reviewNote": "Reviewed the complete mobile CI screenshot from artifact 16618234037. The hero, training formats, support panel, every registration field, consent controls and shared footer remain legible in one column with no horizontal overflow. Updated the registration fingerprint to track this intended styling; global tolerances are unchanged."
     },
     "self-paced-mobile": {
       "width": 390,
