@@ -18,7 +18,7 @@
     "audit:theme": "node scripts/audit-theme-governance.mjs",
     "validate:theme": "node scripts/validate-theme-conformance.mjs",
     "validate:learn": "node scripts/validate-learn-section.mjs",
-    "validate:cisco": "node scripts/validate-cisco-page.mjs",
+    "validate:cisco": "node scripts/build-cisco-catalogue.mjs --check && node scripts/validate-cisco-page.mjs && node --test tests/cisco-generator.test.mjs",
     "validate:partners": "node scripts/validate-partners-page.mjs",
     "validate:course-registration": "node scripts/validate-course-registration.mjs",
     "validate:comptia-analytics": "node scripts/validate-comptia-analytics.mjs",
@@ -35,7 +35,8 @@
     "validate:schedule": "node --test tests/schedule.test.mjs",
     "validate:faculty-members": "node --test tests/faculty-members.test.mjs",
     "validate:sign-in-return": "node --check assets/academy-sign-in-return.js && node --test tests/academy-sign-in-return.test.mjs",
-    "validate:homepage-hero": "node --test tests/homepage-hero.test.mjs"
+    "validate:homepage-hero": "node --test tests/homepage-hero.test.mjs",
+    "cisco:generate": "node scripts/build-cisco-catalogue.mjs"
   },
   "dependencies": {
     "cheerio": "^1.0.0-rc.12"

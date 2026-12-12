@@ -16,5 +16,5 @@ test('homepage hero preserves current learning routes and editorial commitments'
     assert.ok(hero.includes(text),'Lost editorial commitment: '+text);
   }
   assert.ok(hero.includes('<summary>Editorial quality commitments</summary>'));
-  assert.ok(html.includes('/assets/partners/the-linux-foundation-education.png'));
+  assert.ok(html.includes('/assets/partners/lfeducation_white.svg'));
 });

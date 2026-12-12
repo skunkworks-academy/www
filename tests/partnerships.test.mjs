@@ -7,7 +7,7 @@ const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const partners = readFileSync(new URL('../partners/index.html', import.meta.url), 'utf8');
 const styles = readFileSync(new URL('../assets/academy-partnerships.css', import.meta.url), 'utf8');
 
-test('homepage contains all eight featured learning and partner cards and routes to their partnership detail cards', () => {
+test('homepage contains all six featured partners and routes to their partnership detail cards', () => {
   const section = home.match(/<ul class="swa-partnerships__grid">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(section, 'homepage partnership grid exists');
   for (const [name, anchor] of [
@@ -17,14 +17,12 @@ test('homepage contains all eight featured learning and partner cards and routes
     ['Red Hat', 'red-hat'],
     ['CompTIA', 'comptia'],
     ['Cisco Networking Academy', 'cisco-netacad'],
-    ['Linux Foundation', 'linux-foundation'],
-    ['GitHub', 'github'],
   ]) {
     assert.match(section, new RegExp('href="/partners/#' + anchor + '"'), name + ' links to partner details');
     assert.match(section, new RegExp('<h3>' + name + '</h3>'), name + ' is prominently named');
     assert.match(partners, new RegExp('id="' + anchor + '"'), name + ' detail target exists');
   }
-  assert.equal((section.match(/class="swa-partner swa-partner--summary"/g) || []).length, 8);
+  assert.equal((section.match(/class="swa-partner swa-partner--summary"/g) || []).length, 6);
 });
 
 test('Microsoft designation, badge and official directory link agree with the Partners page', () => {
@@ -35,7 +33,7 @@ test('Microsoft designation, badge and official directory link agree with the Pa
   assert.match(partners, /https:\/\/learn\.microsoft\.com\/en-us\/training\/educator-center\/programs\/global-training-partner\/find-global-training-partner/);
 });
 
-test('partner grid retains desktop and tablet/mobile breakpoints for eight cards', () => {
+test('partner grid fits six cards in two desktop rows and retains tablet/mobile breakpoints', () => {
   assert.match(styles, /grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/);
   assert.match(styles, /@media\s*\(max-width:\s*1000px\)[\s\S]*?repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(styles, /@media\s*\(max-width:\s*580px\)[\s\S]*?minmax\(0, 1fr\)/);
@@ -88,7 +86,7 @@ test('Sage and PECB are external learning resources without unverified Academy a
 test('Linux Foundation artwork is scoped to its actual card on both surfaces', () => {
   validateLinuxFoundationCard(home, 'homepage');
   validateLinuxFoundationCard(partners, 'partners page');
-  const logo = '/assets/partners/the-linux-foundation-education.png';
+  const logo = '/assets/partners/lfeducation_white.svg';
   const correct = '<img src="' + logo + '" alt="Linux Foundation Education">';
   const wrap = content => '<article id="linux-foundation">' + content + '</article>';
   assert.throws(() => validateLinuxFoundationCard(correct + wrap('<img src="/wrong.png" alt="Wrong">'), 'partners page'));
@@ -106,7 +104,7 @@ test('Linux Foundation artwork is scoped to its actual card on both surfaces', (
 
 test('Linux Foundation official resource links match the approved destinations inside the actual card', () => {
   validateLinuxFoundationResourceLinks(partners);
-  const valid="<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>";
+  const valid="<article id=\"linux-foundation\"><img src=\"/assets/partners/lfeducation_white.svg\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>";
   validateLinuxFoundationResourceLinks(valid);
-  for(const invalid of ["<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org.example.invalid/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"http://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/?redirect=x\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/#extra\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/the-linux-foundation-education.png\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a><a href=\"https://example.invalid/\">Unexpected</a></article>"]) assert.throws(()=>validateLinuxFoundationResourceLinks(invalid));
+  for(const invalid of ["<article id=\"linux-foundation\"><img src=\"/assets/partners/lfeducation_white.svg\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org.example.invalid/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/lfeducation_white.svg\" alt=\"Linux Foundation Education\"><a href=\"http://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/lfeducation_white.svg\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/?redirect=x\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/lfeducation_white.svg\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/#extra\">Certs</a></article>","<article id=\"linux-foundation\"><img src=\"/assets/partners/lfeducation_white.svg\" alt=\"Linux Foundation Education\"><a href=\"https://training.linuxfoundation.org/learning-paths/\">Paths</a><a href=\"https://training.linuxfoundation.org/certification-catalog/\">Certs</a><a href=\"https://example.invalid/\">Unexpected</a></article>"]) assert.throws(()=>validateLinuxFoundationResourceLinks(invalid));
 });

@@ -24,6 +24,104 @@ async function contrast(page, foreground, background) {
   }, [foreground, background]);
 }
 
+async function verifyLinuxFoundationArtwork(page, testInfo, {path, theme, size, viewport}) {
+  const card = page.locator(path === '/'
+    ? '.swa-partnerships a[href="/partners/#linux-foundation"]'
+    : 'article#linux-foundation');
+  await expect(card).toHaveCount(1);
+  const art = card.locator('.swa-partner__art');
+  const image = art.locator('img');
+  const artworkSource = '/assets/partners/lfeducation_white.svg';
+  await expect(image).toHaveCount(1);
+  await expect(image).toHaveAttribute('src', artworkSource);
+  const alt = await image.getAttribute('alt');
+  expect(alt, 'Artwork alternative text identifies The Linux Foundation').toMatch(/\bLinux Foundation\b/);
+  expect(alt.trim().length, 'Brand alternative text remains under 100 characters').toBeLessThan(100);
+  // Exercise native lazy loading on both actual cards, including the directory.
+  await image.scrollIntoViewIfNeeded();
+  await expect(image).toBeVisible();
+  await expect.poll(() => image.evaluate(element => element.complete && element.naturalWidth > 0), {
+    message: 'Linux Foundation artwork finishes its native lazy-load request',
+  }).toBe(true);
+  const natural = await image.evaluate(async (element, source) => {
+    await element.decode();
+    return {width: element.naturalWidth, height: element.naturalHeight,
+      currentSrc: element.currentSrc, expectedSrc: new URL(source, document.baseURI).href};
+  }, artworkSource);
+  expect(natural.currentSrc, 'Responsive image selection must retain the canonical artwork').toBe(natural.expectedSrc);
+  expect(natural.width, 'Linux Foundation artwork decoded width').toBeGreaterThan(0);
+  expect(natural.height, 'Linux Foundation artwork decoded height').toBeGreaterThan(0);
+  await expect(image).toBeInViewport({ratio: 1});
+  await expect(art).toBeInViewport({ratio: 1});
+  await expect(art).toHaveCSS('background-color', 'rgb(23, 32, 51)');
+  await expect(image).toHaveCSS('object-fit', 'contain');
+  await expect(image).toHaveCSS('object-position', '50% 50%');
+  const geometry = await image.evaluate(element => {
+    const art = element.closest('.swa-partner__art');
+    const box = element.getBoundingClientRect();
+    const surface = art.getBoundingClientRect();
+    const css = getComputedStyle(art);
+    const padding = ['Left', 'Right', 'Top', 'Bottom'].map(side => parseFloat(css['padding' + side]));
+    const alteredAncestors = [];
+    for (let node = element; node; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      const matrix = style.transform === 'none' ? null : new DOMMatrixReadOnly(style.transform);
+      // Translation preserves shape and scale; requiring unit scale also keeps
+      // the measured clearances and computed padding in the same CSS units.
+      const translationOnly = !matrix || (matrix.is2D
+        && Math.abs(matrix.a - 1) < 1e-6 && Math.abs(matrix.d - 1) < 1e-6
+        && Math.abs(matrix.b) < 1e-6 && Math.abs(matrix.c) < 1e-6);
+      // Individual scale/rotate properties are not included in that matrix.
+      // Computed rotations end with their angle in degrees, with an optional axis.
+      const unitScale = style.scale === 'none'
+        || style.scale.split(/\s+/).every(value => Number(value) === 1);
+      const rotation = style.rotate.split(/\s+/);
+      const zeroAxis = rotation.length === 4
+        && rotation.slice(0, 3).every(value => Number(value) === 0);
+      const identityRotation = style.rotate === 'none' || zeroAxis
+        || Number.parseFloat(rotation.at(-1)) % 360 === 0;
+      if (style.filter !== 'none' || !translationOnly || !unitScale || !identityRotation || style.clipPath !== 'none'
+        || style.mixBlendMode !== 'normal' || style.opacity !== '1') {
+        alteredAncestors.push({tag: node.tagName, className: node.className,
+          filter: style.filter, transform: style.transform, scale: style.scale, rotate: style.rotate, clipPath: style.clipPath,
+          mixBlendMode: style.mixBlendMode, opacity: style.opacity});
+      }
+    }
+    return {padding, alteredAncestors,
+      clearance: [box.left - surface.left - parseFloat(css.borderLeftWidth),
+        surface.right - box.right - parseFloat(css.borderRightWidth),
+        box.top - surface.top - parseFloat(css.borderTopWidth),
+        surface.bottom - box.bottom - parseFloat(css.borderBottomWidth)]};
+  });
+  expect(geometry.alteredAncestors, 'Artwork preserves its colours, unclipped shape and rendered scale; translations are allowed').toEqual([]);
+  for (const [index, side] of ['left', 'right', 'top', 'bottom'].entries()) {
+    // Preserve the existing shared 16px padding, measured in the rendered layout.
+    // The element box deliberately differs from the bitmap ratio: contain fits
+    // the complete original artwork inside that box without cropping it.
+    expect(geometry.padding[index], `${side} artwork padding`).toBeGreaterThanOrEqual(16);
+    expect(geometry.clearance[index] + 0.5, `${side} artwork clear space`)
+      .toBeGreaterThanOrEqual(geometry.padding[index]);
+  }
+  const bounds = await card.boundingBox();
+  expect(bounds.x, 'Partner card starts inside the viewport').toBeGreaterThanOrEqual(0);
+  expect(bounds.x + bounds.width, 'Partner card fits the viewport').toBeLessThanOrEqual(viewport.width + 1);
+  for (const [name, container] of [['Partner card', card], ['Partner copy', card.locator('.swa-partner__body')]]) {
+    const overflow = await container.evaluate(element => ({
+      width: element.scrollWidth - element.clientWidth,
+      height: element.scrollHeight - element.clientHeight,
+    }));
+    expect(overflow.width, `${name} must not clip content horizontally`).toBeLessThanOrEqual(1);
+    expect(overflow.height, `${name} must not clip artwork or programme-status copy vertically`).toBeLessThanOrEqual(1);
+  }
+  await expect(card.locator('.swa-partner__status')).toHaveText('Training & certification resources');
+  if (path === '/partners/') {
+    await expect(card.locator('p').filter({hasText:
+      'The resources listed here do not imply Skunkworks holds an Authorized Training Partner designation.'
+    })).toBeVisible();
+  }
+  await card.screenshot({path: testInfo.outputPath(`linux-foundation-${size}-${theme}.png`), animations: 'disabled'});
+}
+
 for (const path of ['/', '/partners/']) {
   for (const theme of ['light', 'dark']) {
     for (const [size, viewport] of [['desktop', {width: 1440, height: 900}], ['mobile', {width: 390, height: 844}]]) {
@@ -34,6 +132,17 @@ for (const path of ['/', '/partners/']) {
         await page.goto(origin + path, {waitUntil: 'domcontentloaded'});
         const header = page.locator('.swa-global-nav');
         await expect(header).toBeVisible();
+        const switcher = header.locator(".swa-global-nav__ecosystem");
+        const switcherTrigger = switcher.locator("summary");
+        await switcherTrigger.click();
+        for (const [name, url] of [["Skunkworks Qatar", "https://skunkworksqatar.com/"], ["Qatar Store", "https://store.skunkworksqatar.com/"]]) {
+          const link = switcher.getByRole("link", {name, exact: true});
+          await expect(link).toBeVisible();
+          await expect(link).toHaveAttribute("href", url);
+        }
+        await page.keyboard.press("Escape");
+        await expect(switcher).not.toHaveAttribute("open", "");
+        await expect(switcherTrigger).toBeFocused();
         await expect(header.locator('.swa-global-nav__brand-text')).toHaveText(path === '/' ? 'Home' : 'Partners');
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
         if (path === '/') {
@@ -131,6 +240,9 @@ for (const path of ['/', '/partners/']) {
         });
         expect(bounds.every(rect => rect.left >= -1 && rect.right <= viewport.width + 1)).toBe(true);
         await page.screenshot({path: testInfo.outputPath(`navigation-${size}-${theme}.png`)});
+        // Keep the navigation evidence at its original scroll position before
+        // checking the below-fold partner artwork in the same theme and viewport.
+        await verifyLinuxFoundationArtwork(page, testInfo, {path, theme, size, viewport});
       });
     }
   }

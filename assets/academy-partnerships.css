@@ -1,5 +1,5 @@
 /* Shared partnership presentation for the homepage and Partners hub.
-   Official artwork stays intact on white, including its original clear space. */
+   Official artwork stays intact with its original clear space and suitable contrast. */
 body.swa-partners-page[data-ad-inventory] {
   background: #f5f7fa !important;
   color: #172033 !important;
@@ -119,8 +119,8 @@ main .swa-partnerships .swa-partner .swa-partner__link {
 
 /* Official NetAcad SVG stays intact on white in both themes. */
 .swa-partner__art--netacad img {
-  width: 300px;
-  height: auto;
+  width: 156px;
+  height: 96px;
   max-width: 100%;
   object-fit: contain;
   filter: none;
@@ -135,19 +135,8 @@ main .swa-partnerships .swa-partner .swa-partner__link {
   border-radius: 8px;
   max-width: 100%;
 }
-.swa-netacad-mark img { width: 300px; max-width: 100%; height: auto; filter: none; }
+.swa-netacad-mark img { width: 156px; height: auto; filter: none; }
 .swa-netacad-mark:focus-visible { outline: 3px solid #1e6bd0; outline-offset: 4px; }
 .swa-netacad-trademark { font-size: .875rem; line-height: 1.6; margin: 24px 0; }
 .swa-netacad-skip { position: absolute; left: -10000px; }
 .swa-netacad-skip:focus { position: fixed; left: 1rem; top: 1rem; z-index: 10000; padding: 1rem; background: #fff; color: #172033; }
-
-/* Neutral text nameplate; not a Linux Foundation accreditation badge. */
-.swa-partner__art--text { background: #ffffff; }
-.swa-partner__nameplate {
-  display: block;
-  color: #172033;
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
-  font-weight: 750;
-  line-height: 1.2;
-  text-align: center;
-}

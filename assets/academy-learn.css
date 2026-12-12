@@ -86,6 +86,14 @@ body[data-swa-section="learn"] :is(.eyebrow, .cisco-eyebrow, .swa-hub__eyebrow, 
 }
 
 /* Shared Learn sub-navigation for catalogue and vendor-learning surfaces. */
+/* Cisco text accents use the text token; the filled-button blue is too dark
+ * for small text on dark surfaces. Keep this in the shared Learn contract. */
+body.swa-learn-page .cisco-page .cisco-eyebrow,
+body.swa-learn-page .cisco-page .cisco-button--secondary,
+body.swa-learn-page .cisco-page .cisco-catalogue__more {
+  color: var(--sk-interactive-text, var(--cisco-accent-deep)) !important;
+}
+
 .swa-learn-subnav {
   display: flex;
   align-items: center;
