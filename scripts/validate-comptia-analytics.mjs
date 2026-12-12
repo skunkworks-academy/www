@@ -16,6 +16,9 @@ if (!fs.existsSync(hubPath)) fail('comptia/index.html is missing.');
 if (process.exitCode) process.exit(process.exitCode);
 
 const analytics = fs.readFileSync(analyticsPath, 'utf8');
+if (!analytics.includes('window.SkunkworksAnalyticsConsent !== true')) {
+  fail('analytics must fail closed until the approved host supplies explicit analytics consent.');
+}
 const hub = fs.readFileSync(hubPath, 'utf8');
 
 const requiredTokens = [
