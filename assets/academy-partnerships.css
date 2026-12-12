@@ -65,6 +65,18 @@ body.swa-partners-page[data-ad-inventory] {
   object-fit: contain;
 }
 
+.swa-partner__nameplate {
+  display: block;
+  max-width: 100%;
+  color: var(--partner-heading);
+  font-weight: 700;
+  text-align: center;
+}
+
+.swa-partner__art--linux-foundation {
+  background: #172033;
+}
+
 .swa-partnerships__grid--details .swa-partner__art { height: 236px; }
 
 .swa-partner__body {
