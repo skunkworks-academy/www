@@ -2,15 +2,12 @@
 (function () {
   "use strict";
 
-  var VERSION = "2026.09.08.3";
-  var REVISION = "2026.09.08.3";
-  var RUNTIME_VERSION = "2026.09.08.3";
-  var NAVIGATION_REVISION = "2026.12.06.1";
-  var BRAND_THEME_REVISION = "2026.11.05.2";
-  var PAGE_CONTRACT_VERSION = "2026.11.05.2";
-  var FOOTER_REVISION = "2026.11.20.2";
-  var BRAND_THEME_VERSION = "2026.09.08.3";
-  var THEME_CONFORMANCE_VERSION = "2026.09.08.3";
+  var VERSION = "2026.09.08.2";
+  var REVISION = "2026.09.08.2";
+  var RUNTIME_VERSION = "2026.09.08.2";
+  var PAGE_CONTRACT_VERSION = "2026.09.07.1";
+  var BRAND_THEME_VERSION = "2026.09.08.2";
+  var THEME_CONFORMANCE_VERSION = "2026.09.08.2";
   var LEARN_THEME_VERSION = "2026.08.25.1";
   var CANONICAL_ROOT = "https://skunkworksacademy.com/assets/";
   var PUBLIC_ROOT = "https://www.skunkworksacademy.com/";
