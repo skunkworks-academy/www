@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const VERSION = '2026.09.07.1';
-const THEME_VERSION = '2026.09.08.2';
+const THEME_VERSION = '2026.09.08.3';
+const THEME_REVISION = '2026.11.05.2';
 const THEME_CONFORMANCE_VERSION = '2026.09.08.2';
 const FORMS_VERSION = '2026.09.07.1';
 const PUBLIC_ROOT = 'https://www.skunkworksacademy.com/';
