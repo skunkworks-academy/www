@@ -1,5 +1,5 @@
 /* Shared partnership presentation for the homepage and Partners hub.
-   Official artwork stays intact on white, including its original clear space. */
+   Official artwork stays intact with its original clear space and suitable contrast. */
 body.swa-partners-page[data-ad-inventory] {
   background: #f5f7fa !important;
   color: #172033 !important;
@@ -63,6 +63,18 @@ body.swa-partners-page[data-ad-inventory] {
   height: 100%;
   max-width: 360px;
   object-fit: contain;
+}
+
+.swa-partner__nameplate {
+  display: block;
+  max-width: 100%;
+  color: var(--partner-heading);
+  font-weight: 700;
+  text-align: center;
+}
+
+.swa-partner__art--linux-foundation {
+  background: #172033;
 }
 
 .swa-partnerships__grid--details .swa-partner__art { height: 236px; }

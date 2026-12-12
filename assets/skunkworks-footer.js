@@ -2,9 +2,10 @@
 (function () {
   "use strict";
 
-  var VERSION = "2026.09.08.4";
+  var VERSION = "2026.09.08.2";
   var ROOT_URL = "https://skunkworksacademy.com";
   var STORAGE_KEY = "swa-theme";
+  var themeListenerInstalled = false;
 
   if (window.SkunkworksAcademy && window.SkunkworksAcademy.footerLoaded) return;
   window.SkunkworksAcademy = Object.assign(window.SkunkworksAcademy || {}, {
@@ -32,9 +33,9 @@
       ".swa-global-footer a{color:inherit!important;text-decoration:none!important}",
       ".swa-global-footer a:hover{text-decoration:underline!important;text-underline-offset:3px!important}",
       ".swa-global-footer a:focus-visible,.swa-global-footer button:focus-visible,.swa-global-footer summary:focus-visible{outline:2px solid var(--swa-footer-focus)!important;outline-offset:3px!important}",
-      ".swa-global-footer__social.bottom-social{width:100%!important;margin:0 0 30px!important;padding:0 0 28px!important;border-bottom:1px solid var(--swa-footer-line)!important}",
-      ".swa-global-footer__social .container{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))!important;align-items:stretch!important;gap:12px!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}",
-      ".swa-global-footer__social-link{display:inline-flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;min-height:54px!important;min-width:0!important;padding:10px 14px!important;border:1px solid var(--swa-footer-line)!important;border-radius:4px!important;background:transparent!important;color:var(--swa-footer-text)!important;text-decoration:none!important;font-weight:400!important;line-height:1.3!important}",
+      ".swa-global-footer__social.bottom-social{width:100%!important;max-width:1124px!important;margin:0 auto 8px!important;padding:0 0 12px!important;border-bottom:1px solid var(--swa-footer-line)!important}",
+      ".swa-global-footer__social .container{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:4px 10px!important;width:fit-content!important;max-width:100%!important;margin:0 auto!important;padding:0!important}",
+      ".swa-global-footer__social-link{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:44px!important;min-width:44px!important;max-width:100%!important;padding:8px 10px!important;border:0!important;border-radius:4px!important;background:transparent!important;color:var(--swa-footer-text)!important;text-decoration:none!important;font-weight:400!important;line-height:1.3!important}",
       ".swa-global-footer__social-link:hover{background:var(--swa-footer-hover)!important;text-decoration:none!important}",
       ".swa-global-footer__social-link span{min-width:0!important;white-space:normal!important}",
       ".swa-global-footer__social-icon{display:block!important;width:30px!important;height:30px!important;flex:0 0 30px!important;fill:currentColor!important}",
@@ -118,6 +119,13 @@
     }
   }
 
+  // Share the existing preference mechanism with the header control.
+  window.SkunkworksAcademy.setTheme = function (mode) {
+    if (["light", "dark", "system"].indexOf(mode) === -1) return;
+    saveTheme(mode);
+    applyTheme(mode);
+  };
+
   function externalLink(href, label) {
     var link = document.createElement("a");
     link.href = href;
@@ -155,8 +163,8 @@
 
     svg.classList.add("swa-global-footer__social-icon");
     svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("width", "30");
-    svg.setAttribute("height", "30");
+    svg.setAttribute("width", "18");
+    svg.setAttribute("height", "18");
     svg.setAttribute("aria-hidden", "true");
     svg.setAttribute("focusable", "false");
     path.setAttribute("d", paths[platform] || paths.blog);
@@ -183,8 +191,67 @@
     return link;
   }
 
+  function isPortalWorkspace() {
+    var account = window.SKUNKWORKS_ACADEMY_NAV_ACCOUNT;
+    return window.location.hostname.toLowerCase() === "portal.skunkworksacademy.com" &&
+      account && account.source === "portal" && account.authenticated === true && account.workspaceNavigation === "sidebar";
+  }
+
+  function mountFooter(footer) {
+    document.body.appendChild(footer);
+    applyTheme(document.documentElement.getAttribute("data-swa-theme") || getSavedTheme());
+    if (!themeListenerInstalled && window.matchMedia) {
+      themeListenerInstalled = true;
+      var preference = window.matchMedia("(prefers-color-scheme: dark)");
+      var syncSystemTheme = function () {
+        if (document.documentElement.getAttribute("data-swa-theme") === "system") applyTheme("system");
+      };
+      if (preference.addEventListener) preference.addEventListener("change", syncSystemTheme);
+      else if (preference.addListener) preference.addListener(syncSystemTheme);
+    }
+  }
+
+  function createThemeControl() {
+    var theme = document.createElement("details");
+    theme.className = "swa-global-footer__theme";
+    theme.innerHTML = '<summary><span class="swa-global-footer__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></span><span>Theme</span><span class="swa-global-footer__chevron" aria-hidden="true"></span></summary>';
+
+    var themeMenu = document.createElement("div");
+    themeMenu.className = "swa-global-footer__theme-menu";
+    [
+      ["system", "Use system setting"],
+      ["light", "Light"],
+      ["dark", "Dark"]
+    ].forEach(function (item) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "swa-global-footer__theme-option";
+      button.setAttribute("data-theme-value", item[0]);
+      button.textContent = item[1];
+      button.addEventListener("click", function () {
+        saveTheme(item[0]);
+        applyTheme(item[0]);
+        theme.removeAttribute("open");
+        theme.querySelector("summary").focus();
+      });
+      themeMenu.appendChild(button);
+    });
+    theme.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        theme.removeAttribute("open");
+        theme.querySelector("summary").focus();
+      }
+    });
+    theme.appendChild(themeMenu);
+    return theme;
+  }
+
   function createFooter() {
-    if (!document.body || document.querySelector(".swa-global-footer")) return;
+    if (!document.body) return;
+    var mode = isPortalWorkspace() ? "portal-workspace" : "public";
+    var existing = document.querySelector(".swa-global-footer");
+    if (existing && existing.getAttribute("data-skunkworks-footer-mode") === mode) return;
+    if (existing) existing.remove();
 
     removeLegacyFooters();
     addStyles();
@@ -194,6 +261,25 @@
     footer.setAttribute("data-skunkworks-global-footer", VERSION);
     footer.setAttribute("role", "contentinfo");
     footer.setAttribute("aria-label", "Skunkworks Academy footer");
+    footer.setAttribute("data-skunkworks-footer-mode", mode);
+
+    if (mode === "portal-workspace") {
+      footer.setAttribute("aria-label", "Academy workspace footer");
+      var workspaceLinks = document.createElement("nav");
+      workspaceLinks.className = "swa-global-footer__workspace-links";
+      workspaceLinks.setAttribute("aria-label", "Workspace support and legal information");
+      [[ROOT_URL + "/contact.html", "Support"], [ROOT_URL + "/privacy.html", "Privacy"], [ROOT_URL + "/terms.html", "Terms"]].forEach(function (item) {
+        workspaceLinks.appendChild(standardLink(item[0], item[1]));
+      });
+      var workspaceCopyright = document.createElement("span");
+      workspaceCopyright.className = "swa-global-footer__copyright";
+      workspaceCopyright.textContent = "© Skunkworks Academy " + new Date().getFullYear();
+      workspaceLinks.appendChild(createThemeControl());
+      footer.appendChild(workspaceLinks);
+      footer.appendChild(workspaceCopyright);
+      mountFooter(footer);
+      return;
+    }
 
     var social = document.createElement("section");
     social.className = "swa-global-footer__social bottom-social";
@@ -226,37 +312,7 @@
     privacy.insertBefore(privacyMark, privacy.firstChild);
     utility.appendChild(privacy);
 
-    var theme = document.createElement("details");
-    theme.className = "swa-global-footer__theme";
-    theme.innerHTML = '<summary><span class="swa-global-footer__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></span><span>Theme</span><span class="swa-global-footer__chevron" aria-hidden="true"></span></summary>';
-
-    var themeMenu = document.createElement("div");
-    themeMenu.className = "swa-global-footer__theme-menu";
-    [
-      ["system", "Use system setting"],
-      ["light", "Light"],
-      ["dark", "Dark"]
-    ].forEach(function (item) {
-      var button = document.createElement("button");
-      button.type = "button";
-      button.className = "swa-global-footer__theme-option";
-      button.setAttribute("data-theme-value", item[0]);
-      button.textContent = item[1];
-      button.addEventListener("click", function () {
-        saveTheme(item[0]);
-        applyTheme(item[0]);
-        theme.removeAttribute("open");
-        theme.querySelector("summary").focus();
-      });
-      themeMenu.appendChild(button);
-    });
-    theme.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        theme.removeAttribute("open");
-        theme.querySelector("summary").focus();
-      }
-    });
-    theme.appendChild(themeMenu);
+    var theme = createThemeControl();
     utility.appendChild(theme);
     footer.appendChild(utility);
 
@@ -288,18 +344,12 @@
     legal.appendChild(copyrightItem);
 
     footer.appendChild(legal);
-    document.body.appendChild(footer);
-
-    applyTheme(getSavedTheme());
-    if (window.matchMedia) {
-      var preference = window.matchMedia("(prefers-color-scheme: dark)");
-      var syncSystemTheme = function () {
-        if (document.documentElement.getAttribute("data-swa-theme") === "system") applyTheme("system");
-      };
-      if (preference.addEventListener) preference.addEventListener("change", syncSystemTheme);
-      else if (preference.addListener) preference.addListener(syncSystemTheme);
-    }
+    mountFooter(footer);
   }
 
-  ready(createFooter);
+  ready(function () {
+    createFooter();
+    window.addEventListener("skunkworksacademy:account-change", createFooter);
+  });
 })();
+

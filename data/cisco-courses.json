@@ -1,0 +1,656 @@
+{
+  "importedOn": "2026-08-23",
+  "courses": [
+    {
+      "id": "ai-fundamentals-with-ibm-skillsbuild",
+      "title": "AI Fundamentals with IBM SkillsBuild",
+      "subject": "AI & Data Science",
+      "beta": false
+    },
+    {
+      "id": "ap-cybersecurity",
+      "title": "AP Cybersecurity",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "apply-ai-analyze-customer-reviews",
+      "title": "Apply AI: Analyze Customer Reviews",
+      "subject": "AI & Data Science",
+      "beta": false
+    },
+    {
+      "id": "apply-ai-update-your-resume",
+      "title": "Apply AI: Update Your Resume",
+      "subject": "AI & Data Science",
+      "beta": false
+    },
+    {
+      "id": "c-advanced",
+      "title": "C Advanced",
+      "subject": "Programming",
+      "beta": false
+    },
+    {
+      "id": "c-essentials-1",
+      "title": "C Essentials 1",
+      "subject": "Programming",
+      "beta": false
+    },
+    {
+      "id": "c-essentials-2",
+      "title": "C Essentials 2",
+      "subject": "Programming",
+      "beta": false
+    },
+    {
+      "id": "c-plus-plus-advanced",
+      "title": "C++ Advanced",
+      "subject": "Programming",
+      "beta": false
+    },
+    {
+      "id": "c-plus-plus-essentials-1",
+      "title": "C++ Essentials 1",
+      "subject": "Programming",
+      "beta": false
+    },
+    {
+      "id": "c-plus-plus-essentials-2",
+      "title": "C++ Essentials 2",
+      "subject": "Programming",
+      "beta": false
+    },
+    {
+      "id": "ccna-enterprise-networking-security-and-automation",
+      "title": "CCNA: Enterprise Networking, Security, and Automation",
+      "subject": "Networking",
+      "beta": false
+    },
+    {
+      "id": "ccna-introduction-to-networks",
+      "title": "CCNA: Introduction to Networks",
+      "subject": "Networking",
+      "beta": false,
+      "hours": 70,
+      "level": "Intermediate",
+      "delivery": "Instructor-led",
+      "source": "https://www.netacad.com/courses/ccna-introduction-networks?courseLang=en-US",
+      "summary": "Build a networking foundation through IP addressing, Ethernet, router and switch configuration, and local network troubleshooting.",
+      "audience": "For learners ready for a structured networking programme. This is the first course in the three-course CCNA curriculum.",
+      "prerequisites": "Cisco lists no formal course prerequisite. Ask us about readiness, lab access and the class schedule before committing.",
+      "outcomes": [
+        "Configure routers, switches and end devices for connectivity.",
+        "Plan IPv4 and IPv6 addressing for a small network.",
+        "Apply basic network security and troubleshoot connectivity."
+      ],
+      "topics": [
+        "Network models, protocols and Ethernet",
+        "IPv4, IPv6 and subnetting",
+        "Device configuration, security and troubleshooting"
+      ],
+      "practice": "Practical device configuration and Packet Tracer activities support the theory. Confirm the equipment and lab access included in your class.",
+      "next": [
+        "ccna-switching-routing-and-wireless-essentials",
+        "ccna-enterprise-networking-security-and-automation"
+      ],
+      "credential": "This is the first of three CCNA curriculum courses. Completing a course does not award CCNA certification; the certification exam is separate.",
+      "reviewedOn": "2026-12-04"
+    },
+    {
+      "id": "ccna-switching-routing-and-wireless-essentials",
+      "title": "CCNA: Switching, Routing, and Wireless Essentials",
+      "subject": "Networking",
+      "beta": false
+    },
+    {
+      "id": "ccnp-enterprise-advanced-routing",
+      "title": "CCNP Enterprise: Advanced Routing",
+      "subject": "Networking",
+      "beta": false
+    },
+    {
+      "id": "ccnp-enterprise-advanced-routing-v9",
+      "title": "CCNP Enterprise: Advanced Routing (v9)",
+      "subject": "Networking",
+      "beta": false
+    },
+    {
+      "id": "ccnp-enterprise-core-networking",
+      "title": "CCNP Enterprise: Core Networking",
+      "subject": "Networking",
+      "beta": false
+    },
+    {
+      "id": "ccnp-enterprise-core-networking-v9",
+      "title": "CCNP Enterprise: Core Networking (v9)",
+      "subject": "Networking",
+      "beta": false
+    },
+    {
+      "id": "css-essentials",
+      "title": "CSS Essentials",
+      "subject": "Programming",
+      "beta": false
+    },
+    {
+      "id": "computer-hardware-basics",
+      "title": "Computer Hardware Basics",
+      "subject": "Information Technology",
+      "beta": false
+    },
+    {
+      "id": "create-digital-content-communicate-and-collaborate-online",
+      "title": "Create Digital Content, Communicate and Collaborate Online",
+      "subject": "Digital Literacy",
+      "beta": false
+    },
+    {
+      "id": "creating-compelling-reports",
+      "title": "Creating Compelling Reports",
+      "subject": "Professional Skills",
+      "beta": false
+    },
+    {
+      "id": "cyber-threat-management",
+      "title": "Cyber Threat Management",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "cybersecurity-essentials",
+      "title": "Cybersecurity Essentials",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "data-analytics-essentials",
+      "title": "Data Analytics Essentials",
+      "subject": "AI & Data Science",
+      "beta": false
+    },
+    {
+      "id": "data-science-essentials-with-python",
+      "title": "Data Science Essentials with Python",
+      "subject": "AI & Data Science",
+      "beta": false
+    },
+    {
+      "id": "data-and-tools-for-defense-analysts",
+      "title": "Data and Tools for Defense Analysts",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "devnet-associate",
+      "title": "DevNet Associate",
+      "subject": "Networking",
+      "beta": false
+    },
+    {
+      "id": "digital-awareness",
+      "title": "Digital Awareness",
+      "subject": "Digital Literacy",
+      "beta": false
+    },
+    {
+      "id": "digital-safety-and-security-awareness",
+      "title": "Digital Safety and Security Awareness",
+      "subject": "Digital Literacy",
+      "beta": false
+    },
+    {
+      "id": "discovering-entrepreneurship",
+      "title": "Discovering Entrepreneurship",
+      "subject": "Professional Skills",
+      "beta": false
+    },
+    {
+      "id": "endpoint-security",
+      "title": "Endpoint Security",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "engaging-stakeholders-for-success",
+      "title": "Engaging Stakeholders for Success",
+      "subject": "Professional Skills",
+      "beta": false
+    },
+    {
+      "id": "english-for-it-1",
+      "title": "English for IT 1",
+      "subject": "Professional Skills",
+      "beta": false
+    },
+    {
+      "id": "english-for-it-2",
+      "title": "English for IT 2",
+      "subject": "Professional Skills",
+      "beta": false
+    },
+    {
+      "id": "english-for-it-advice-and-time",
+      "title": "English for IT: Advice and Time",
+      "subject": "Professional Skills",
+      "beta": false
+    },
+    {
+      "id": "english-for-it-describing-and-comparing",
+      "title": "English for IT: Describing and Comparing",
+      "subject": "Professional Skills",
+      "beta": false
+    },
+    {
+      "id": "english-for-it-needs-and-responsibilities",
+      "title": "English for IT: Needs and Responsibilities",
+      "subject": "Professional Skills",
+      "beta": false
+    },
+    {
+      "id": "english-for-it-people-and-quantities",
+      "title": "English for IT: People and Quantities",
+      "subject": "Professional Skills",
+      "beta": false
+    },
+    {
+      "id": "ethical-hacker",
+      "title": "Ethical Hacker",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "exploring-internet-of-things-with-cisco-packet-tracer",
+      "title": "Exploring Internet of Things with Cisco Packet Tracer",
+      "subject": "Cisco Packet Tracer",
+      "beta": false
+    },
+    {
+      "id": "exploring-networking-with-cisco-packet-tracer",
+      "title": "Exploring Networking with Cisco Packet Tracer",
+      "subject": "Cisco Packet Tracer",
+      "beta": false
+    },
+    {
+      "id": "fundamentos-de-linux",
+      "title": "Fundamentos de Linux",
+      "subject": "Information Technology",
+      "beta": false
+    },
+    {
+      "id": "getting-started-with-cisco-packet-tracer",
+      "title": "Getting Started with Cisco Packet Tracer",
+      "subject": "Cisco Packet Tracer",
+      "beta": false,
+      "hours": 2,
+      "level": "Beginner",
+      "delivery": "Self-paced",
+      "source": "https://www.netacad.com/courses/getting-started-cisco-packet-tracer",
+      "summary": "Get comfortable with Cisco’s network simulator before moving into longer networking courses.",
+      "audience": "For first-time Packet Tracer users who want to practise with a virtual network before working through more complex labs.",
+      "prerequisites": "No previous Packet Tracer experience required. Check Cisco’s current installation requirements for your computer.",
+      "outcomes": [
+        "Install Packet Tracer and navigate its interface.",
+        "Create a simulated home network.",
+        "Use virtual activities to practise network concepts."
+      ],
+      "topics": [
+        "Installation and the simulation workspace",
+        "Network files and building a home network"
+      ],
+      "practice": "Work with a simulated network without needing physical networking equipment. Download the software through Cisco’s official course.",
+      "next": [
+        "exploring-networking-with-cisco-packet-tracer",
+        "networking-basics"
+      ],
+      "reviewedOn": "2026-12-04"
+    },
+    {
+      "id": "html-essentials",
+      "title": "HTML Essentials",
+      "subject": "Programming",
+      "beta": false
+    },
+    {
+      "id": "hardware-and-upgrade-support",
+      "title": "Hardware and Upgrade Support",
+      "subject": "Information Technology",
+      "beta": false
+    },
+    {
+      "id": "it-customer-support-basics",
+      "title": "IT Customer Support Basics",
+      "subject": "Information Technology",
+      "beta": false
+    },
+    {
+      "id": "it-essentials-bridge-to-version-8-0",
+      "title": "IT Essentials - Bridge to version 8.0",
+      "subject": "Information Technology",
+      "beta": false
+    },
+    {
+      "id": "it-essentials-7",
+      "title": "IT Essentials 7",
+      "subject": "Information Technology",
+      "beta": false
+    },
+    {
+      "id": "it-essentials-8",
+      "title": "IT Essentials 8",
+      "subject": "Information Technology",
+      "beta": false
+    },
+    {
+      "id": "it-support-essentials",
+      "title": "IT Support Essentials",
+      "subject": "Information Technology",
+      "beta": false
+    },
+    {
+      "id": "industrial-cybersecurity-essentials",
+      "title": "Industrial Cybersecurity Essentials",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "industrial-iot-and-control-systems-in-energy",
+      "title": "Industrial IoT and Control Systems in Energy",
+      "subject": "Networking",
+      "beta": false
+    },
+    {
+      "id": "industrial-iot-and-control-systems-in-manufacturing",
+      "title": "Industrial IoT and Control Systems in Manufacturing",
+      "subject": "Networking",
+      "beta": false
+    },
+    {
+      "id": "industrial-networking-essentials",
+      "title": "Industrial Networking Essentials",
+      "subject": "Networking",
+      "beta": false
+    },
+    {
+      "id": "introduction-to-cybersecurity",
+      "title": "Introduction to Cybersecurity",
+      "subject": "Cybersecurity",
+      "beta": false,
+      "hours": 6,
+      "level": "Beginner",
+      "delivery": "Self-paced",
+      "source": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+      "summary": "Explore common cyber threats, personal online safety and the ways organisations protect their information.",
+      "audience": "Start here if you are considering a cybersecurity career or want practical security awareness for everyday work.",
+      "prerequisites": "No prior cybersecurity study required.",
+      "outcomes": [
+        "Recognise common attacks and vulnerabilities.",
+        "Explain ways to protect personal data and privacy.",
+        "Explore organisational security and cybersecurity careers."
+      ],
+      "topics": [
+        "Cyber threats and attack techniques",
+        "Protecting devices, information and privacy",
+        "Organisational defences, ethics and careers"
+      ],
+      "practice": "Cisco lists seven labs alongside quizzes and a final course assessment.",
+      "next": [
+        "networking-basics",
+        "cybersecurity-essentials"
+      ],
+      "reviewedOn": "2026-12-04"
+    },
+    {
+      "id": "introduction-to-data-science",
+      "title": "Introduction to Data Science",
+      "subject": "AI & Data Science",
+      "beta": false
+    },
+    {
+      "id": "introduction-to-greenhouse-gas-accounting-for-it",
+      "title": "Introduction to Greenhouse Gas Accounting for IT",
+      "subject": "Sustainability",
+      "beta": false
+    },
+    {
+      "id": "introduction-to-iot-and-digital-transformation",
+      "title": "Introduction to IoT and Digital Transformation",
+      "subject": "Digital Literacy",
+      "beta": false
+    },
+    {
+      "id": "introduction-to-modern-ai",
+      "title": "Introduction to Modern AI",
+      "subject": "AI & Data Science",
+      "beta": false
+    },
+    {
+      "id": "introduction-to-splunk",
+      "title": "Introduction to Splunk",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "javascript-essentials-1",
+      "title": "JavaScript Essentials 1",
+      "subject": "Programming",
+      "beta": false
+    },
+    {
+      "id": "javascript-essentials-2",
+      "title": "JavaScript Essentials 2",
+      "subject": "Programming",
+      "beta": false
+    },
+    {
+      "id": "launching-a-business-venture",
+      "title": "Launching a Business Venture",
+      "subject": "Professional Skills",
+      "beta": false
+    },
+    {
+      "id": "linux-1",
+      "title": "Linux 1",
+      "subject": "Information Technology",
+      "beta": false
+    },
+    {
+      "id": "linux-2",
+      "title": "Linux 2",
+      "subject": "Information Technology",
+      "beta": false
+    },
+    {
+      "id": "linux-essentials",
+      "title": "Linux Essentials",
+      "subject": "Information Technology",
+      "beta": false
+    },
+    {
+      "id": "linux-unhatched",
+      "title": "Linux Unhatched",
+      "subject": "Information Technology",
+      "beta": false
+    },
+    {
+      "id": "managing-a-business-venture",
+      "title": "Managing a Business Venture",
+      "subject": "Professional Skills",
+      "beta": false
+    },
+    {
+      "id": "network-addressing-and-basic-troubleshooting",
+      "title": "Network Addressing and Basic Troubleshooting",
+      "subject": "Networking",
+      "beta": false
+    },
+    {
+      "id": "network-defense",
+      "title": "Network Defense",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "network-security",
+      "title": "Network Security",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "network-support-and-security",
+      "title": "Network Support and Security",
+      "subject": "Networking",
+      "beta": false
+    },
+    {
+      "id": "networking-basics",
+      "title": "Networking Basics",
+      "subject": "Networking",
+      "beta": false,
+      "hours": 22,
+      "level": "Beginner",
+      "delivery": "Self-paced",
+      "source": "https://www.netacad.com/courses/networking-basics",
+      "summary": "Understand how connected devices exchange data and practise the foundations of computer networking.",
+      "audience": "A useful starting point if you are exploring IT support, networking or cybersecurity and want a foundation before choosing a specialist path.",
+      "prerequisites": "No prior networking study required.",
+      "outcomes": [
+        "Explain the role of network devices, media and protocols.",
+        "Build a simple local network and explore IP addressing.",
+        "Use common network applications and troubleshooting utilities."
+      ],
+      "topics": [
+        "Network connections and wireless communication",
+        "Ethernet, addressing and routing fundamentals",
+        "Application services and network testing"
+      ],
+      "practice": "Cisco lists 13 labs. Use these activities to connect the theory to device configuration and troubleshooting.",
+      "next": [
+        "networking-devices-and-initial-configuration",
+        "ccna-introduction-to-networks"
+      ],
+      "reviewedOn": "2026-12-04"
+    },
+    {
+      "id": "networking-devices-and-initial-configuration",
+      "title": "Networking Devices and Initial Configuration",
+      "subject": "Networking",
+      "beta": false
+    },
+    {
+      "id": "networking-essentials",
+      "title": "Networking Essentials",
+      "subject": "Networking",
+      "beta": false
+    },
+    {
+      "id": "operating-systems-basics",
+      "title": "Operating Systems Basics",
+      "subject": "Information Technology",
+      "beta": false
+    },
+    {
+      "id": "operating-systems-support",
+      "title": "Operating Systems Support",
+      "subject": "Information Technology",
+      "beta": false
+    },
+    {
+      "id": "python-essentials-1",
+      "title": "Python Essentials 1",
+      "subject": "Programming",
+      "beta": false,
+      "hours": 30,
+      "level": "Beginner",
+      "delivery": "Self-paced or instructor-led",
+      "source": "https://www.netacad.com/courses/python-essentials-1",
+      "supportingSource": "https://prelogin-authoring.netacad.com/sites/default/files/course-catalog.pdf#page=49",
+      "summary": "Learn the building blocks of Python and practise turning small problems into working programs.",
+      "audience": "For learners starting programming, including those interested in later study in automation or data science.",
+      "prerequisites": "No previous programming experience required.",
+      "outcomes": [
+        "Use variables, data types and input/output.",
+        "Control program flow with conditions and loops.",
+        "Write functions and debug small Python programs."
+      ],
+      "topics": [
+        "Python syntax and basic operations",
+        "Control flow and collections",
+        "Functions and problem solving"
+      ],
+      "practice": "Cisco’s published course catalogue describes programming labs and a final project. Confirm the current class version with the Academy.",
+      "next": [
+        "python-essentials-2"
+      ],
+      "credential": "The curriculum aligns with PCEP preparation. Course completion does not award the separate PCEP certification.",
+      "sourceNote": "Course duration and prerequisites are supported by Cisco’s January 2024 course catalogue; current class details must be confirmed.",
+      "reviewedOn": "2026-12-04"
+    },
+    {
+      "id": "python-essentials-2",
+      "title": "Python Essentials 2",
+      "subject": "Programming",
+      "beta": false
+    },
+    {
+      "id": "soc-essentials-introduction-to-threat-hunting",
+      "title": "SOC Essentials: Introduction to Threat Hunting",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "soc-essentials-investigating-with-splunk",
+      "title": "SOC Essentials: Investigating with Splunk",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "security-operations-and-the-defense-analyst",
+      "title": "Security Operations and the Defense Analyst",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "security-and-connectivity-support",
+      "title": "Security and Connectivity Support",
+      "subject": "Information Technology",
+      "beta": false
+    },
+    {
+      "id": "the-art-of-investigation",
+      "title": "The Art of Investigation",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "the-cybersecurity-landscape",
+      "title": "The Cybersecurity Landscape",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "understanding-threats-and-attacks",
+      "title": "Understanding Threats and Attacks",
+      "subject": "Cybersecurity",
+      "beta": false
+    },
+    {
+      "id": "using-computer-and-mobile-devices",
+      "title": "Using Computer and Mobile Devices",
+      "subject": "Digital Literacy",
+      "beta": false
+    },
+    {
+      "id": "beta-college-board-ap-career-kickstart-networking",
+      "title": "[BETA] College Board AP Career Kickstart Networking",
+      "subject": "Networking",
+      "beta": true
+    },
+    {
+      "id": "beta-subnetting-mastery",
+      "title": "[BETA] Subnetting Mastery",
+      "subject": "Networking",
+      "beta": true
+    }
+  ]
+}

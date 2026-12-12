@@ -8,9 +8,12 @@
   "cases": {
     "publisher-desktop": {
       "width": 1440,
-      "height": 1239,
-      "dhash": "0001010145800000",
-      "avgLuma": 214.5
+      "height": 1125,
+      "dhash": "0001010180010000",
+      "avgLuma": 253.90625,
+      "sourceWorkflowRun": 44749756254,
+      "sourceHead": "9e62e6f97b08f6f8ea2b2b1ba491102c1ba0297d",
+      "reviewNote": "Reviewed the full CI screenshot and compared against unchanged main run 44746536673. The compact shared footer intentionally shortens the page and centres smaller social icons and legal links. Main content and navigation remain present without clipping; fingerprint tolerances are unchanged."
     },
     "registration-desktop": {
       "width": 1440,
@@ -20,15 +23,19 @@
     },
     "cisco-mobile": {
       "width": 390,
-      "height": 6516,
-      "dhash": "308000e080800000",
-      "avgLuma": 235.1
+      "height": 9326,
+      "dhash": "0000000000008000",
+      "avgLuma": 251.234375,
+      "reviewNote": "Reviewed local Chromium screenshots at the exact baseline viewports on 2026-12-04: actionable course cards, learning pathways and responsive filters intentionally change page height. Full content and shared header/footer remain visible without horizontal overflow. Thresholds unchanged."
     },
     "microsoft-mobile": {
       "width": 390,
-      "height": 11575,
-      "dhash": "0180c08030600100",
-      "avgLuma": 233.7
+      "height": 12286,
+      "dhash": "32008ca080003000",
+      "avgLuma": 230.671875,
+      "sourceWorkflowRun": 48918510044,
+      "sourceHead": "c75d386838ec1d4af1331529bd46b29845821988",
+      "reviewNote": "Reviewed the complete CI mobile screenshot after the shared Academy shell and theme update. The catalogue, training pathways, actions and compact footer remain legible without clipping or horizontal overflow. Fingerprint tolerances are unchanged."
     },
     "registration-mobile": {
       "width": 390,
@@ -38,69 +45,102 @@
     },
     "self-paced-mobile": {
       "width": 390,
-      "height": 21357,
-      "dhash": "c800b400800090ae",
-      "avgLuma": 221.8125
+      "height": 20992,
+      "dhash": "0848800080d89400",
+      "avgLuma": 208.625,
+      "sourceWorkflowRun": 48918510044,
+      "sourceHead": "c75d386838ec1d4af1331529bd46b29845821988",
+      "reviewNote": "Reviewed the complete CI mobile screenshot after the shared Academy shell and theme update. All 38 course cards, search controls, actions, featured links and footer remain legible without clipping or horizontal overflow. Fingerprint tolerances are unchanged."
     },
     "home-mobile": {
       "width": 390,
-      "height": 9579,
-      "dhash": "5500003001000000",
-      "avgLuma": 218.609375
+      "height": 10509,
+      "dhash": "80c0000000004000",
+      "avgLuma": 219.984375,
+      "sourceWorkflowRun": 46644989007,
+      "sourceHead": "761e28fcf10e6d06a65c64fdd7b92f546fa94335",
+      "reviewNote": "Reviewed actual mobile PNG from artifact 15487117003 and compared the full page with the previously approved PNG from run 44749756254, artifact 14633704686. Both screenshot fingerprints independently recomputed from PNG pixels. Intentional refreshed hero retains all four learning links, editorial commitments, shared header, eight partner cards, content sections and footer. Scoped colour correction restores readable hero headings, copy and buttons; rendered contrast and brand-navigation checks remain mandatory. The Linux Foundation artwork is the previously merged local logo. Only this intentional mobile baseline is refreshed; desktop and all other fingerprints and global tolerances are unchanged."
     },
     "ibm-desktop": {
       "width": 1440,
-      "height": 3520,
-      "dhash": "0024000115019080",
-      "avgLuma": 231.671875
+      "height": 4541,
+      "dhash": "88000000d4000000",
+      "avgLuma": 220.640625,
+      "sourceWorkflowRun": 45549928716,
+      "sourceHead": "288a28ac6dfd76ffaf9b17dbc37a337de6afe3c8",
+      "reviewNote": "Reviewed the full CI screenshot against run 43447211862. The single shared header moves the page content upward by 56px; aligned main-content pixels are identical across rows 160-4199 of the current capture. The catalogue retains 104 matching courses, 400 references, 12 cards and page 1 of 9. The compact footer and page content remain visible without clipping. All fingerprint tolerances are unchanged."
     },
     "learn-desktop": {
       "width": 1440,
-      "height": 4649,
-      "dhash": "f880019004510000",
-      "avgLuma": 209
+      "height": 4460,
+      "dhash": "9888019090031124",
+      "avgLuma": 211.515625,
+      "sourceWorkflowRun": 45549928716,
+      "sourceHead": "288a28ac6dfd76ffaf9b17dbc37a337de6afe3c8",
+      "reviewNote": "Reviewed the complete CI screenshot against run 44749756254. Removing the approved second navigation row shortens the page by 44px; the aligned hero, five learning-route cards, five vendor cards, capability links, process, FAQs and footer retain their layout. All fingerprint tolerances are unchanged."
     },
     "comptia-desktop": {
       "width": 1440,
-      "height": 3436,
-      "dhash": "546aaa5151242000",
-      "avgLuma": 229.8
+      "height": 3130,
+      "dhash": "f6aaaa51d1404000",
+      "avgLuma": 225.578125,
+      "sourceWorkflowRun": 48918510044,
+      "sourceHead": "c75d386838ec1d4af1331529bd46b29845821988",
+      "reviewNote": "Reviewed both stable CI captures after the shared Academy shell and theme update. The heading, 13 certification cards, actions, pricing note and compact footer remain present and readable without clipping. Fingerprint tolerances are unchanged."
     },
     "ibm-mobile": {
       "width": 390,
-      "height": 6658,
-      "dhash": "304099e10101a800",
-      "avgLuma": 240.6
+      "height": 10225,
+      "dhash": "0000000000002000",
+      "avgLuma": 241.15625,
+      "sourceWorkflowRun": 43447211862,
+      "sourceHead": "a6f478f3975889358fabb6f06c84cf6f100ce497",
+      "reviewNote": "Reviewed November 13 CI screenshot; IBM course grid has expanded while canonical page header, search/filters, cards and footer remain usable without horizontal overflow."
     },
     "publisher-mobile": {
       "width": 390,
-      "height": 2069,
-      "dhash": "0080000024000000",
-      "avgLuma": 242.3
+      "height": 1955,
+      "dhash": "0000009c01000000",
+      "avgLuma": 254.9375,
+      "sourceWorkflowRun": 48918510044,
+      "sourceHead": "c75d386838ec1d4af1331529bd46b29845821988",
+      "reviewNote": "Reviewed the complete CI mobile screenshot after the shared Academy shell and theme update. Publisher content, navigation and compact footer remain present without clipping or horizontal overflow. Fingerprint tolerances are unchanged."
     },
     "forms-mobile": {
       "width": 390,
-      "height": 5570,
-      "dhash": "aa40790140018000",
-      "avgLuma": 195.4375
+      "height": 5143,
+      "dhash": "0000808000000000",
+      "avgLuma": 251.8125,
+      "sourceWorkflowRun": 48918510044,
+      "sourceHead": "c75d386838ec1d4af1331529bd46b29845821988",
+      "reviewNote": "Reviewed the complete CI mobile screenshot after the shared Academy shell and theme update. Assessment content, response workflow, direct-form fallback and footer remain accessible without clipping or horizontal overflow. Fingerprint tolerances are unchanged."
     },
     "self-paced-desktop": {
       "width": 1440,
-      "height": 7383,
-      "dhash": "c08001a501060101",
-      "avgLuma": 241.4
+      "height": 7684,
+      "dhash": "c101312101212191",
+      "avgLuma": 243.984375,
+      "sourceWorkflowRun": 48918510044,
+      "sourceHead": "c75d386838ec1d4af1331529bd46b29845821988",
+      "reviewNote": "Reviewed both stable CI captures after the shared Academy shell and theme update. All 38 course cards, search filters, actions, featured links and footer remain legible without clipping. Fingerprint tolerances are unchanged."
     },
     "forms-desktop": {
       "width": 1440,
-      "height": 3161,
-      "dhash": "8080a0a1a1212100",
-      "avgLuma": 213
+      "height": 2921,
+      "dhash": "048490c080000000",
+      "avgLuma": 247.671875,
+      "sourceWorkflowRun": 48918510044,
+      "sourceHead": "c75d386838ec1d4af1331529bd46b29845821988",
+      "reviewNote": "Reviewed the complete CI desktop screenshot after the shared Academy shell and theme update. Assessment content, response workflow, direct-form fallback and footer remain accessible without clipping. Fingerprint tolerances are unchanged."
     },
     "learn-mobile": {
       "width": 390,
-      "height": 7826,
-      "dhash": "2580000100090900",
-      "avgLuma": 219.5
+      "height": 8266,
+      "dhash": "1f00b00000d50900",
+      "avgLuma": 214.40625,
+      "sourceWorkflowRun": 48918510044,
+      "sourceHead": "c75d386838ec1d4af1331529bd46b29845821988",
+      "reviewNote": "Reviewed the complete CI mobile screenshot after the shared Academy shell and theme update. Learning routes, vendor paths, capability links, process, FAQs and compact footer remain accessible without clipping or horizontal overflow. Fingerprint tolerances are unchanged."
     },
     "home-desktop": {
       "width": 1440,
@@ -113,24 +153,30 @@
     },
     "microsoft-desktop": {
       "width": 1440,
-      "height": 5636,
-      "dhash": "5001990101010109",
-      "avgLuma": 210.7
+      "height": 5522,
+      "dhash": "100111aa01010109",
+      "avgLuma": 209.234375,
+      "sourceWorkflowRun": 44749756254,
+      "sourceHead": "9e62e6f97b08f6f8ea2b2b1ba491102c1ba0297d",
+      "reviewNote": "Reviewed the full CI screenshot and compared against unchanged main run 44746536673. The compact shared footer intentionally shortens the page and centres smaller social icons and legal links. Main content and navigation remain present without clipping; fingerprint tolerances are unchanged."
     },
     "cisco-desktop": {
       "width": 1440,
-      "height": 4308,
-      "dhash": "0101a0012118d100",
-      "avgLuma": 235.734375,
-      "sourceWorkflowRun": 41294615488,
-      "sourceHead": "02a1e4f67f504984186b6cdbda8c52d438aebbfe",
-      "reviewNote": "Reviewed captured PNG: official NetAcad programme mark and membership content; homepage has six cards in two desktop rows. No clipping or horizontal overflow. Tolerances unchanged."
+      "height": 5025,
+      "dhash": "012500a501080000",
+      "avgLuma": 246.09375,
+      "sourceWorkflowRun": 48918510044,
+      "sourceHead": "c75d386838ec1d4af1331529bd46b29845821988",
+      "reviewNote": "Reviewed the complete CI desktop screenshot after the shared Academy shell and theme update. Cisco programme content, course cards, actions, membership material and compact footer remain visible without clipping. Fingerprint tolerances are unchanged."
     },
     "comptia-mobile": {
       "width": 390,
-      "height": 9529,
-      "dhash": "800101010181c001",
-      "avgLuma": 219.5
+      "height": 8884,
+      "dhash": "e401010101010100",
+      "avgLuma": 253.140625,
+      "sourceWorkflowRun": 48918510044,
+      "sourceHead": "c75d386838ec1d4af1331529bd46b29845821988",
+      "reviewNote": "Reviewed the complete CI mobile screenshot after the shared Academy shell and theme update. All 13 certification cards, prices, actions, pricing note and compact footer remain readable without clipping or horizontal overflow. Fingerprint tolerances are unchanged."
     }
   }
 }
