@@ -5,7 +5,7 @@
   if (typeof document === "undefined") return;
   if (window.SKUNKWORKS_ACADEMY_PAGE_CONTRACT) return;
 
-  var VERSION = "2026.09.07.1";
+  var VERSION = "2026.11.05.2";
   var FORMS_VERSION = "2026.09.07.1";
   var PUBLIC_ROOT = "https://www.skunkworksacademy.com/";
   var host = String(window.location && window.location.hostname || "").toLowerCase();
@@ -58,10 +58,10 @@
 
   function faviconSpec() {
     return [
-      { rel: "icon", href: FAVICON_LIGHT, media: "", sizes: "32x32" },
+      { rel: "icon", href: FAVICON_LIGHT, media: "", sizes: "96x96" },
       { rel: "shortcut icon", href: FAVICON_LIGHT, media: "", sizes: "" },
-      { rel: "icon", href: FAVICON_LIGHT, media: "(prefers-color-scheme: light)", sizes: "32x32" },
-      { rel: "icon", href: FAVICON_DARK, media: "(prefers-color-scheme: dark)", sizes: "32x32" }
+      { rel: "icon", href: FAVICON_LIGHT, media: "(prefers-color-scheme: light)", sizes: "96x96" },
+      { rel: "icon", href: FAVICON_DARK, media: "(prefers-color-scheme: dark)", sizes: "96x96" }
     ];
   }
 
@@ -80,9 +80,22 @@
     });
   }
 
+  function installTouchIcon(head) {
+    var expected = ASSET_ROOT + "images/apple-touch-icon.png?v=2026.11.05.2";
+    var icons = Array.prototype.slice.call(document.querySelectorAll('link[rel="apple-touch-icon"], link[rel="apple-touch-icon-precomposed"]'));
+    if (icons.length === 1 && icons[0].getAttribute("href") === expected && icons[0].getAttribute("sizes") === "180x180") return;
+    icons.forEach(function (node) { node.remove(); });
+    var touch = document.createElement("link");
+    touch.rel = "apple-touch-icon"; touch.href = expected; touch.sizes = "180x180";
+    touch.setAttribute("data-skunkworks-touch-icon", "canonical");
+    head.appendChild(touch);
+  }
+
   function ensureCanonicalFavicons() {
     var head = document.head || document.documentElement;
-    if (!head || canonicalFaviconsAreCurrent()) return;
+    if (!head) return;
+    installTouchIcon(head);
+    if (canonicalFaviconsAreCurrent()) return;
 
     Array.prototype.slice.call(document.querySelectorAll('link[rel~="icon"], link[rel="shortcut icon"]'))
       .forEach(function (node) {
@@ -138,7 +151,6 @@
 
   function ensureFormsExperience() {
     if (!isFormsPage) return;
-    ensureStylesheet("data-skunkworks-design-system", "forms-canonical", FORMS_DESIGN_SYSTEM);
     ensureStylesheet("data-skunkworks-forms-style", "canonical", FORMS_STYLES);
     ensureScript("data-skunkworks-global-nav", "forms-canonical", FORMS_GLOBAL_NAV);
     if (document.body) document.body.setAttribute("data-skunkworks-forms-theme", "canonical");
@@ -188,6 +200,7 @@
 
   function classifySurface(element) {
     if (!element || element.closest('[data-swa-contrast="preserve"]')) return;
+    if (element.closest('[data-swa-theme-scope="isolated"]')) return;
     if (element.closest('.swa-global-nav, .swa-global-footer, .site-footer, footer')) return;
 
     var background = effectiveBackground(element);
@@ -235,7 +248,7 @@
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["class", "style", "data-theme", "data-swa-theme", "data-swa-surface", "data-swa-contrast"]
+      attributeFilter: ["class", "style", "data-theme", "data-swa-theme", "data-swa-surface", "data-swa-contrast", "data-swa-theme-scope"]
     });
   }
 
@@ -244,7 +257,6 @@
     formsVersion: FORMS_VERSION,
     faviconLight: FAVICON_LIGHT,
     faviconDark: FAVICON_DARK,
-    formsDesignSystem: FORMS_DESIGN_SYSTEM,
     formsStyles: FORMS_STYLES,
     refresh: refreshSurfaceContracts
   };

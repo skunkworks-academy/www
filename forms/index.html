@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-ZA">
+<html lang="en-ZA" class="career-assessment-root">
 <head>
   <!-- Skunkworks Academy global shell: managed -->
   <meta name="skunkworks:org" content="skunkworks-academy" />
@@ -13,10 +13,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Career Growth and Learning Assessment | Skunkworks Academy Forms</title>
   <meta name="color-scheme" content="light dark" data-skunkworks-color-scheme="canonical" />
-  <link rel="icon" type="image/png" sizes="32x32" href="https://www.skunkworksacademy.com/images/favicon-black.png?v=2026.09.07.1" data-skunkworks-favicon="canonical" />
-  <link rel="shortcut icon" type="image/png" href="https://www.skunkworksacademy.com/images/favicon-black.png?v=2026.09.07.1" data-skunkworks-favicon="canonical" />
-  <link rel="icon" type="image/png" sizes="32x32" href="https://www.skunkworksacademy.com/images/favicon-black.png?v=2026.09.07.1" media="(prefers-color-scheme: light)" data-skunkworks-favicon="canonical" />
-  <link rel="icon" type="image/png" sizes="32x32" href="https://www.skunkworksacademy.com/images/favicon-white.png?v=2026.09.07.1" media="(prefers-color-scheme: dark)" data-skunkworks-favicon="canonical" />
+  <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" data-skunkworks-favicon="canonical" />
+  <link rel="shortcut icon" type="image/png" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" data-skunkworks-favicon="canonical" />
+  <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" media="(prefers-color-scheme: light)" data-skunkworks-favicon="canonical" />
+  <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search-dark.png?v=2026.11.05.2" media="(prefers-color-scheme: dark)" data-skunkworks-favicon="canonical" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://www.skunkworksacademy.com/images/apple-touch-icon.png?v=2026.11.05.2" data-skunkworks-touch-icon="canonical" />
   <meta name="description" content="Complete the Skunkworks Academy Career Growth and Learning Assessment. Responses are captured through Microsoft Forms for Excel reporting and training-team follow-up." />
   <meta name="author" content="Skunkworks Academy" />
   <meta name="robots" content="noindex, follow">
@@ -25,10 +26,6 @@
   <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)" />
 
   <link rel="canonical" href="https://www.skunkworksacademy.com/forms/">
-
-  
-  
-  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/skunkworks-academy/.github/refs/heads/main/images/favicon-black.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Skunkworks Academy" />
@@ -56,369 +53,272 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  
-
-  <style>
-    :root {
-      --bg: #050505;
-      --panel: #101010;
-      --panel-2: #171717;
-      --text: #f5f5f5;
-      --muted: #a3a3a3;
-      --line: #2a2a2a;
-      --soft-line: rgba(255, 255, 255, 0.12);
-      --accent: #7c3aed;
-      --accent-2: #06b6d4;
-      --green: #22c55e;
-      --warning: #f59e0b;
-      --radius: 24px;
-      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
-      --max: 1180px;
+  <link rel="stylesheet" href="/assets/assessment-chat.css?v=2026.09.08.1" />
+  <style id="career-assessment-group-theme">
+    /* Skunkworks Group semantic tokens v1.0.0, reviewed snapshot.
+       Source: https://github.com/skunkworks-africa/brand/blob/main/tokens.css
+       Blob: 30d32113d811cc7ac52312518290a800fcb239cc
+       Prefix isolates the Group roles from legacy Academy --sk-* aliases.
+       The Academy shell retains ownership of navigation, footer and theme selection. */
+    :root.career-assessment-root {
+      color-scheme: light;
+      --ca-bg: #ffffff;
+      --ca-surface: #f2f2f2;
+      --ca-layer: #fafafa;
+      --ca-text: #111111;
+      --ca-muted: #595959;
+      --ca-border: #d4d4d4;
+      --ca-control-border: #767676;
+      --ca-action: #111111;
+      --ca-on-action: #ffffff;
+      --ca-hover: #e5e5e5;
+      --ca-focus: #005fcc;
+      --ca-link: #005fcc;
+      --ca-warning: #805600;
+      --ca-font: Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --ca-mono: 'Cascadia Code', Consolas, monospace;
+      --ca-space-1: 4px;
+      --ca-space-2: 8px;
+      --ca-space-3: 12px;
+      --ca-space-4: 16px;
+      --ca-space-6: 24px;
+      --ca-space-8: 32px;
+      --ca-space-12: 48px;
+      --ca-space-16: 64px;
+      --ca-radius: 8px;
+      --ca-duration: 160ms;
+      --ca-ease: cubic-bezier(.2,0,.2,1);
     }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: Inter, "IBM Plex Sans", Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      background:
-        radial-gradient(circle at top left, rgba(124, 58, 237, 0.24), transparent 34rem),
-        radial-gradient(circle at top right, rgba(6, 182, 212, 0.2), transparent 30rem),
-        linear-gradient(180deg, #050505 0%, #070707 48%, #f4f7fb 48%, #f4f7fb 100%);
-      color: var(--text);
-      line-height: 1.6;
+    :root.career-assessment-root[data-theme="dark"],
+    :root.career-assessment-root:not([data-theme="light"]):not([data-theme="dark"])[data-swa-theme="dark"] {
+      color-scheme: dark;
+      --ca-bg: #111111;
+      --ca-surface: #202020;
+      --ca-layer: #171717;
+      --ca-text: #f5f5f5;
+      --ca-muted: #b8b8b8;
+      --ca-border: #454545;
+      --ca-control-border: #999999;
+      --ca-action: #f5f5f5;
+      --ca-on-action: #111111;
+      --ca-hover: #303030;
+      --ca-focus: #91caff;
+      --ca-link: #91caff;
+      --ca-warning: #f2cc70;
     }
-
-    a { color: inherit; }
-
-    .shell {
-      width: min(var(--max), calc(100% - 32px));
-      margin: auto;
+    @media (prefers-color-scheme: dark) {
+      :root.career-assessment-root:not([data-theme="light"]):not([data-theme="dark"]):not([data-swa-theme="light"]):not([data-swa-theme="dark"]) {
+        color-scheme: dark;
+        --ca-bg: #111111;
+        --ca-surface: #202020;
+        --ca-layer: #171717;
+        --ca-text: #f5f5f5;
+        --ca-muted: #b8b8b8;
+        --ca-border: #454545;
+        --ca-control-border: #999999;
+        --ca-action: #f5f5f5;
+        --ca-on-action: #111111;
+        --ca-hover: #303030;
+        --ca-focus: #91caff;
+        --ca-link: #91caff;
+        --ca-warning: #f2cc70;
+      }
     }
-
-    .hero {
-      padding: 76px 0 42px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      align-items: center;
+    /* Explicitly scoped specificity is required because the shared Academy
+       compatibility styles are loaded again by the global shell. */
+    html.career-assessment-root,
+    body#career-assessment-page {
+      background: var(--ca-bg) !important;
+      color: var(--ca-text) !important;
     }
-
-    .eyebrow {
-      margin: 0 0 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: #a5f3fc;
-      font-size: 12px;
-      font-weight: 900;
+    body#career-assessment-page { min-height:100vh; margin:0; padding-inline:0 !important; }
+    #main.career-assessment {
+      box-sizing:border-box; min-width:0; width:100%; max-width:none;
+      margin:0; padding:0 0 var(--ca-space-16);
+      font:400 1rem/1.6 var(--ca-font) !important;
+      background:var(--ca-bg) !important; color:var(--ca-text) !important;
     }
-
-    h1,
-    h2,
-    h3,
-    p { margin-top: 0; }
-
-    h1 {
-      margin-bottom: 20px;
-      font-size: clamp(44px, 7.6vw, 88px);
-      line-height: 0.92;
-      letter-spacing: -0.075em;
+    #main.career-assessment *, #main.career-assessment *::before, #main.career-assessment *::after { box-sizing:border-box; }
+    #main.career-assessment .shell {
+      width:min(1200px, calc(100% - clamp(32px, 6vw, 96px)));
+      max-width:1200px; margin-inline:auto; min-width:0;
     }
-
-    .lead {
-      max-width: 760px;
-      margin-bottom: 0;
-      color: #d8d8d8;
-      font-size: clamp(18px, 2vw, 23px);
-      line-height: 1.45;
+    #main.career-assessment .hero {
+      display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+      gap:clamp(24px,5vw,64px); align-items:center;
+      padding:clamp(32px,7vw,64px) 0 var(--ca-space-12);
+      background:var(--ca-bg) !important; color:var(--ca-text) !important;
+      border-radius:0; box-shadow:none;
     }
-
-    .actions {
-      margin-top: 28px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+    #main.career-assessment :is(h1,h2,h3,p) { margin-top:0; }
+    #main.career-assessment :is(h1,h2,h3) {
+      font-family:var(--ca-font) !important; color:var(--ca-text) !important;
+      font-weight:700; letter-spacing:-.035em; opacity:1 !important;
     }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      cursor: pointer;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 10px 14px;
-      text-decoration: none;
-      color: var(--muted);
-      font-weight: 800;
-      transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    #main.career-assessment h1 {
+      font-size:clamp(2.25rem,5vw,4.5rem) !important;
+      line-height:1.04; margin-bottom:var(--ca-space-6); overflow-wrap:break-word;
     }
-
-    .btn:hover {
-      color: var(--text);
-      border-color: #555;
-      transform: translateY(-1px);
+    #main.career-assessment h2 {
+      font-size:clamp(1.25rem,2vw,1.65rem) !important;
+      line-height:1.25; margin-bottom:var(--ca-space-3);
     }
-
-    .primary {
-      color: #fff !important;
-      border: 0 !important;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 18px 48px rgba(6, 182, 212, 0.2);
+    #main.career-assessment :where(p,li,.lead,.signal-list span:not(.tick),.status-card span,.assessment-card span) {
+      color:var(--ca-muted) !important; opacity:1 !important;
     }
-
-    .secondary {
-      background: rgba(255, 255, 255, 0.06);
+    #main.career-assessment strong { color:var(--ca-text) !important; }
+    #main.career-assessment .eyebrow {
+      color:var(--ca-link) !important; margin:0 0 var(--ca-space-4);
+      font-size:.75rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
     }
-
-    .hero-card,
-    .panel,
-    .status-card {
-      border: 1px solid var(--soft-line);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.035));
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
+    #main.career-assessment .lead { font-size:clamp(1rem,1.6vw,1.2rem); max-width:65ch; margin-bottom:0; }
+    #main.career-assessment .actions { display:flex; flex-wrap:wrap; gap:var(--ca-space-3); margin-top:var(--ca-space-6); }
+    #main.career-assessment .btn {
+      display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+      max-width:100%; padding:12px 16px; border:1px solid var(--ca-control-border) !important;
+      border-radius:var(--ca-radius) !important; font:600 .9375rem/1.3 var(--ca-font) !important;
+      text-decoration:none !important; text-align:center; cursor:pointer; white-space:normal;
+      overflow-wrap:anywhere; box-shadow:none !important; transition:background-color var(--ca-duration) var(--ca-ease);
     }
-
-    .hero-card {
-      padding: 26px;
+    #main.career-assessment .btn.primary {
+      background:var(--ca-action) !important; color:var(--ca-on-action) !important;
+      border-color:var(--ca-action) !important;
     }
-
-    .hero-card h2 {
-      margin-bottom: 12px;
-      font-size: 24px;
-      letter-spacing: -0.035em;
+    #main.career-assessment .btn.secondary {
+      background:var(--ca-bg) !important; color:var(--ca-text) !important;
     }
-
-    .hero-card p { color: var(--muted); }
-
-    .signal-list {
-      display: grid;
-      gap: 12px;
-      margin: 22px 0 0;
-      padding: 0;
-      list-style: none;
+    #main.career-assessment .btn:hover {
+      background:var(--ca-hover) !important; color:var(--ca-text) !important;
+      border-color:var(--ca-control-border) !important; transform:none;
     }
-
-    .signal-list li {
-      display: grid;
-      grid-template-columns: 28px 1fr;
-      gap: 12px;
-      color: #d6d6d6;
-      align-items: start;
+    #main.career-assessment a:focus-visible {
+      outline:3px solid var(--ca-focus) !important; outline-offset:3px !important;
     }
-
-    .tick {
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      display: inline-grid;
-      place-items: center;
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
-      font-weight: 900;
-      font-size: 13px;
+    #main.career-assessment :is(.hero-card,.panel,.status-card,.assessment-card) {
+      min-width:0; border:1px solid var(--ca-border) !important; border-radius:var(--ca-radius);
+      background:var(--ca-layer) !important; color:var(--ca-text) !important; box-shadow:none !important;
     }
-
-    .main-content {
-      padding: 6px 0 84px;
-      color: #111827;
+    #main.career-assessment .hero-card { padding:clamp(20px,3vw,32px); }
+    #main.career-assessment .hero-card p { margin-bottom:var(--ca-space-4); }
+    #main.career-assessment .signal-list { list-style:none; display:grid; gap:0; padding:0; margin:0; }
+    #main.career-assessment .signal-list li {
+      display:grid; grid-template-columns:32px minmax(0,1fr); align-items:start;
+      gap:var(--ca-space-3); padding:var(--ca-space-4) 0; border-top:1px solid var(--ca-border);
+      overflow-wrap:anywhere;
     }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 0.72fr 1.28fr;
-      gap: 24px;
-      align-items: start;
+    #main.career-assessment .signal-list li:last-child { padding-bottom:0; }
+    #main.career-assessment .tick {
+      display:grid; place-items:center; width:28px; height:28px; border-radius:var(--ca-radius);
+      font:600 .875rem/1 var(--ca-mono); color:var(--ca-text) !important; background:var(--ca-surface) !important;
     }
-
-    .panel {
-      background: #fff;
-      border-color: #d9e2ef;
-      color: #111827;
+    #main.career-assessment .main-content { padding:0; scroll-margin-top:100px; background:var(--ca-bg) !important; }
+    #main.career-assessment .layout { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr); gap:var(--ca-space-6); align-items:start; }
+    #main.career-assessment .panel { background:var(--ca-bg) !important; }
+    #main.career-assessment :is(.panel-inner,.form-frame-header,.form-access,.fallback) {
+      min-width:0; padding:clamp(16px,3vw,24px); background:var(--ca-bg) !important; color:var(--ca-text) !important;
     }
-
-    .panel-inner { padding: 26px; }
-
-    .panel h2 {
-      margin-bottom: 12px;
-      font-size: 26px;
-      line-height: 1.1;
-      letter-spacing: -0.04em;
+    #main.career-assessment .sticky { position:static; }
+    #main.career-assessment .process { display:grid; gap:var(--ca-space-3); margin:var(--ca-space-6) 0 0; }
+    #main.career-assessment .assessment-card {
+      display:grid; gap:var(--ca-space-2); padding:var(--ca-space-4);
+      text-decoration:none; overflow-wrap:anywhere; transition:background-color var(--ca-duration) var(--ca-ease);
     }
-
-    .panel p,
-    .panel li { color: #5b6577; }
-
-    .sticky { position: sticky; top: 100px; }
-
-    .process {
-      display: grid;
-      gap: 14px;
-      margin: 20px 0 0;
-      padding: 0;
-      list-style: none;
+    #main.career-assessment .assessment-card:hover { background:var(--ca-hover) !important; border-color:var(--ca-control-border) !important; }
+    #main.career-assessment .assessment-card .assessment-card__cta {
+      color:var(--ca-link) !important; font-weight:600; text-decoration:underline; text-underline-offset:.18em;
     }
-
-    .process li {
-      border: 1px solid #e1e8f3;
-      border-radius: 18px;
-      padding: 16px;
-      background: #f8fafc;
+    #main.career-assessment .meta-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));
+      gap:var(--ca-space-3); margin-top:var(--ca-space-6);
     }
-
-    .process strong {
-      display: block;
-      margin-bottom: 4px;
-      color: #111827;
+    #main.career-assessment .status-card { padding:var(--ca-space-4); overflow-wrap:anywhere; font-size:.875rem; }
+    #main.career-assessment .status-card strong { display:block; margin-bottom:var(--ca-space-1); }
+    #main.career-assessment .form-frame-wrap { overflow:visible; }
+    #main.career-assessment .form-frame-header { border-radius:var(--ca-radius) var(--ca-radius) 0 0; }
+    #main.career-assessment .form-frame-header p:last-of-type { margin-bottom:0; }
+    #main.career-assessment .form-access {
+      background:var(--ca-surface) !important; border-block:1px solid var(--ca-border) !important;
     }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 18px;
+    #main.career-assessment .form-access p { margin:0 0 var(--ca-space-3); }
+    #main.career-assessment :is(.notice,.form-status-note) {
+      margin-top:var(--ca-space-6); padding:var(--ca-space-4); border:1px solid var(--ca-border) !important;
+      border-inline-start:4px solid var(--ca-warning) !important; border-radius:var(--ca-radius);
+      background:var(--ca-layer) !important; color:var(--ca-text) !important; overflow-wrap:anywhere;
     }
-
-    .status-card {
-      padding: 16px;
-      color: #111827;
-      background: #f8fafc;
-      border-color: #e1e8f3;
-      box-shadow: none;
+    #main.career-assessment .notice strong { display:block; margin-bottom:var(--ca-space-1); }
+    #main.career-assessment .form-status-note { margin-bottom:0; font-size:.875rem; }
+    /* Microsoft hosts the assessment document; its own theme and controls are
+       independent of this parent. Keep the existing white iframe canvas. */
+    #main.career-assessment iframe {
+      display:block; width:100%; max-width:100%; height:1180px; min-height:900px;
+      border:0; background:#fff !important; color-scheme:light;
     }
-
-    .status-card strong {
-      display: block;
-      margin-bottom: 2px;
+    #main.career-assessment .fallback { border-top:1px solid var(--ca-border); border-radius:0 0 var(--ca-radius) var(--ca-radius); }
+    #main.career-assessment .fallback p { margin:0 0 var(--ca-space-4); }
+    @media (max-width:900px) {
+      #main.career-assessment :is(.hero,.layout) { grid-template-columns:minmax(0,1fr); }
+      #main.career-assessment iframe { height:1020px; }
     }
-
-    .status-card span {
-      color: #64748b;
-      font-size: 0.94rem;
+    @media (max-width:560px) {
+      #main.career-assessment { padding-bottom:var(--ca-space-12); }
+      #main.career-assessment .hero { padding:var(--ca-space-8) 0; gap:var(--ca-space-6); }
+      #main.career-assessment .btn { width:100%; }
+      #main.career-assessment iframe { height:940px; }
+      #main.career-assessment .layout { gap:var(--ca-space-4); }
     }
-
-    .form-frame-wrap {
-      overflow: hidden;
-      border-radius: var(--radius);
+    @media (prefers-reduced-motion:reduce) {
+      #main.career-assessment *, #main.career-assessment *::before, #main.career-assessment *::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
     }
-
-    .form-frame-header {
-      padding: 24px 26px;
-      border-bottom: 1px solid #d9e2ef;
-      background: linear-gradient(135deg, #ffffff, #f7fbff);
+    @media (forced-colors:active) {
+      #main.career-assessment a:focus-visible { outline-color:Highlight !important; }
+      #main.career-assessment :is(.btn,.assessment-card) { border-color:ButtonText !important; }
     }
-
-    .form-frame-header p { margin-bottom: 0; }
-
-    iframe {
-      display: block;
-      width: 100%;
-      height: 1180px;
-      border: 0;
-      background: #fff;
-    }
-
-    .fallback {
-      padding: 18px 26px 26px;
-      border-top: 1px solid #d9e2ef;
-      background: #fff;
-    }
-
-    .fallback p {
-      margin: 0 0 14px;
-      color: #5b6577;
-    }
-
-    .notice {
-      margin-top: 24px;
-      padding: 18px;
-      border-radius: 18px;
-      border: 1px solid #fde68a;
-      background: #fffbeb;
-      color: #713f12;
-    }
-
-    .notice strong { display: block; margin-bottom: 4px; }
-
-    .ops {
-      margin-top: 24px;
-    }
-
-    .ops code {
-      word-break: break-word;
-      border-radius: 8px;
-      padding: 2px 6px;
-      background: #eef2ff;
-      color: #3730a3;
-    }
-
-    .footer {
-      padding: 28px 0 36px;
-      color: #68758b;
-      text-align: center;
-    }
-
-    @media (max-width: 920px) {
-      .hero,
-      .layout,
-      .meta-grid { grid-template-columns: 1fr; }
-      .sticky { position: static; }
-      iframe { height: 1020px; }
-    }
-
-    @media (max-width: 700px) {
-      .hero { padding-top: 48px; }
-      .panel-inner,
-      .form-frame-header,
-      .fallback,
-      .hero-card { padding: 22px; }
-      .btn { width: 100%; }
-      iframe { height: 940px; }
+    @media print {
+      :root.career-assessment-root {
+      --ca-bg: #ffffff !important;
+      --ca-surface: #f2f2f2 !important;
+      --ca-layer: #fafafa !important;
+      --ca-text: #111111 !important;
+      --ca-muted: #595959 !important;
+      --ca-border: #d4d4d4 !important;
+      --ca-control-border: #767676 !important;
+      --ca-action: #111111 !important;
+      --ca-on-action: #ffffff !important;
+      --ca-hover: #e5e5e5 !important;
+      --ca-focus: #005fcc !important;
+      --ca-link: #005fcc !important;
+      --ca-warning: #805600 !important;
+        color-scheme:light !important;
+      }
+      #main.career-assessment :is(.hero,.layout) { display:block; }
+      #main.career-assessment :is(.hero-card,.panel) { margin-bottom:var(--ca-space-4); }
+      #main.career-assessment iframe { display:none; }
     }
   </style>
-  <script defer src="https://www.skunkworksacademy.com/assets/academy-navigation.js?v=2026.07.04" data-skunkworks-global-nav="v3"></script>
-  
-  
-    
-  
-    
-  
-    
-  
-    
-  
-  
-  
-                                                                                                        <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/skunkworks-design-system.css?v=2026.08.20.1&rev=2026.08.20.1" data-skunkworks-design-system="forms-canonical" />
-  <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-page-contract.css?v=2026.09.07.1" data-skunkworks-page-contract="css" />
-  <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-forms.css?v=2026.09.07.1" data-skunkworks-forms-style="canonical" />
-  <script defer src="https://www.skunkworksacademy.com/assets/academy-navigation.js?v=2026.09.08.1&rev=2026.09.08.1" data-skunkworks-global-nav="forms-canonical"></script>
-  <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.1" data-skunkworks-brand-theme="canonical" />
-  <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-theme-conformance.css?v=2026.09.08.1" data-skunkworks-theme-conformance="canonical" />
-  <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.09.07.1" data-skunkworks-page-contract="runtime"></script>
+      <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-forms.css?v=2026.09.07.1" data-skunkworks-forms-style="canonical" />
+  <script defer src="https://www.skunkworksacademy.com/assets/academy-navigation.js?v=2026.09.08.3&rev=2026.09.08.3" data-skunkworks-global-nav="forms-canonical"></script>
+  <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
+  <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2" data-skunkworks-page-contract="runtime"></script>
 </head>
-<body data-ad-inventory="ineligible">
-  <main>
-    <section class="shell hero">
+<body id="career-assessment-page" data-ad-inventory="ineligible">
+  <main id="main" class="career-assessment" data-swa-contrast="preserve">
+    <section class="shell hero" aria-labelledby="career-assessment-title">
       <div>
         <p class="eyebrow">Forms • Career Pathways • Learner Intake</p>
-        <h1>Career Growth and Learning Assessment</h1>
+        <h1 id="career-assessment-title">Career Growth and Learning Assessment</h1>
         <p class="lead">
           Complete the assessment to help Skunkworks Academy map your current capability, preferred learning style,
           professional development goals, technology interests and certification pathway.
         </p>
         <div class="actions">
           <a class="btn primary" href="#assessment-form">Start Assessment</a>
-          <a class="btn secondary" href="https://forms.office.com/r/3pDGVLp645" target="_blank" rel="noopener noreferrer">Open in Microsoft Forms</a>
+          <a class="btn secondary" href="https://forms.cloud.microsoft/r/QNJTXN6VDF?origin=lprLink" target="_blank" rel="noopener noreferrer">Open in Microsoft Forms</a>
         </div>
       </div>
 
       <aside class="hero-card" aria-label="Assessment response workflow">
         <h2>Response workflow</h2>
-        <p>Use the embedded Microsoft Form below for controlled capture, reporting and follow-up.</p>
+        <p>Use the Microsoft Forms assessment to submit your learner onboarding information.</p>
         <ul class="signal-list">
           <li><span class="tick">1</span><span>Responses are submitted through Microsoft Forms.</span></li>
           <li><span class="tick">2</span><span>Training operations can review and export responses in Excel.</span></li>
@@ -433,13 +333,28 @@
           <div class="panel-inner">
             <h2>Assessment coverage</h2>
             <p>This intake captures the information required to recommend a fit-for-purpose Skunkworks Academy learning path.</p>
-            <ul class="process">
-              <li><strong>Member information</strong><span>Contact details, current position, department and professional links.</span></li>
-              <li><strong>Professional preferences</strong><span>Technology domains, partner alignment and project interests.</span></li>
-              <li><strong>Career goals</strong><span>Short-, medium- and long-term development outcomes.</span></li>
-              <li><strong>Learning readiness</strong><span>Time allocation, preferred learning mode, work style and mentoring needs.</span></li>
-              <li><strong>Skills and experience</strong><span>Leadership exposure, technical capability, collaboration preferences and growth barriers.</span></li>
-            </ul>
+            <div class="process" aria-label="Choose an AI-guided assessment">
+              <a class="assessment-card" href="/forms/assessments/member-profile/">
+                <strong>Member profile</strong>
+                <span>Current role, work context, prior learning and the evidence you already have.</span>
+                <span class="assessment-card__cta">Start AI assessment →</span>
+              </a>
+              <a class="assessment-card" href="/forms/assessments/professional-preferences/">
+                <strong>Professional preferences</strong>
+                <span>Technology domains, partner alignment, project interests and possible specialisations.</span>
+                <span class="assessment-card__cta">Start AI assessment →</span>
+              </a>
+              <a class="assessment-card" href="/forms/assessments/career-goals/">
+                <strong>Career goals</strong>
+                <span>Short-, medium- and long-term outcomes, target roles and evidence of progress.</span>
+                <span class="assessment-card__cta">Start AI assessment →</span>
+              </a>
+              <a class="assessment-card" href="/forms/assessments/learning-readiness/">
+                <strong>Learning readiness</strong>
+                <span>Time allocation, preferred learning mode, technical baseline, work style and mentoring needs.</span>
+                <span class="assessment-card__cta">Start AI assessment →</span>
+              </a>
+            </div>
 
             <div class="notice">
               <strong>Operational note</strong>
@@ -450,19 +365,24 @@
 
         <section class="panel form-frame-wrap" aria-labelledby="form-title">
           <div class="form-frame-header">
-            <p class="eyebrow" style="color:#2563eb;margin-bottom:10px;">Microsoft Forms Embed</p>
-            <h2 id="form-title">Start the Career Growth and Learning Assessment</h2>
-            <p>Complete all required fields. The training team will use your responses for pathway mapping, mentoring and follow-up.</p>
+            <p class="eyebrow">Microsoft Forms Embed</p>
+            <h2 id="form-title">Complete the full Career Growth and Learning Assessment</h2>
+            <p>Use the four AI-guided assessments above for focused discovery, or complete the full Microsoft Form for pathway mapping and training-team follow-up.</p>
             <div class="meta-grid">
               <div class="status-card"><strong>Destination</strong><span>training@skunkworksacademy.com</span></div>
               <div class="status-card"><strong>Reporting</strong><span>Excel response workbook</span></div>
-              <div class="status-card"><strong>Form ID</strong><span>3pDGVLp645</span></div>
+              <div class="status-card"><strong>Form link</strong><span>QNJTXN6VDF</span></div>
             </div>
           </div>
 
-          <iframe
+          <div class="form-access">
+            <p><strong>Start here:</strong> Open the official onboarding assessment directly in Microsoft Forms. The embedded view is provided below for convenience.</p>
+            <a class="btn primary" href="https://forms.cloud.microsoft/r/QNJTXN6VDF?origin=lprLink" target="_blank" rel="noopener noreferrer">Complete onboarding assessment ↗</a>
+            <p class="form-status-note">If Microsoft Forms says “not accepting responses”, the form owner must enable <strong>Accept responses</strong> in Microsoft Forms settings. Website styling cannot override this Microsoft 365 restriction.</p>
+          </div>
+          <iframe loading="lazy" width="640" height="900"
             title="Career Growth and Learning Assessment Microsoft Form"
-            src="https://forms.office.com/r/3pDGVLp645?embed=true"
+            src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=5I0ul2Xjo0OZ7MhqDMJJ6EvS4P7oUe9GseHKwEZhfn9UMjJOVlNKR0xIM1pHOUM3N05IT0lSOTkyMS4u&embed=true"
             allowfullscreen
             webkitallowfullscreen
             mozallowfullscreen
@@ -471,32 +391,19 @@
 
           <div class="fallback">
             <p>If the embedded form does not load correctly, open the secure Microsoft Forms page directly.</p>
-            <a class="btn primary" href="https://forms.office.com/r/3pDGVLp645" target="_blank" rel="noopener noreferrer">Open Assessment Form</a>
+            <a class="btn primary" href="https://forms.cloud.microsoft/r/QNJTXN6VDF?origin=lprLink" target="_blank" rel="noopener noreferrer">Open Assessment Form</a>
           </div>
         </section>
       </div>
 
-      <section class="panel ops" aria-labelledby="automation-title">
-        <div class="panel-inner">
-          <h2 id="automation-title">Excel and email routing requirement</h2>
-          <p>
-            Configure the Microsoft 365 owner account for this form so each submission is captured in the response Excel workbook and emailed to
-            <a href="mailto:training@skunkworksacademy.com"><code>training@skunkworksacademy.com</code></a>.
-          </p>
-          <ol class="process">
-            <li><strong>Excel capture</strong><span>Open the form in Microsoft Forms, go to Responses, and use the Excel response workbook for reporting.</span></li>
-            <li><strong>Email notification</strong><span>Create a Power Automate flow: When a new response is submitted → Get response details → Send an email to training@skunkworksacademy.com.</span></li>
-            <li><strong>Test submission</strong><span>Submit one internal test response from this page and verify the Excel row and training mailbox notification.</span></li>
-          </ol>
-        </div>
-      </section>
+      <!-- Operational Microsoft 365 setup steps belong in the administrator handbook, not the learner-facing assessment. -->
 
     </section>
   </main>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
-

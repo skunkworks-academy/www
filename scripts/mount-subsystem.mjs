@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 
 function readArgs(argv) {
   const out = {};
@@ -47,13 +48,41 @@ if (!args.source || !mount) {
 if (!fs.existsSync(source)) throw new Error(`Subsystem source does not exist: ${source}`);
 
 const targetMount = path.resolve(mount);
+const routedSource = path.join(source, mount);
+// Preserve explicitly named first-party routes when composing an independently built catalogue.
+const preserve = String(args.preserve || "").split(",").filter(Boolean).map(value => safeRelative(value.trim(), "preserved route"));
+// Validate all preserved routes before touching the existing mount. Docusaurus
+// can publish a route as either a directory or a flat .html file; the latter
+// can shadow a preserved directory when publication resolves a course URL.
+for (const route of preserve) {
+  const existing = path.join(targetMount, route);
+  if (!fs.existsSync(existing)) throw new Error(`Preserved route missing: ${route}`);
+  const incoming = path.join(routedSource, route);
+  if (fs.existsSync(incoming) || fs.existsSync(incoming + ".html")) {
+    throw new Error(`Catalogue conflicts with preserved route: ${route}`);
+  }
+}
+const preserved = fs.mkdtempSync(path.join(os.tmpdir(), "academy-mount-"));
+for (const route of preserve) {
+  const existing = path.join(targetMount, route);
+  fs.cpSync(existing, path.join(preserved, route), { recursive: true });
+}
 fs.rmSync(targetMount, { recursive: true, force: true });
 fs.mkdirSync(targetMount, { recursive: true });
 
-const routedSource = path.join(source, mount);
 if (fs.existsSync(routedSource) && fs.statSync(routedSource).isDirectory()) {
   fs.cpSync(routedSource, targetMount, { recursive: true });
 }
+
+for (const route of preserve) {
+  const destination = path.join(targetMount, route);
+  if (fs.existsSync(destination) || fs.existsSync(destination + ".html")) {
+    throw new Error(`Catalogue conflicts with preserved route: ${route}`);
+  }
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.cpSync(path.join(preserved, route), destination, { recursive: true });
+}
+fs.rmSync(preserved, { recursive: true, force: true });
 
 const landingSource = path.join(source, landing);
 if (fs.existsSync(landingSource)) {
@@ -105,24 +134,32 @@ for (const file of htmlFiles) {
   fs.writeFileSync(file, html);
 }
 
-/* Webpack/Docusaurus runtimes can calculate lazy-loaded chunk URLs from a
-   root public path even after HTML references have been mounted below a
-   subsystem route. Rewrite only runtime bundles, where the public-path
-   assignment is authoritative, so dynamically imported chunks remain inside
-   /<mount>/assets instead of leaking back to /assets. */
-const jsRoot = path.join(targetMount, "assets", "js");
-if (fs.existsSync(jsRoot)) {
-  for (const entry of fs.readdirSync(jsRoot, { withFileTypes: true })) {
-    if (!entry.isFile() || !/^runtime~.*\.js$/i.test(entry.name)) continue;
-    const runtimeFile = path.join(jsRoot, entry.name);
-    let runtime = fs.readFileSync(runtimeFile, "utf8");
-    runtime = runtime.replace(/([A-Za-z_$][\w$]*\.p=)"\/"(?=[,;])/g, '$1"/' + mount + '/"');
-    fs.writeFileSync(runtimeFile, runtime);
-    if (/([A-Za-z_$][\w$]*\.p=)"\/"(?=[,;])/.test(runtime)) {
-      throw new Error(`${runtimeFile} still exposes a root webpack public path; lazy chunks must stay below /${mount}/`);
+// Docusaurus webpack chunks can encode a root publicPath even after the HTML
+// asset URLs have been remapped. Rewrite only the subsystem's own JS bundles;
+// this preserves hydration, lazy imports and independent asset isolation.
+const javascriptRoot = path.join(targetMount, "assets");
+let patchedChunks = 0;
+function rewriteSubsystemJavascript(directory) {
+  for (const entry of fs.readdirSync(directory, {withFileTypes: true})) {
+    const filename = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      rewriteSubsystemJavascript(filename);
+      continue;
+    }
+    if (!entry.isFile() || !entry.name.endsWith(".js")) continue;
+    const original = fs.readFileSync(filename, "utf8");
+    const scopedPrefix = "/" + mount + "/";
+    const transformed = original
+      .replaceAll('.p="/"', '.p="' + scopedPrefix + '"')
+      .replaceAll('"/assets/', '"' + scopedPrefix + 'assets/')
+      .replaceAll("'/assets/", "'" + scopedPrefix + "assets/");
+    if (transformed !== original) {
+      fs.writeFileSync(filename, transformed);
+      patchedChunks += 1;
     }
   }
 }
+if (fs.existsSync(javascriptRoot)) rewriteSubsystemJavascript(javascriptRoot);
 
 const index = path.join(targetMount, "index.html");
 if (!fs.existsSync(index)) throw new Error(`Mounted subsystem did not produce /${mount}/index.html`);
@@ -144,5 +181,6 @@ console.log(JSON.stringify({
   source,
   mount: `/${mount}`,
   htmlDocuments: htmlFiles.length,
-  isolatedAssets
+  isolatedAssets,
+  patchedChunks
 }, null, 2));

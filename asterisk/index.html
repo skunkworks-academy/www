@@ -12,204 +12,13 @@
   <!-- /Skunkworks Academy global shell: managed -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Asterisk Courses and Learning Content</title>
+    <title>Mastering Asterisk – From Beginner to Expert | Skunkworks Academy</title>
   <meta name="color-scheme" content="light dark" data-skunkworks-color-scheme="canonical" />
-  <link rel="icon" type="image/png" sizes="32x32" href="https://www.skunkworksacademy.com/images/favicon-black.png?v=2026.09.07.1" data-skunkworks-favicon="canonical" />
-  <link rel="shortcut icon" type="image/png" href="https://www.skunkworksacademy.com/images/favicon-black.png?v=2026.09.07.1" data-skunkworks-favicon="canonical" />
-  <link rel="icon" type="image/png" sizes="32x32" href="https://www.skunkworksacademy.com/images/favicon-black.png?v=2026.09.07.1" media="(prefers-color-scheme: light)" data-skunkworks-favicon="canonical" />
-  <link rel="icon" type="image/png" sizes="32x32" href="https://www.skunkworksacademy.com/images/favicon-white.png?v=2026.09.07.1" media="(prefers-color-scheme: dark)" data-skunkworks-favicon="canonical" />
-  <link href="https://github.com/skunkworksza/Courses/blob/3cc43b4ebc8d17def29e19f19a6545ce9681dd52/css/styles.css" rel="stylesheet"/>
-    <link href="https://unpkg.com/carbon-components/css/carbon-components.min.css" rel="stylesheet"/>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-            background-color: #121212;
-            color: #fff;
-        }
-        header {
-            background-color: #333;
-            color: #fff;
-            padding: 10px 0;
-            text-align: center;
-        }
-        header img {
-            max-width: 100%;
-            height: auto;
-        }
-        nav ul {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        nav ul li {
-            margin: 0 15px;
-            position: relative;
-        }
-        nav ul li a {
-            color: #fff;
-            text-decoration: none;
-            display: block;
-            padding: 10px;
-        }
-        nav ul li ul {
-            display: none;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            background-color: #333;
-            padding: 0;
-            margin: 0;
-            list-style-type: none;
-            z-index: 1000;
-        }
-        nav ul li:hover ul {
-            display: block;
-        }
-        nav ul li ul li a {
-            padding: 10px 15px;
-        }
-        .section {
-            padding: 20px;
-            margin: 20px 0;
-        }
-        .welcome-section {
-            background-color: #000000;
-            text-align: center;
-            color: #ffffff;
-            padding: 20px;
-            box-shadow: none;
-        }
-        .welcome-section-content {
-            background-color: #000000;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            border: 2px solid #ffffff;
-            border-radius: 8px;
-        }
-        .grid-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-        form {
-            display: flex;
-            flex-direction: column;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        form input, form textarea, form button {
-            margin-bottom: 10px;
-            padding: 10px;
-            font-size: 1em;
-            width: 100%;
-            box-sizing: border-box;
-        }
-        footer {
-            background-color: #333;
-            color: #fff;
-            text-align: center;
-            padding: 10px 0;
-        }
-        button {
-            background-color: #333;
-            color: #fff;
-            border: none;
-            padding: 10px 15px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-        button:hover {
-            background-color: #555;
-        }
-        .partners-list {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            text-align: center;
-        }
-        .partner-item {
-            background-color: #ffffff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .partner-item img {
-            max-width: 100%;
-            max-height: 100px;
-            object-fit: contain;
-        }
-        .statistics {
-            text-align: center;
-            margin-top: 20px;
-        }
-        .divider {
-            height: 2px;
-            background-color: #444;
-            margin: 20px 0;
-        }
-        .centered-container {
-            max-width: 800px;
-            margin: 0 auto;
-            background-color: #ffffff;
-            padding: 20px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-            border-radius: 8px;
-            text-align: center;
-            color: #000;
-        }
-        .libutton {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 7px;
-            text-align: center;
-            outline: none;
-            text-decoration: none !important;
-            color: #ffffff !important;
-            width: 200px;
-            height: 32px;
-            border-radius: 16px;
-            background-color: #ffffff;
-            font-family: "SF Pro Text", Helvetica, sans-serif;
-            margin: 10px auto;
-        }
-        .icon {
-            width: 20px;
-            height: 20px;
-            margin-right: 5px;
-        }
-        .service-icon {
-            width: 40px;
-            height: 40px;
-            display: block;
-            margin: 0 auto 10px auto;
-        }
-        /* Mobile Styles */
-        @media (max-width: 768px) {
-            .grid-container {
-                grid-template-columns: 1fr;
-            }
-            nav ul {
-                flex-direction: column;
-            }
-            nav ul li {
-                margin: 10px 0;
-            }
-            .partners-list {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" data-skunkworks-favicon="canonical" />
+  <link rel="shortcut icon" type="image/png" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" data-skunkworks-favicon="canonical" />
+  <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" media="(prefers-color-scheme: light)" data-skunkworks-favicon="canonical" />
+  <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search-dark.png?v=2026.11.05.2" media="(prefers-color-scheme: dark)" data-skunkworks-favicon="canonical" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://www.skunkworksacademy.com/images/apple-touch-icon.png?v=2026.11.05.2" data-skunkworks-touch-icon="canonical" />
   <script defer src="https://www.skunkworksacademy.com/assets/academy-navigation.js?v=2026.07.04" data-skunkworks-global-nav="v3"></script>
   
   
@@ -224,117 +33,26 @@
   
   
                                                                       <link rel="canonical" href="https://www.skunkworksacademy.com/asterisk/">
-                                  <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-page-contract.css?v=2026.09.07.1" data-skunkworks-page-contract="css" />
-  <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.1" data-skunkworks-brand-theme="canonical" />
-  <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-theme-conformance.css?v=2026.09.08.1" data-skunkworks-theme-conformance="canonical" />
-  <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.09.07.1" data-skunkworks-page-contract="runtime"></script>
+                                                                                                                                                                                                                                                                                                                                                                                  <style>
+main.ast-lesson{max-width:68rem;margin:0 auto;padding:clamp(1rem,4vw,3rem);color:var(--sk-text-primary);font-family:var(--sk-font-sans)}
+.ast-lesson section{margin-block:2rem}
+.ast-lesson h1{font-size:clamp(2rem,4vw,3.25rem);line-height:1.15}
+.ast-lesson h2{font-size:clamp(1.35rem,3vw,2rem)}
+.ast-lesson p,.ast-lesson li{line-height:1.6}
+.ast-lesson pre{overflow-x:auto;padding:1rem;border:1px solid var(--sk-border-subtle);border-radius:var(--sk-radius-sm);background:var(--sk-layer-02);color:var(--sk-text-primary);font-family:var(--sk-font-mono)}
+.ast-lesson a{text-decoration:underline;text-underline-offset:.18em}
+.ast-lesson a:focus-visible{outline:2px solid var(--sk-focus);outline-offset:3px}
+.ast-lesson .ast-note{padding:1rem;border:1px solid var(--sk-border-strong);border-radius:var(--sk-radius-sm);background:var(--sk-layer-01)}
+.ast-lesson .ast-eyebrow{color:var(--sk-text-secondary);font-weight:600}
+.ast-lesson code{overflow-wrap:anywhere}
+.ast-lesson pre code{overflow-wrap:normal;white-space:pre}
+</style>
+          <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
+  <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2" data-skunkworks-page-contract="runtime"></script>
 </head>
-<body data-ad-inventory="ineligible">
-<header>
-  <!-- Skunkworks Academy global shell: managed -->
-  <meta name="skunkworks:org" content="skunkworks-academy" />
-  <meta name="skunkworks:repo" content=".github" />
-  <meta name="skunkworks:repo-sitemap" content="https://www.skunkworksacademy.com/repositories/" />
-  <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-global.css?v=2026.06.24" data-skunkworks-global-style="v1" />
-  <link rel="sitemap" type="text/html" title="Skunkworks Academy Repository Sitemap" href="https://www.skunkworksacademy.com/repositories/" data-skunkworks-org-sitemap="v1" />
-  
-  <!-- /Skunkworks Academy global shell: managed -->
-    <nav>
-        <ul>
-            <li><a href="https://skunkworks.africa/index.html"><img alt="Home" class="icon" src="https://raw.githubusercontent.com/skunkworksza/Media/0b53a76fb034583714f1660a8f0dfe6c405928b6/carbon/application.svg"/>Home</a></li>
-            <li>
-                <a href="#"><img alt="Training" class="icon" src="https://raw.githubusercontent.com/skunkworksza/Media/0b53a76fb034583714f1660a8f0dfe6c405928b6/carbon/training.svg"/>Training</a>
-                <ul>
-                    <li><a href="https://skunkworks.africa/blended-learning.html"><img alt="Blended Learning" class="icon" src="https://raw.githubusercontent.com/skunkworksza/Media/0b53a76fb034583714f1660a8f0dfe6c405928b6/carbon/literature.svg"/>Blended Learning</a></li>
-                    <li><a href="https://skunkworks.africa/course-development.html"><img alt="Course Development" class="icon" src="https://raw.githubusercontent.com/skunkworksza/Media/0b53a76fb034583714f1660a8f0dfe6c405928b6/carbon/presentation.svg"/>Course Development</a></li>
-                    <li><a href="https://skunkworks.africa/project-mentoring.html"><img alt="Project Mentoring" class="icon" src="https://raw.githubusercontent.com/skunkworksza/Media/0b53a76fb034583714f1660a8f0dfe6c405928b6/carbon/presenter.svg"/>Project Mentoring</a></li>
-                    <li><a href="https://skunkworks.africa/performance-support.html"><img alt="Performance Support Tools" class="icon" src="https://raw.githubusercontent.com/skunkworksza/Media/0b53a76fb034583714f1660a8f0dfe6c405928b6/carbon/support--services.svg"/>Performance Support Tools</a></li>
-                    <li><a href="https://skunkworks.africa/training-programs.html"><img alt="Training Programs" class="icon" src="https://raw.githubusercontent.com/skunkworksza/Media/0b53a76fb034583714f1660a8f0dfe6c405928b6/carbon/professional--marketplace.svg"/>Training Programs</a></li>
-                </ul>
-            </li>
-            <li>
-                <a href="#"><img alt="Services" class="icon" src="https://raw.githubusercontent.com/skunkworksza/Media/0b53a76fb034583714f1660a8f0dfe6c405928b6/carbon/automation--software.svg"/>Services</a>
-                <ul>
-                    <li><a href="https://skunkworks.africa/software-development.html"><img alt="Software Development" class="icon" src="https://raw.githubusercontent.com/skunkworksza/Media/0b53a76fb034583714f1660a8f0dfe6c405928b6/carbon/software.svg"/>Software Development</a></li>
-                    <li><a href="https://skunkworks.africa/hardware-software.html"><img alt="Hardware and Software" class="icon" src="https://raw.githubusercontent.com/skunkworksza/Media/0b53a76fb034583714f1660a8f0dfe6c405928b6/carbon/server--rack.svg"/>HW/SW Solutions</a></li>
-                    <li><a href="https://skunkworks.africa/managed-cloud.html"><img alt="Managed Cloud Services" class="icon" src="https://raw.githubusercontent.com/skunkworksza/Media/bd6b329933add88d1b2fbd81339a6a2cf0683aaa/carbon/cloud--managed--services.svg"/>Managed Cloud</a></li>
-                    <li><a href="https://skunkworks.africa/technical-support.html"><img alt="Technical Support Services" class="icon" src="https://raw.githubusercontent.com/skunkworksza/Media/0b53a76fb034583714f1660a8f0dfe6c405928b6/carbon/support--services.svg"/>Technical Support</a></li>
-                    <li><a href="https://skunkworks.africa/placement-recruitment.html"><img alt="Placements" class="icon" src="https://raw.githubusercontent.com/skunkworksza/Media/0b53a76fb034583714f1660a8f0dfe6c405928b6/carbon/global--partner%20(1).svg"/>Placements</a></li>
-                </ul>
-            </li>
-            <li><a href="#contact"><img alt="Contact" class="icon" src="https://raw.githubusercontent.com/skunkworksza/Media/0b53a76fb034583714f1660a8f0dfe6c405928b6/carbon/bluepages.svg"/>Contact</a></li>
-        </ul>
-    </nav>
-</header>
-<main class="bx--content">
-    <section class="welcome-section">
-        <div class="welcome-section-content">
-            <h1>Welcome to Skunkworks Asterisk Course Catalog</h1>
-            <p>Welcome to the Skunkworks EdTech Course Catalog dedicated to Asterisk. This section is your comprehensive resource for mastering Asterisk, the open-source framework for building communications applications. Whether you're a beginner or looking to deepen your knowledge, our curated content will guide you through every step of learning and using Asterisk effectively.</p>
-        </div>
-    </section>
-    <section class="section">
-        <h2 class="bx--type-productive-heading-01">Table of Contents</h2>
-        <ul>
-            <li><a href="#asterisk-basics">Asterisk Basics</a></li>
-            <li><a href="#installation-and-configuration">Installation and Configuration</a></li>
-            <li><a href="#voip-and-pbx-systems">VoIP and PBX Systems</a></li>
-            <li><a href="#advanced-asterisk-features">Advanced Asterisk Features</a></li>
-            <li><a href="#troubleshooting-and-maintenance">Troubleshooting and Maintenance</a></li>
-        </ul>
-    </section>
-    <section id="asterisk-basics" class="section">
-        <h2>Asterisk Basics</h2>
-        <ul>
-            <li><strong>Introduction to Asterisk</strong><br>Understand what Asterisk is, its historical background, and its importance in modern telecommunications.</li>
-            <li><strong>Getting Started with Asterisk</strong><br>Learn the foundational concepts and get ready to explore the capabilities of Asterisk.</li>
-        </ul>
-    </section>
-    <section id="installation-and-configuration" class="section">
-        <h2>Installation and Configuration</h2>
-        <ul>
-            <li><strong>Preparing the Linux Environment</strong><br>Ensure your Linux system is ready for Asterisk installation.</li>
-            <li><strong>Asterisk Installation Process</strong><br>Detailed step-by-step guide to install Asterisk on a Linux-based system.</li>
-            <li><strong>Initial Configuration of Asterisk</strong><br>Set up and configure basic VoIP components, including extensions and SIP accounts.</li>
-        </ul>
-    </section>
-    <section id="voip-and-pbx-systems" class="section">
-        <h2>VoIP and PBX Systems</h2>
-        <ul>
-            <li><strong>Setting Up a Basic VoIP Environment</strong><br>Hands-on lab to install and configure Asterisk, and set up basic VoIP components.</li>
-            <li><strong>Configuring IP PBX and Conferencing System</strong><br>Learn how to set up and manage an IP PBX and conferencing system within Asterisk.</li>
-        </ul>
-    </section>
-    <section id="advanced-asterisk-features" class="section">
-        <h2>Advanced Asterisk Features</h2>
-        <ul>
-            <li><strong>VoIP Phone and SIP Configuration</strong><br>Configure and register a VoIP phone with Asterisk, and set up SIP settings.</li>
-            <li><strong>Developing Custom Voicemail Applications</strong><br>Build and manage custom voicemail applications tailored to specific requirements.</li>
-            <li><strong>Advanced Dial Plans and Features</strong><br>Design and implement complex dial plans using advanced Asterisk features like call queues and IVR.</li>
-        </ul>
-    </section>
-    <section id="troubleshooting-and-maintenance" class="section">
-        <h2>Troubleshooting and Maintenance</h2>
-        <ul>
-            <li><strong>Troubleshooting Common Issues</strong><br>Identify and resolve common problems in Asterisk setups using diagnostic tools and best practices.</li>
-        </ul>
-    </section>
-    <section class="section">
-        <h2>External Resources</h2>
-        <ul>
-            <li><a href="https://www.asterisk.org">Asterisk Official Website</a></li>
-            <li><a href="https://wiki.asterisk.org/wiki/display/AST/Home">Asterisk Documentation</a></li>
-            <li><a href="https://www.oreilly.com/library/view/asterisk-the-definitive/9781449332433/">Asterisk: The Definitive Guide, 4th Edition</a></li>
-            <li><a href="https://github.com/asterisk/asterisk">GitHub: The Asterisk Project</a></li>
-            <li><a href="https://community.asterisk.org">Asterisk Community Forums</a></li>
-            <li><a href="https://www.asterisk.org/blog/">Asterisk Blog</a></li>
-        </ul>
-    </section>
+<body data-ad-inventory="ineligible"><noscript><nav aria-label="Academy fallback navigation"><a href="/">Academy home</a> · <a href="/asterisk/">Asterisk course</a> · <a href="/learn/">Learning</a></nav></noscript>
+<main id="main-content" class="ast-lesson"><p class="ast-eyebrow"><a href="/asterisk/">Mastering Asterisk</a> · VoIP &amp; PBX · Course pathway</p><h1>Mastering Asterisk – From Beginner to Expert</h1>
+<p>Curriculum revision under review. AST-101 is a design exercise; AST-102 is a draft live lab pending runtime acceptance. Subsequent independent assessments are planned.</p><section><h2>Table of contents</h2><nav aria-label="Course sections"><ul><li><a href="#asterisk-basics">Asterisk basics</a></li><li><a href="#installation-and-configuration">Installation and configuration</a></li><li><a href="#voip-and-pbx-systems">VoIP and PBX systems</a></li><li><a href="#advanced-asterisk-features">Advanced Asterisk features</a></li><li><a href="#troubleshooting-and-maintenance">Troubleshooting and maintenance</a></li></ul></nav></section><section id="asterisk-basics"><h2>Asterisk basics</h2><p>PBX, SIP signalling, RTP media and PJSIP objects. <a href="https://github.com/skunkworks-academy/labs-guides/tree/main/tracks/asterisk/AST-101">AST-101: PBX Foundations</a> (90 min, independent design assessment).</p></section><section id="installation-and-configuration"><h2>Installation and configuration</h2><p><a href="installing-asterisk-and-basic-configuration.html">Installation lesson</a> · <a href="https://github.com/skunkworks-academy/labs-guides/tree/main/tracks/asterisk/AST-102">AST-102</a> (150 min, draft independent live assessment). Asterisk 22 LTS, digest authentication and isolated internal routes.</p></section><section id="voip-and-pbx-systems"><h2>VoIP and PBX systems</h2><p><a href="basic-voip-setup.html">Basic VoIP setup</a> · <a href="voip-phone-and-sip-configuration.html">Phone registration</a> · <a href="custom-voicemail-application.html">Voicemail and forwarding</a> (AST-103 planned).</p></section><section id="advanced-asterisk-features"><h2>Advanced Asterisk features</h2><p><a href="advanced-dial-plans.html">ConfBridge, queues and IVR</a> (AST-104 planned). Secure operations and ARI automation (AST-106/107) are planned.</p></section><section id="troubleshooting-and-maintenance"><h2>Troubleshooting and maintenance</h2><p><a href="troubleshooting-common-issues.html">Diagnostics and recovery</a> (AST-105 planned).</p></section><section><h2>Assessment and resources</h2><p>Independent scenarios, rubrics and private evidence. No cumulative final project. <a href="https://github.com/skunkworks-academy/www/blob/main/asterisk/course-outline.md">Full course outline</a> · <a href="https://docs.asterisk.org/">Official Asterisk documentation</a> · <a href="https://github.com/skunkworks-academy/asterisk">Reference repository</a></p></section>
 </main>
-<footer>
-    <p>Â© 2024 Skunkworks. All rights reserved.</p>
-</footer>
-<script src="https://unpkg.com/carbon-components/scripts/carbon-components.min.js"></script>
 </body>
 </html>
-
