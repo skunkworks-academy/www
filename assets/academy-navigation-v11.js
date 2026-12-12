@@ -4,6 +4,7 @@
 
   var VERSION = "2026.09.08.2";
   var REVISION = "2026.09.08.2";
+  var BRAND_THEME_VERSION = "2026.09.08.3";
   var BRAND_THEME_REVISION = "2026.11.05.2";
   var FOOTER_REVISION = "2026.11.20.2";
   var NAVIGATION_REVISION = "2026.12.06.1";
@@ -171,7 +172,8 @@
 
   function assetUrl(root, file) {
     var revision = file === "skunkworks-footer.js" ? FOOTER_REVISION : file === "skunkworks-ui.js" ? NAVIGATION_REVISION : file === "academy-brand-theme.css" ? BRAND_THEME_REVISION : REVISION;
-    return root + file + "?v=" + VERSION + "&rev=" + revision;
+    var version = file === "academy-brand-theme.css" ? BRAND_THEME_VERSION : VERSION;
+    return root + file + "?v=" + version + "&rev=" + revision;
   }
 
   window.SKUNKWORKS_ACADEMY_SHELL = Object.assign(window.SKUNKWORKS_ACADEMY_SHELL || {}, {
