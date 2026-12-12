@@ -98,7 +98,7 @@ jobs:
       - name: Verify canonical contract assets exist
         shell: bash
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           test -s favicon.ico
           test -s images/favicon-search.png
           test -s images/favicon-search-dark.png
