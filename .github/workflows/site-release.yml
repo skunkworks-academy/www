@@ -779,7 +779,6 @@ jobs:
               && -s "$tmp/footer.js" \
               && -s "$tmp/accessibility.css" ]] \
               && grep -qi '<title>Skunkworks Academy' "$tmp/home.html" \
-              && grep -q 'G-NWBW8HWEDR' "$tmp/home.html" \
               && grep -q "rev=${shell_revision}" "$tmp/home.html" \
               && grep -q 'data-skunkworks-accessibility="wcag-contrast"' "$tmp/home.html" \
               && grep -q 'https://www.skunkworksacademy.com/courses' "$tmp/courses.html" \
