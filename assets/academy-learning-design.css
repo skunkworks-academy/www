@@ -75,7 +75,7 @@
 .ald-faq summary { padding:18px 0; cursor:pointer; font-weight:750; color:var(--ald-ink); }
 .ald-faq details[open] summary { border-bottom:1px solid var(--ald-line); }
 .ald-faq details p { color:var(--ald-muted); margin:16px 0 22px; }
-.ald-cta { background:linear-gradient(110deg,#03033a,#102361); color:#fff; padding:clamp(52px,6vw,80px) 0; }
+.ald-cta { background:linear-gradient(110deg,#03033a,#102361); background-color:#03033a; color:#fff; padding:clamp(52px,6vw,80px) 0; }
 .ald-cta__inner { display:flex; align-items:center; justify-content:space-between; gap:30px; }
 .ald-cta h2 { color:#fff; }
 .ald-cta .ald-kicker { color:#cce3ff; }
