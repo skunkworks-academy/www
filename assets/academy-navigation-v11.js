@@ -331,6 +331,10 @@
     var section = currentSection();
     if (brandText.textContent !== section.label) brandText.textContent = section.label;
     brandText.setAttribute("data-skunkworks-section-label", section.label);
+    // Keep the visible section in the home link's accessible name for speech input.
+    var home = brandText.closest("a.swa-global-nav__brand");
+    var name = "Skunkworks Academy " + section.label + (section.label === "Home" ? "" : " - Home");
+    if (home && home.getAttribute("aria-label") !== name) home.setAttribute("aria-label", name);
     return true;
   }
 
