@@ -106,17 +106,21 @@ function managedInjection(file) {
 }
 
 function normalize(html, file) {
-  let next = stripManagedAssets(stripIconLinks(html));
+  const icons = `\n  ${COLOR_SCHEME}\n${FAVICON_INJECTION}`;
+  const injection = managedInjection(file);
+  // Remove generated blocks with their whitespace before stripping legacy tags.
+  // Otherwise each pass leaves more indentation in front of the theme link.
+  const source = html.replace(icons, '').replace(`${injection}\n`, '');
+  let next = stripManagedAssets(stripIconLinks(source));
 
   if (/<\/title\s*>/i.test(next)) {
-    next = next.replace(/<\/title\s*>/i, (match) => `${match}\n  ${COLOR_SCHEME}\n${FAVICON_INJECTION}`);
+    next = next.replace(/<\/title\s*>/i, (match) => `${match}${icons}`);
   } else if (/<head\b[^>]*>/i.test(next)) {
-    next = next.replace(/<head\b[^>]*>/i, (match) => `${match}\n  ${COLOR_SCHEME}\n${FAVICON_INJECTION}`);
+    next = next.replace(/<head\b[^>]*>/i, (match) => `${match}${icons}`);
   } else {
     throw new Error(`Malformed HTML document cannot receive canonical favicon: ${file}`);
   }
 
-  const injection = managedInjection(file);
   if (/<\/head\s*>/i.test(next)) {
     next = next.replace(/<\/head\s*>/i, `${injection}\n</head>`);
   } else if (/<\/body\s*>/i.test(next)) {
