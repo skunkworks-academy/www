@@ -54,6 +54,7 @@ test('workspace labels follow the authorized bridge without changing links; publ
     f.update({ workspaceRole });
     assert.equal(f.query('.swa-global-nav__brand-text').textContent, label);
     assert.equal(f.query('.swa-global-nav__brand-text').dataset.skunkworksSectionLabel, label);
+    assert.ok(brand.getAttribute('aria-label').startsWith(brand.textContent.trim()));
     assert.equal(brand.href, href);
     assert.equal(f.query('.swa-global-nav__top-menu'), null);
     assert.ok(!f.document.body.classList.contains('swa-has-top-menu'));

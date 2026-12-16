@@ -333,6 +333,7 @@
     brandText.className = "swa-global-nav__brand-text";
     brandText.textContent = "Home";
     brandCopy.appendChild(brandName);
+    brandCopy.appendChild(document.createTextNode(" "));
     brandCopy.appendChild(brandText);
     brand.appendChild(brandCopy);
 
