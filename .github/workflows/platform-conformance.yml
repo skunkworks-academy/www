@@ -104,7 +104,7 @@ jobs:
         run: >-
           node scripts/verify-composed-site.mjs
           --base-url http://127.0.0.1:4175/
-          --routes /,/courses/,/learn/,/ibm/,/microsoft/,/cisco/,/comptia/,/course-registration/,/forms/,/self-paced/,/slides/
+          --routes /,/courses/,/courses/microsoft-365-azure-mcp-operations,/learn/,/ibm/,/microsoft/,/cisco/,/comptia/,/course-registration/,/forms/,/self-paced/,/slides/
 
       - name: Browser-check course header, footer, registration, contrast and responsive layouts
         env:

@@ -38,9 +38,6 @@
     "validate:homepage-hero": "node --test tests/homepage-hero.test.mjs",
     "cisco:generate": "node scripts/build-cisco-catalogue.mjs"
   },
-  "dependencies": {
-    "cheerio": "^1.0.0-rc.12"
-  },
   "engines": {
     "node": ">=24"
   }

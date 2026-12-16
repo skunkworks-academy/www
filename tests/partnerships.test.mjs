@@ -7,7 +7,7 @@ const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const partners = readFileSync(new URL('../partners/index.html', import.meta.url), 'utf8');
 const styles = readFileSync(new URL('../assets/academy-partnerships.css', import.meta.url), 'utf8');
 
-test('homepage contains all six featured partners and routes to their partnership detail cards', () => {
+test('homepage contains all eight featured partners and routes to their partnership detail cards', () => {
   const section = home.match(/<ul class="swa-partnerships__grid">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(section, 'homepage partnership grid exists');
   for (const [name, anchor] of [
@@ -22,7 +22,7 @@ test('homepage contains all six featured partners and routes to their partnershi
     assert.match(section, new RegExp('<h3>' + name + '</h3>'), name + ' is prominently named');
     assert.match(partners, new RegExp('id="' + anchor + '"'), name + ' detail target exists');
   }
-  assert.equal((section.match(/class="swa-partner swa-partner--summary"/g) || []).length, 6);
+  assert.equal((section.match(/class="swa-partner swa-partner--summary"/g) || []).length, 8);
 });
 
 test('Microsoft designation, badge and official directory link agree with the Partners page', () => {
@@ -33,7 +33,7 @@ test('Microsoft designation, badge and official directory link agree with the Pa
   assert.match(partners, /https:\/\/learn\.microsoft\.com\/en-us\/training\/educator-center\/programs\/global-training-partner\/find-global-training-partner/);
 });
 
-test('partner grid fits six cards in two desktop rows and retains tablet/mobile breakpoints', () => {
+test('partner grid fits featured cards in three columns and retains tablet/mobile breakpoints', () => {
   assert.match(styles, /grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/);
   assert.match(styles, /@media\s*\(max-width:\s*1000px\)[\s\S]*?repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(styles, /@media\s*\(max-width:\s*580px\)[\s\S]*?minmax\(0, 1fr\)/);

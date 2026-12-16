@@ -20,7 +20,7 @@ function fixture(t, url, { stale = false, missing = false } = {}) {
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(new URL(url).hostname);
   // Match the release workflow's localization of first-party HTML assets.
   let tag = local ? staticThemeTag.replace('https://www.skunkworksacademy.com', origin) : staticThemeTag;
-  if (stale) tag = tag.replace(/&rev=[^"]+/, '');
+  if (stale) tag = tag.replace(/&(?:amp;)?rev=[^"]+/, '');
   const dom = new JSDOM('<!doctype html><html><head>' + (missing ? '' : tag) + '</head><body><main>Content</main></body></html>', {
     url, runScripts: 'outside-only', pretendToBeVisual: true,
   });
