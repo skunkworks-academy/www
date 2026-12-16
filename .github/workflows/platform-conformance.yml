@@ -7,6 +7,8 @@ on:
       - 'assets/**'
       - 'scripts/**'
       - 'tests/platform-conformance.spec.js'
+      - 'tests/mount-preserved-course.test.mjs'
+      - 'tests/website-infrastructure-*.test.mjs'
       - 'academy-platform-contract.json'
       - '.github/workflows/platform-conformance.yml'
   push:
@@ -46,6 +48,9 @@ jobs:
       - name: Validate platform contract
         run: node scripts/validate-platform-contract.mjs
 
+      - name: Check Cisco catalogue and enrolment journey without sending requests
+        run: node scripts/test-cisco-journey.cjs
+
       - name: Build canonical course catalog
         working-directory: .course-catalog
         run: |
@@ -59,9 +64,11 @@ jobs:
             --mount courses \
             --landing courses.html \
             --manifest course-manifest.json \
-            --asset-dirs assets,img,downloads
+            --asset-dirs assets,img,downloads \
+            --preserve website-hosting-investigation
           node scripts/publish-course-contract.mjs \
             --source-sitemap .course-catalog/build/sitemap.xml
+          node scripts/publish-website-infrastructure-course.mjs
           rm -rf .course-catalog
 
       - name: Stage final composed artifact
@@ -78,7 +85,9 @@ jobs:
           node scripts/stamp-platform-contract.mjs academy-platform-contract.json _site/academy-platform-contract.json
 
       - name: Verify canonical course publication in the staged site
-        run: node scripts/publish-course-contract.mjs --verify --root _site
+        run: |
+          node scripts/publish-course-contract.mjs --verify --root _site
+          node scripts/verify-website-infrastructure-course.mjs --root _site
 
       - name: Start conformance preview
         run: |
@@ -95,12 +104,14 @@ jobs:
         run: >-
           node scripts/verify-composed-site.mjs
           --base-url http://127.0.0.1:4175/
-          --routes /,/courses/,/learn/,/ibm/,/microsoft/,/cisco/,/comptia/,/course-registration/,/forms/,/self-paced/,/slides/
+          --routes /,/courses/,/courses/microsoft-365-azure-mcp-operations,/learn/,/ibm/,/microsoft/,/cisco/,/comptia/,/course-registration/,/forms/,/self-paced/,/slides/
 
       - name: Browser-check course header, footer, registration, contrast and responsive layouts
         env:
           SKW_COURSE_TEST_ORIGIN: http://127.0.0.1:4175
-        run: node scripts/test-course-publishing-experience.mjs
+        run: |
+          node scripts/test-course-publishing-experience.mjs
+          node scripts/test-website-infrastructure-course.mjs
 
       - name: Run navigation, theme, favicon, canonical, search, auth-state and asset checks
         run: npx playwright test tests/platform-conformance.spec.js --reporter=line

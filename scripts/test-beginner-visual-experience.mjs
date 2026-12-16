@@ -1,5 +1,10 @@
 import fs from 'node:fs';
-import {chromium} from 'playwright';
+import {createRequire} from 'node:module';
+import {resolve} from 'node:path';
+const qaRequire=process.env.SKW_BROWSER_QA_ROOT
+  ? createRequire(resolve(process.env.SKW_BROWSER_QA_ROOT,'package.json'))
+  : createRequire(import.meta.url);
+const {chromium}=qaRequire('playwright');
 
 /**
  * Real Chromium conformance checks against the final Academy-composed site.
@@ -95,14 +100,27 @@ async function checkWorkbook(page,slug,path,full){
  actions+=4;
 }
 async function checkStudio(page,slug,path){
- const studio=page.locator('#learning-studio');
+ const studio=page.locator('#learning-studio[data-studio-ready="true"][aria-busy="false"]');
+ await studio.waitFor({state:'visible',timeout:20000}).catch(error=>{
+   throw new Error('React studio did not become ready '+slug+path,{cause:error});
+ });
  assert(await hasVisible(studio),'Missing interactive visual studio '+slug+path);
- const card=studio.locator('.studioFlip').first();
- await card.focus();
- await page.keyboard.press('Enter');
- assert((await card.getAttribute('aria-pressed'))==='true','Keyboard flip-card reveal failed '+slug+path);
- await page.keyboard.press('Space');
- assert((await card.getAttribute('aria-pressed'))==='false','Keyboard flip-card hide failed '+slug+path);
+ const card=studio.locator('button.studioFlip').first();
+ await card.waitFor({state:'visible',timeout:15000});
+ assert(await card.isEnabled(),'Hydrated flip card is disabled '+slug+path);
+ assert(await card.getAttribute('aria-pressed')==='false','Flip card must start unrevealed '+slug+path);
+ // Locator.press owns focus on the target, rather than using a page-level
+ // keyboard event after a separate focus call. Do not retry the activation:
+ // a double activation could hide a genuine interaction regression.
+ await card.press('Enter');
+ await card.and(page.locator('[aria-pressed="true"]')).waitFor({state:'visible',timeout:5000}).catch(async error=>{
+   const evidence=await card.evaluate(el=>({pressed:el.getAttribute('aria-pressed'),disabled:el.disabled,focused:document.activeElement===el,ready:el.closest('#learning-studio')?.getAttribute('data-studio-ready'),documentState:document.readyState}));
+   throw new Error('Keyboard flip-card reveal failed '+slug+path+' '+JSON.stringify(evidence),{cause:error});
+ });
+ await card.press('Space');
+ await card.and(page.locator('[aria-pressed="false"]')).waitFor({state:'visible',timeout:5000}).catch(error=>{
+   throw new Error('Keyboard flip-card hide failed '+slug+path,{cause:error});
+ });
  const approach=studio.locator('button[aria-expanded]').first();
  await approach.click();
  assert(await approach.getAttribute('aria-expanded')==='true','Worked example did not expand '+slug+path);
@@ -122,7 +140,7 @@ try {
  for(const viewport of [{width:390,height:844},{width:1280,height:900}]){
   const context=await browser.newContext({viewport,deviceScaleFactor:1,permissions:['clipboard-read','clipboard-write']});
   const page=await context.newPage();
-  for(const filename of ['skunkworks-ui.js','skunkworks-footer.js']){
+  for(const filename of ['skunkworks-ui.js','skunkworks-footer.js','academy-navigation-v11.js']){
    const body=fs.readFileSync('assets/'+filename,'utf8');
    await page.route('**/assets/'+filename+'*',route=>route.fulfill({status:200,contentType:'application/javascript',body}));
   }
@@ -179,8 +197,16 @@ try {
     if(path==='/')await checkHome(page,slug);
     if(path==='/assessment/knowledge-check/')await checkQuiz(page,slug);
     if(path.startsWith('/modules/')){
-      const details=page.locator('details summary').first();
-      if(await details.count()){await details.click();assert(await details.evaluate(el=>el.parentElement?.hasAttribute('open')),'Module self-check did not expand '+route);actions++;}
+      // The document includes hidden global drawer summaries; only the
+      // authored module content is a valid self-check target.
+      const details=page.locator('main article .theme-doc-markdown details > summary').first();
+      await details.waitFor({state:'visible',timeout:10000});
+      const initial=await details.evaluate(el=>el.parentElement?.hasAttribute('open'));
+      assert(initial===false,'Module self-check must start collapsed '+route);
+      await details.click();
+      await page.waitForFunction(()=>document.querySelector('main article .theme-doc-markdown details')?.hasAttribute('open')===true,null,{timeout:5000});
+      assert(await details.evaluate(el=>el.parentElement?.hasAttribute('open')),'Module self-check did not expand '+route);
+      actions++;
     }
     }
     assert(errors.length===0,route+' JavaScript error(s): '+errors.join(' | '));

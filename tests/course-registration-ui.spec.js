@@ -152,9 +152,21 @@ test('explicit light and dark themes keep form text readable', async ({ page }) 
       window.dispatchEvent(new CustomEvent('skunkworksacademy:theme-change', { detail: { theme: value } }));
     }, theme);
     await page.waitForTimeout(50);
+    expect(await contrastRatio(page, '.cr-hero__lead'), `${theme} hero introduction contrast`).toBeGreaterThanOrEqual(4.5);
+    expect(await contrastRatio(page, '.cr-hero .cr-button:not(.cr-button--ghost)'), `${theme} primary action contrast`).toBeGreaterThanOrEqual(4.5);
+    expect(await contrastRatio(page, '.cr-form .cr-button'), `${theme} submit action contrast`).toBeGreaterThanOrEqual(4.5);
     expect(await contrastRatio(page, '.cr-form label[for="email"]'), `${theme} label contrast`).toBeGreaterThanOrEqual(4.5);
     expect(await contrastRatio(page, '.cr-form-header p'), `${theme} secondary text contrast`).toBeGreaterThanOrEqual(4.5);
   }
+});
+
+test('registration uses one skip link and preserves its own surface colours', async ({ page }) => {
+  await page.goto(`${baseURL}/course-registration/`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.swa-skip-link')).toHaveCount(1);
+  await expect(page.locator('body > .sk-skip-link')).toHaveCount(0);
+  await expect(page.locator('main[data-swa-contrast="preserve"]')).toHaveCount(1);
+  await expect(page.locator('.cr-registration-footer')).toHaveCount(0);
+  await expect(page.locator('.cr-hero .cr-button--ghost')).toHaveCSS('color', 'rgb(255, 255, 255)');
 });
 
 test('confirmation page blocks cross-origin return URLs and supports controlled navigation', async ({ page }) => {

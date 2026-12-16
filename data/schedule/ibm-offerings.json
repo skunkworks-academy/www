@@ -1,0 +1,20 @@
+{
+  "source": "Preserved IBM offerings from data/schedule/catalogue.json before the IBM hub moved to its feed-backed catalogue. Availability remains subject to confirmation.",
+  "courses": [
+    {
+      "title": "IBM AI Engineering Professional Certificate",
+      "link": "https://www.ibm.com/training/badge/ibm-ai-engineering-professional-certificate",
+      "duration": "Self-Paced"
+    },
+    {
+      "title": "IBM Cloud Architect Certification",
+      "link": "https://www.ibm.com/training/certification/ibm-certified-professional-architect-cloud-v6-C9005800",
+      "duration": "Self-Paced"
+    },
+    {
+      "title": "IBM Data Science Professional Certificate",
+      "link": "https://www.ibm.com/training/badge/data-science-professional-certificate",
+      "duration": "Self-Paced"
+    }
+  ]
+}

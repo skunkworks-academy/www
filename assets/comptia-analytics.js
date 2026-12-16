@@ -306,6 +306,7 @@
   }
 
   function boot() {
+    if (window.SkunkworksAnalyticsConsent !== true) return;
     installGtag();
     trackPageView();
     trackCatalogueView();
