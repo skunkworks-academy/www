@@ -92,6 +92,7 @@ The generated XML lists **214** URLs. It excludes 3 noindex source pages, 5 cros
 - [https://skunkworksacademy.com/guides/learning-readiness-canvas.html](https://skunkworksacademy.com/guides/learning-readiness-canvas.html) — Learning Readiness Canvas | Skunkworks Academy
 - [https://skunkworksacademy.com/guides/zero-trust-lab-controls.html](https://skunkworksacademy.com/guides/zero-trust-lab-controls.html) — Zero-Trust Controls for Hands-On Labs | Skunkworks Academy
 - [https://skunkworksacademy.com/hashicorp/](https://skunkworksacademy.com/hashicorp/) — HashiCorp
+- [SKA-DP-101 · Cluster operations with IBM Storage Defender Data Protect](https://www.skunkworksacademy.com/courses/storage-defender-cluster-operations) — [Interactive course](https://ibm.skunkworksacademy.com/storage-defender/) · [IBM hub sitemap](https://ibm.skunkworksacademy.com/sitemap.xml)
 - [https://skunkworksacademy.com/ibm/](https://skunkworksacademy.com/ibm/) — IBM
 - [https://skunkworksacademy.com/ibm/carbon.html](https://skunkworksacademy.com/ibm/carbon.html)
 - [https://skunkworksacademy.com/ibm/cl207-u01.html](https://skunkworksacademy.com/ibm/cl207-u01.html) — Unit 1: Overview of Db2 11.1
