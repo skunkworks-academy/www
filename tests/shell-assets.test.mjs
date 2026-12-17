@@ -95,7 +95,7 @@ for (const url of ['http://localhost:4173/', 'http://127.0.0.1:4173/', 'http://[
   });
 }
 
-test('the HTML contract rejects lookalike favicon hosts and data-href substitutes', t => {
+test('the HTML contract is idempotent and rejects lookalike favicon hosts and data-href substitutes', t => {
   const root = fileURLToPath(new URL('../', import.meta.url));
   const work = path.dirname(path.resolve(root));
   const scratch = fs.mkdtempSync(path.join(work, 'page-contract-security-'));
@@ -109,11 +109,13 @@ test('the HTML contract rejects lookalike favicon hosts and data-href substitute
     fs.copyFileSync(path.join(root, relative), path.join(scratch, relative));
   }
   const page = path.join(scratch, 'index.html');
-  fs.writeFileSync(page, '<!doctype html><html><head><title>Contract fixture</title></head><body></body></html>');
+  fs.writeFileSync(page, '<!doctype html><html><head><title>Contract fixture</title><meta name="description" content="A course"></head><body></body></html>');
   const enforce = mode => execFileSync(process.execPath, [path.join(root, 'scripts/enforce-global-page-contract.mjs'), mode, scratch], { stdio: 'pipe' });
   enforce('--write');
   enforce('--check');
   const valid = fs.readFileSync(page, 'utf8');
+  enforce('--write');
+  assert.equal(fs.readFileSync(page, 'utf8'), valid, 'a second pass must preserve the generated HTML byte for byte');
   const href = 'href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2"';
   for (const replacement of [
     href.replace('www.skunkworksacademy.com', 'wwwXskunkworksacademy.com'),
