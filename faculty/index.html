@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" media="(prefers-color-scheme: light)" data-skunkworks-favicon="canonical" />
   <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search-dark.png?v=2026.11.05.2" media="(prefers-color-scheme: dark)" data-skunkworks-favicon="canonical" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://www.skunkworksacademy.com/images/apple-touch-icon.png?v=2026.11.05.2" data-skunkworks-touch-icon="canonical" />
-  <meta name="description" content="Meet the members of the Skunkworks Academy GitHub organisation and explore their public GitHub profiles." />
+  <meta name="description" content="Meet Skunky, our learning companion, and explore the public GitHub profiles of Skunkworks Academy members." />
   <meta name="author" content="Skunkworks Academy" />
   <meta name="publisher" content="Skunkworks Academy" />
   <meta name="robots" content="noindex, follow">
@@ -36,13 +36,13 @@
   <meta property="og:locale" content="en_ZA" />
   <meta property="og:site_name" content="Skunkworks Academy" />
   <meta property="og:title" content="Academy Members | Skunkworks Academy" />
-  <meta property="og:description" content="Meet the members of the Skunkworks Academy GitHub organisation and explore their public GitHub profiles." />
+  <meta property="og:description" content="Meet Skunky, our learning companion, and explore the public GitHub profiles of Skunkworks Academy members." />
   <meta property="og:url" content="https://www.skunkworksacademy.com/faculty/" />
   <meta property="og:image" content="https://www.skunkworksacademy.com/images/favicon-black.png?v=2026.08.20.3" />
   <meta property="og:image:alt" content="Skunkworks Academy logo" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Academy Members | Skunkworks Academy" />
-  <meta name="twitter:description" content="Meet the members of the Skunkworks Academy GitHub organisation and explore their public GitHub profiles." />
+  <meta name="twitter:description" content="Meet Skunky, our learning companion, and explore the public GitHub profiles of Skunkworks Academy members." />
   <meta name="twitter:image" content="https://www.skunkworksacademy.com/images/favicon-black.png?v=2026.08.20.3" />
   <meta name="twitter:image:alt" content="Skunkworks Academy logo" />
 
@@ -65,7 +65,7 @@
         "@id": "https://www.skunkworksacademy.com/faculty/#webpage",
         "url": "https://www.skunkworksacademy.com/faculty/",
         "name": "Academy Members | Skunkworks Academy",
-        "description": "Members of the Skunkworks Academy GitHub organisation and their public GitHub profiles.",
+        "description": "Skunky, the Academy learning companion, and members of the Skunkworks Academy GitHub organisation.",
         "isPartOf": {
           "@id": "https://www.skunkworksacademy.com/#organization"
         },
@@ -74,11 +74,22 @@
         },
         "mainEntity": {
           "@type": "ItemList",
-          "numberOfItems": 10,
+          "numberOfItems": 11,
           "itemListElement": [
             {
               "@type": "ListItem",
               "position": 1,
+              "item": {
+                "@type": "Thing",
+                "name": "Skunky",
+                "description": "Skunkworks Academy’s learning companion",
+                "url": "https://www.skunkworksacademy.com/faculty/#skunky",
+                "image": "https://www.skunkworksacademy.com/assets/contact-skunkie.webp"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
               "item": {
                 "@type": "Person",
                 "name": "Adrian Rincon",
@@ -91,7 +102,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 2,
+              "position": 3,
               "item": {
                 "@type": "Person",
                 "name": "Analita Gonçalves",
@@ -104,7 +115,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 3,
+              "position": 4,
               "item": {
                 "@type": "Person",
                 "name": "Raydo M",
@@ -117,7 +128,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 4,
+              "position": 5,
               "item": {
                 "@type": "Person",
                 "name": "lucaDev",
@@ -130,7 +141,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 5,
+              "position": 6,
               "item": {
                 "@type": "Person",
                 "name": "quantumbalance8-jpg",
@@ -143,7 +154,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 6,
+              "position": 7,
               "item": {
                 "@type": "Person",
                 "name": "r0niGee",
@@ -156,7 +167,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 7,
+              "position": 8,
               "item": {
                 "@type": "Person",
                 "name": "Selaelo1",
@@ -169,7 +180,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 8,
+              "position": 9,
               "item": {
                 "@type": "Person",
                 "name": "Tobiloba Adeyemo",
@@ -182,7 +193,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 9,
+              "position": 10,
               "item": {
                 "@type": "Person",
                 "name": "Loyiso Ndlovu",
@@ -195,7 +206,7 @@
             },
             {
               "@type": "ListItem",
-              "position": 10,
+              "position": 11,
               "item": {
                 "@type": "Person",
                 "name": "Zéza Dercksen",
@@ -220,30 +231,47 @@
       background: #ffffff;
     }
 
+    .faculty-page .sk-skip-link:not(:focus) {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+
     .faculty-page .sk-main {
       overflow: clip;
     }
 
+    .faculty-page .sk-container {
+      width: min(100% - 2rem, var(--swa-content-max));
+      margin-inline: auto;
+    }
+
+    .faculty-page .sk-hero__inner,
+    .faculty-page .faculty-overview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
     .faculty-page .sk-hero__inner {
-      min-height: clamp(24rem, 52vw, 38rem);
-      padding-block: clamp(4.5rem, 9vw, 7rem);
-      align-items: end;
+      padding-block: clamp(2rem, 5vw, 4rem);
     }
 
-    .faculty-page .sk-hero__content {
-      width: min(100%, 54rem);
+    .faculty-page .sk-hero__content h1 {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.1;
+      margin: 0;
     }
 
-    .faculty-page .sk-hero__content > p:not(.sk-eyebrow) {
-      max-width: 48rem;
-      font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    .faculty-page .sk-hero__content p {
+      margin: .75rem 0 0;
     }
 
     .faculty-page .sk-actions {
       display: flex;
       flex-wrap: wrap;
       gap: .85rem;
-      margin-top: 1.75rem;
     }
 
     .faculty-page .sk-button {
@@ -256,26 +284,22 @@
     }
 
     .faculty-page .faculty-overview {
-      border-block: 1px solid var(--sk-border-subtle);
-      background: #ffffff;
+      border-top: 1px solid var(--sk-border-subtle);
+      padding-top: 1.5rem;
+      margin-bottom: 1.5rem;
     }
 
-    .faculty-page .faculty-overview .sk-grid--2 {
-      gap: clamp(2rem, 6vw, 5rem);
-      align-items: center;
+    .faculty-page .faculty-overview h2 {
+      margin: 0;
     }
 
-    .faculty-page .faculty-overview h2,
     .faculty-page .faculty-social h2 {
       margin-bottom: 1rem;
     }
 
-    .faculty-page .sk-section-lead {
-      max-width: 44rem;
-    }
-
     .faculty-page .sk-card-grid {
       display: grid;
+      padding-bottom: clamp(2rem, 5vw, 4rem);
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: clamp(1rem, 2.4vw, 1.75rem);
       align-items: stretch;
@@ -283,10 +307,10 @@
 
     .faculty-page .sk-card {
       min-width: 0;
-      height: 100%;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      overflow-wrap: anywhere;
     }
 
     .faculty-page .sk-card__media {
@@ -301,6 +325,18 @@
       object-fit: cover;
     }
 
+    .faculty-page #skunky {
+      scroll-margin-top: 6rem;
+    }
+
+    .faculty-page #skunky .sk-card__media {
+      background: radial-gradient(circle, var(--sw-white) 40%, var(--sw-off-white) 40% 58%, var(--sw-steel-gray) 58%);
+    }
+
+    .faculty-page #skunky img {
+      object-fit: contain;
+    }
+
     .faculty-page .sk-card__body {
       display: flex;
       flex: 1;
@@ -309,11 +345,17 @@
     }
 
     .faculty-page .sk-card__title {
-      margin-top: 0;
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .faculty-page .sk-card__meta {
+      margin: .25rem 0 0;
+      color: var(--sk-text-secondary);
     }
 
     .faculty-page .sk-card__text {
-      margin-bottom: 0;
+      margin: 1rem 0 0;
     }
 
     .faculty-page .sk-tags {
@@ -398,22 +440,16 @@
     }
 
     @media (max-width: 760px) {
-      .faculty-page .sk-container {
-        width: min(100% - 2rem, var(--sk-container));
-      }
-
-      .faculty-page .sk-hero__inner {
-        min-height: auto;
-        padding-block: 4.5rem 4rem;
-        align-items: center;
-      }
-
       .faculty-page .sk-actions {
-        display: grid;
-        grid-template-columns: 1fr;
+        width: 100%;
       }
 
-      .faculty-page .sk-actions .sk-button,
+      .faculty-page .sk-actions .sk-button {
+        flex: 1 1 8rem;
+        padding-inline: .5rem;
+        text-align: center;
+      }
+
       .faculty-page .sk-cta .sk-button {
         width: 100%;
       }
@@ -435,7 +471,7 @@
 
     @media (max-width: 560px) {
       .faculty-page .sk-container {
-        width: min(100% - 1.5rem, var(--sk-container));
+        width: min(100% - 1.5rem, var(--swa-content-max));
       }
 
       .faculty-page .sk-section {
@@ -471,40 +507,37 @@
       <section class="sk-hero" aria-labelledby="faculty-heading">
         <div class="sk-container sk-hero__inner">
           <div class="sk-hero__content">
-            <p class="sk-eyebrow">Academy Members</p>
-            <h1 id="faculty-heading">Meet the Skunkworks Academy members.</h1>
-            <p>People in the Academy GitHub organisation contributing across technology, learning, operations and community work.</p>
-            <div class="sk-actions" aria-label="Member page actions">
-              <a class="sk-button" href="/contact/">Speak to training <span aria-hidden="true">→</span></a>
-              <a class="sk-button sk-button--secondary" href="/courses/">Explore courses</a>
-            </div>
+            <h1 id="faculty-heading">Academy faculty</h1>
+            <p>Get help from Skunky or explore our members’ work on GitHub.</p>
+          </div>
+          <div class="sk-actions" aria-label="Member page actions">
+            <a class="sk-button sk-button--primary" href="/contact.html">Contact us <span aria-hidden="true">→</span></a>
+            <a class="sk-button sk-button--secondary" href="/courses/">Explore courses</a>
           </div>
         </div>
       </section>
 
-      <section class="sk-section faculty-overview" aria-labelledby="academy-members-heading">
-        <div class="sk-container sk-grid sk-grid--2">
-          <div>
-            <p class="sk-eyebrow">People</p>
-            <h2 id="academy-members-heading">Academy members</h2>
-            <p class="sk-section-lead">This roster is derived from the supplied GitHub organisation export and displays only names, GitHub usernames and public profile links.</p>
-          </div>
-          <div class="sk-stats" aria-label="Faculty overview">
-            <div class="sk-stat">
-              <span class="sk-stat__value">10</span>
-              <span class="sk-stat__label">Published members</span>
-            </div>
-            <div class="sk-stat">
-              <span class="sk-stat__value">GitHub</span>
-              <span class="sk-stat__label">Roster source</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="sk-section" aria-label="Academy member profiles">
+      <section class="faculty-directory" aria-labelledby="academy-members-heading">
         <div class="sk-container">
+          <div class="faculty-overview">
+            <h2 id="academy-members-heading">Academy members</h2>
+            <span>1 learning companion · 10 GitHub members</span>
+          </div>
           <div class="sk-grid sk-card-grid">
+            <article class="sk-card" id="skunky" aria-labelledby="skunky-name">
+              <div class="sk-card__media">
+                <img src="/assets/contact-skunkie.webp" alt="Skunky, the Academy’s robotic skunk mascot" width="288" height="384" />
+              </div>
+              <div class="sk-card__body">
+                <h3 class="sk-card__title" id="skunky-name">Skunky</h3>
+                <p class="sk-card__meta">Learning companion</p>
+                <p class="sk-card__text">I can help you draft a training enquiry for the Academy team.</p>
+                <div class="sk-tags">
+                  <a href="/contact.html">Talk to Skunky <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </article>
+
             <article class="sk-card" data-faculty-login="AdrianRincon0924">
               <div class="sk-card__media">
                 <img src="https://github.com/AdrianRincon0924.png?size=400" alt="GitHub profile image for Adrian Rincon" loading="lazy" width="400" height="400" />
@@ -679,7 +712,7 @@
             <h2 id="faculty-cta-heading">Connect with the Academy community.</h2>
             <p>Talk to Skunkworks Academy about learning, technology partnerships and community collaboration.</p>
           </div>
-          <a class="sk-button" href="/contact/">Start a conversation</a>
+          <a class="sk-button" href="/contact.html">Start a conversation</a>
         </div>
       </section>
     </main>
