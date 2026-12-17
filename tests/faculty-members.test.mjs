@@ -2,58 +2,88 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 
-const page=readFileSync(new URL('../faculty/index.html',import.meta.url),'utf8');
-const dataText=readFileSync(new URL('../faculty/members.json',import.meta.url),'utf8');
-const data=JSON.parse(dataText);
+const read = path => readFileSync(new URL('..' + path, import.meta.url));
+const page = read('/faculty/index.html').toString();
+const dataText = read('/faculty/members.json').toString();
+const data = JSON.parse(dataText);
+const profiles = [
+  ['skunky', 'Skunky', 'Learning companion', '/assets/contact-skunkie.webp', '/contact.html'],
+  ['asterisk', 'Asterisk', 'Voice and networking', '/faculty/assets/portraits/asterisk.webp', '/asterisk/'],
+  ['zero', 'Zero', 'Cybersecurity', '/faculty/assets/portraits/zero.webp', '/guides/zero-trust-lab-controls.html'],
+  ['xefinia', 'Xefinia', 'Languages', '/faculty/assets/portraits/xefinia.webp', 'https://www.unisa.ac.za/']
+];
+const cards = Array.from(page.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g), match => match[0]);
 
-test('faculty page publishes the sanitized GitHub member roster',()=>{
-  assert.equal(data.schema,'skunkworks-academy-public-members/v1');
-  assert.equal(data.organization,'skunkworks-academy');
-  assert.equal(data.members.length,10);
-  assert.equal(new Set(data.members.map(member=>member.login.toLowerCase())).size,10);
-  assert.equal((page.match(/data-faculty-login=/g)||[]).length,10);
-  for(const member of data.members){
-    assert.deepEqual(Object.keys(member).sort(),['login','name','profile']);
-    assert.equal(member.profile,'https://github.com/'+member.login);
-    const escapedLogin=member.login.replace(/[-/\\^$*+?.()|[\]{}]/g,'\\$&');
-    assert.match(page,new RegExp('data-faculty-login="'+escapedLogin+'"','i'));
-    assert.ok(page.includes(member.name));
-    assert.ok(page.includes(member.profile));
+test('the directory shows the four virtual guides in order with local WebP portraits', () => {
+  assert.equal(cards.length, profiles.length);
+  profiles.forEach(([id, name, speciality, src], i) => {
+    const card = cards[i];
+    assert.ok(card.includes('id="' + id + '" aria-labelledby="' + id + '-name"'));
+    assert.ok(card.includes('<h2 id="' + id + '-name">' + name + '</h2>'));
+    assert.ok(card.includes('>' + speciality + '</span>'));
+    assert.equal(card.match(/<img\b/g)?.length, 1);
+    assert.equal(card.match(/<img src="([^"]+)" alt="[^"]+"/)?.[1], src);
+    const image = read(src);
+    assert.equal(image.toString('ascii', 0, 4), 'RIFF');
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+  });
+});
+
+test('every guide has a question, a native answer disclosure and a relevant resource', () => {
+  profiles.forEach(([, name, , , destination], i) => {
+    const card = cards[i];
+    assert.match(card, /<p class="question">[^<]+\?<\/p>/);
+    assert.match(card, /<details>\s*<summary>[^<]+<\/summary>\s*<p>[\s\S]+?<\/p>\s*<\/details>/);
+    assert.ok(card.includes('<summary>' + name + '’s answer</summary>'));
+    const url = new URL(card.match(/<a class="resource" href="([^"]+)"/)[1], 'https://www.skunkworksacademy.com');
+    if (destination.startsWith('/')) {
+      assert.equal(url.origin, 'https://www.skunkworksacademy.com');
+      assert.equal(url.pathname, destination);
+      assert.ok(read(destination.endsWith('/') ? destination + 'index.html' : destination).length);
+    } else {
+      assert.equal(url.origin + '/', destination);
+      assert.ok(url.pathname.endsWith('.pdf'));
+    }
+  });
+});
+
+test('the public GitHub export stays separate from the avatar directory', () => {
+  assert.equal(data.schema, 'skunkworks-academy-public-members/v1');
+  assert.equal(data.organization, 'skunkworks-academy');
+  assert.equal(data.members.length, 10);
+  assert.equal(new Set(data.members.map(member => member.login.toLowerCase())).size, 10);
+  assert.doesNotMatch(page, /data-faculty-login|members\.json|avatars\.githubusercontent\.com|"@type":\s*"Person"/);
+  for (const member of data.members) {
+    assert.deepEqual(Object.keys(member).sort(), ['login', 'name', 'profile']);
+    assert.equal(member.profile, 'https://github.com/' + member.login);
+    assert.ok(!page.includes(member.name));
+    assert.ok(!page.includes(member.profile));
+    assert.ok(!page.includes('@' + member.login));
   }
 });
 
-test('faculty artifacts exclude private organization metadata',()=>{
-  const published=page+'\n'+dataText;
-  for(const field of ['tfa_enabled','tfa_level','is_public','saml_name_id','organization_roles_count']){
-    assert.equal(published.includes(field),false,field+' must not be published');
+test('faculty artefacts exclude private organisation metadata', () => {
+  const published = page + '\n' + dataText;
+  for (const field of ['tfa_enabled', 'tfa_level', 'is_public', 'saml_name_id', 'organization_roles_count']) {
+    assert.ok(!published.includes(field), field + ' must not be published');
   }
-  assert.equal(/"role"\s*:/i.test(published),false);
+  assert.doesNotMatch(published, /"role"\s*:/i);
 });
 
-test('Skunky leads the directory with the Academy avatar and enquiry link',()=>{
-  const cards=[...page.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)].map(match=>match[0]);
-  assert.equal(cards.length,data.members.length+1);
-  const [first]=cards;
-  assert.match(first,/id="skunky"/);
-  assert.match(first,/<h3[^>]*>Skunky<\/h3>/);
-  assert.match(first,/Learning companion/);
-  assert.match(first,/<img src="\/assets\/contact-skunkie\.webp" alt="[^"]+"/);
-  assert.match(first,/<a href="\/contact\.html">Talk to Skunky/);
-  assert.doesNotMatch(first,/data-faculty-login|github\.com/);
-});
-
-test('structured data puts Skunky before the public GitHub roster',()=>{
-  const match=page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+test('structured data matches the visible faculty, anchors and images', () => {
+  const match = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(match);
-  const graph=JSON.parse(match[1]);
-  const collection=graph['@graph'].find(item=>item['@type']==='CollectionPage');
-  const {numberOfItems,itemListElement}=collection.mainEntity;
-  assert.equal(numberOfItems,data.members.length+1);
-  assert.equal(itemListElement.length,numberOfItems);
-  const [skunky,...members]=itemListElement;
-  assert.equal(skunky.item.name,'Skunky');
-  assert.equal(skunky.item.url,collection.url+'#skunky');
-  assert.equal(skunky.item.image,'https://www.skunkworksacademy.com/assets/contact-skunkie.webp');
-  assert.deepEqual(members.map(entry=>entry.item.url),data.members.map(member=>member.profile));
-  itemListElement.forEach((entry,index)=>assert.equal(entry.position,index+1));
+  const graph = JSON.parse(match[1]);
+  const collection = graph['@graph'].find(item => item['@type'] === 'CollectionPage');
+  const {numberOfItems, itemListElement} = collection.mainEntity;
+  assert.equal(numberOfItems, profiles.length);
+  assert.equal(itemListElement.length, profiles.length);
+  profiles.forEach(([id, name, speciality, src], i) => {
+    const {position, item} = itemListElement[i];
+    assert.equal(position, i + 1);
+    assert.equal(item.name, name);
+    assert.equal(item.description, speciality);
+    assert.equal(item.url, collection.url + '#' + id);
+    assert.equal(item.image, new URL(src, collection.url).href);
+  });
 });

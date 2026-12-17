@@ -405,3 +405,41 @@ for (const [surface, path] of surfaces) {
   }
 }
 
+// Check the avatar directory without changing existing fingerprint baselines.
+for (const [name, viewport, columns, colorScheme] of [
+  ['desktop', { width: 1440, height: 1000 }, 4, 'light'],
+  ['tablet', { width: 768, height: 1024 }, 2, 'dark'],
+  ['mobile', { width: 390, height: 844 }, 1, 'light'],
+  ['small phone', { width: 320, height: 640 }, 1, 'dark'],
+]) {
+  test('faculty avatars and answers on ' + name, async ({ page }, testInfo) => {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.route(/^https:\/\/(?:www\.)?skunkworksacademy\.com\/.*/i, async route => {
+      const url = new URL(route.request().url());
+      const response = await page.request.fetch(LOCAL_ORIGIN + url.pathname + url.search);
+      await route.fulfill({ response });
+    });
+    await page.goto(LOCAL_ORIGIN + '/faculty/');
+    await expect(page.locator('.swa-global-nav')).toBeVisible();
+    const cards = page.locator('main article');
+    await expect(cards.locator('h2')).toHaveText(['Skunky', 'Asterisk', 'Zero', 'Xefinia']);
+    const images = cards.locator('img');
+    await expect(images).toHaveCount(4);
+    await images.evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())));
+    expect(await images.evaluateAll(nodes => nodes.every(img =>
+      img.naturalWidth > 0 && img.clientHeight > 0 && getComputedStyle(img).objectFit === 'contain'
+    ))).toBe(true);
+    expect(await cards.evaluateAll(nodes => nodes.filter(el => el.offsetTop === nodes[0].offsetTop).length)).toBe(columns);
+    await page.screenshot({ path: testInfo.outputPath('faculty-' + viewport.width + '.png'), fullPage: true });
+    for (const card of await cards.all()) {
+      const summary = card.locator('summary');
+      await summary.press('Enter');
+      await expect(card.locator('details p')).toBeVisible();
+      expect(await card.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      await summary.press('Space');
+      await expect(card.locator('details p')).toBeHidden();
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width + 1);
+  });
+}
