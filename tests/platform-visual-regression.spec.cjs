@@ -434,6 +434,14 @@ for (const [name, viewport, columns, colorScheme] of [
       img.naturalWidth > 0 && img.clientHeight > 0 && getComputedStyle(img).objectFit === 'contain'
     ))).toBe(true);
     expect(await cards.evaluateAll(nodes => nodes.filter(el => el.offsetTop === nodes[0].offsetTop).length)).toBe(columns);
+    const tutors = cards.locator('a.tutor-link');
+    await expect(tutors).toHaveText(['Chat with Skunky', 'Chat with Asterisk', 'Chat with Zero', 'Chat with Xefinia']);
+    for (const [index, id] of ['skunky', 'asterisk', 'zero', 'xefinia'].entries()) {
+      const link = tutors.nth(index);
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', 'https://portal.skunkworksacademy.com/?tutor=' + id);
+      expect(await link.evaluate(el => el.clientHeight >= 44 && el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+    }
     await page.screenshot({ path: testInfo.outputPath('faculty-' + viewport.width + '.png'), fullPage: true });
     for (const card of await cards.all()) {
       const summary = card.locator('summary');

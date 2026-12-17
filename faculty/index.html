@@ -207,6 +207,16 @@
     .faculty-page main details p { padding-bottom: 1rem; }
     .faculty-page main .resource { margin: .6rem 0 -.5rem; text-decoration: none; }
     .faculty-page main :is(summary, .resource):hover { text-decoration: underline; text-underline-offset: .2em; }
+    .faculty-page main .tutor-link {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 2.875rem;
+      margin-top: 1rem;
+      text-align: center;
+      white-space: normal;
+    }
     .faculty-page main .connect { margin-top: 3rem; border-top: 1px solid var(--sk-border-subtle); }
     .faculty-page main .connect h2 { font-size: 1.35rem; }
     .faculty-page main .connect nav { display: flex; flex-wrap: wrap; column-gap: 1.25rem; font-size: .925rem; }
@@ -237,7 +247,7 @@
         <header class="intro">
           <div>
             <h1>Meet the faculty</h1>
-            <p>Try a question from each of our four virtual guides, then reveal their answers.</p>
+            <p>Try a question here or sign in with a Student account to chat with an AI tutor. All four tutors share your monthly AI allowance.</p>
           </div>
           <a class="sk-button sk-button--primary" href="/courses/">Explore courses <span aria-hidden="true">→</span></a>
         </header>
@@ -255,7 +265,8 @@
                 <summary>Skunky’s answer</summary>
                 <p>Pick a task you want to do at work. If you want to build a sales dashboard, look for a course where you practise turning raw sales figures into charts.</p>
               </details>
-              <a class="resource" href="/contact.html">Talk to Skunky <span aria-hidden="true">→</span></a>
+              <a class="sk-button sk-button--primary tutor-link" href="https://portal.skunkworksacademy.com/?tutor=skunky">Chat with Skunky</a>
+              <a class="resource" href="/contact.html">Course enquiries <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
@@ -271,6 +282,7 @@
                 <summary>Asterisk’s answer</summary>
                 <p>The phone system checks its dial plan, a set of rules for routing calls. One rule could send 204 to a desk phone during the day and to voicemail after hours.</p>
               </details>
+              <a class="sk-button sk-button--primary tutor-link" href="https://portal.skunkworksacademy.com/?tutor=asterisk">Chat with Asterisk</a>
               <a class="resource" href="/asterisk/">Explore Asterisk <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -287,6 +299,7 @@
                 <summary>Zero’s answer</summary>
                 <p>Ask for read-only access to that report, just for the time you need it. This is called least privilege. It keeps you from accidentally changing the lab.</p>
               </details>
+              <a class="sk-button sk-button--primary tutor-link" href="https://portal.skunkworksacademy.com/?tutor=zero">Chat with Zero</a>
               <a class="resource" href="/guides/zero-trust-lab-controls.html">Explore zero trust <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -303,6 +316,7 @@
                 <summary>Xefinia’s answer</summary>
                 <p>Greet one person with <strong lang="zu">Sawubona!</strong> When you’re greeting two or more people, say <strong lang="zu">Sanibonani!</strong> Try both out loud.</p>
               </details>
+              <a class="sk-button sk-button--primary tutor-link" href="https://portal.skunkworksacademy.com/?tutor=xefinia">Chat with Xefinia</a>
               <a class="resource" href="https://www.unisa.ac.za/static/corporate_web/Content/UnisaOpen/freeOnlineCourse/PDF/Zulu/Learn%20online%20Zulu%20-%20Theme%201.pdf">isiZulu greetings (PDF) <span aria-hidden="true">↗</span></a>
             </div>
           </article>

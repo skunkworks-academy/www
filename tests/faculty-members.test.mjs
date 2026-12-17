@@ -47,6 +47,17 @@ test('every guide has a question, a native answer disclosure and a relevant reso
   });
 });
 
+test('the only data in each Student chat link is its matching tutor ID', () => {
+  assert.match(page, /sign in with a Student account/);
+  assert.match(page, /share your monthly AI allowance/);
+  profiles.forEach(([id, name], i) => {
+    const links = [...cards[i].matchAll(/<a class="[^"]*tutor-link" href="([^"]+)">([^<]+)<\/a>/g)];
+    assert.equal(links.length, 1);
+    assert.equal(links[0][1], 'https://portal.skunkworksacademy.com/?tutor=' + id);
+    assert.equal(links[0][2], 'Chat with ' + name);
+  });
+});
+
 test('the public GitHub export stays separate from the avatar directory', () => {
   assert.equal(data.schema, 'skunkworks-academy-public-members/v1');
   assert.equal(data.organization, 'skunkworks-academy');
