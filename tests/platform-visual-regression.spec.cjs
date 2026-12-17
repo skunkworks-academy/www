@@ -426,7 +426,10 @@ for (const [name, viewport, columns, colorScheme] of [
     await expect(menu.locator('svg')).toBeVisible();
     expect(await menu.evaluate(el => getComputedStyle(el, '::after').content)).not.toContain('+');
     const cards = page.locator('main article');
-    await expect(cards.locator('h2')).toHaveText(['Skunky', 'Asterisk', 'Zero', 'Xefinia']);
+    const astrix = page.locator('article#astrix');
+    await expect(astrix.locator('#asterisk img')).toHaveAttribute('src', '/faculty/assets/portraits/astrix.webp');
+    await expect(astrix.locator('a.resource')).toHaveAttribute('href', '/asterisk/');
+    await expect(cards.locator('h2')).toHaveText(['Skunky', 'Astrix', 'Zero', 'Xefinia']);
     const images = cards.locator('img');
     await expect(images).toHaveCount(4);
     await images.evaluateAll(nodes => Promise.all(nodes.map(img => img.decode())));
@@ -435,8 +438,8 @@ for (const [name, viewport, columns, colorScheme] of [
     ))).toBe(true);
     expect(await cards.evaluateAll(nodes => nodes.filter(el => el.offsetTop === nodes[0].offsetTop).length)).toBe(columns);
     const tutors = cards.locator('a.tutor-link');
-    await expect(tutors).toHaveText(['Chat with Skunky', 'Chat with Asterisk', 'Chat with Zero', 'Chat with Xefinia']);
-    for (const [index, id] of ['skunky', 'asterisk', 'zero', 'xefinia'].entries()) {
+    await expect(tutors).toHaveText(['Chat with Skunky', 'Chat with Astrix', 'Chat with Zero', 'Chat with Xefinia']);
+    for (const [index, id] of ['skunky', 'astrix', 'zero', 'xefinia'].entries()) {
       const link = tutors.nth(index);
       await expect(link).toBeVisible();
       await expect(link).toHaveAttribute('href', 'https://portal.skunkworksacademy.com/?tutor=' + id);
