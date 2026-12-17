@@ -8,7 +8,7 @@ const dataText = read('/faculty/members.json').toString();
 const data = JSON.parse(dataText);
 const profiles = [
   ['skunky', 'Skunky', 'Learning companion', '/assets/contact-skunkie.webp', '/contact.html'],
-  ['asterisk', 'Asterisk', 'Voice and networking', '/faculty/assets/portraits/asterisk.webp', '/asterisk/'],
+  ['astrix', 'Astrix', 'Voice and networking', '/faculty/assets/portraits/astrix.webp', '/asterisk/'],
   ['zero', 'Zero', 'Cybersecurity', '/faculty/assets/portraits/zero.webp', '/guides/zero-trust-lab-controls.html'],
   ['xefinia', 'Xefinia', 'Languages', '/faculty/assets/portraits/xefinia.webp', 'https://www.unisa.ac.za/']
 ];
@@ -29,6 +29,14 @@ test('the directory shows the four virtual guides in order with local WebP portr
   });
 });
 
+test('Astrix uses the supplied robot portrait and preserves the Asterisk course and legacy bookmark', () => {
+  const card = cards[1];
+  assert.match(card, /id="asterisk"/);
+  assert.match(card, /alt="Astrix, an orange robot wearing a headset with a microphone" width="1254" height="1254"/);
+  assert.match(card, /href="\/asterisk\/">Asterisk course/);
+  assert.doesNotMatch(page, /robotic owl|Chat with Asterisk|Asterisk’s answer/);
+});
+
 test('every guide has a question, a native answer disclosure and a relevant resource', () => {
   profiles.forEach(([, name, , , destination], i) => {
     const card = cards[i];
@@ -44,6 +52,17 @@ test('every guide has a question, a native answer disclosure and a relevant reso
       assert.equal(url.origin + '/', destination);
       assert.ok(url.pathname.endsWith('.pdf'));
     }
+  });
+});
+
+test('the only data in each Student chat link is its matching tutor ID', () => {
+  assert.match(page, /sign in with a Student account/);
+  assert.match(page, /share your monthly AI allowance/);
+  profiles.forEach(([id, name], i) => {
+    const links = [...cards[i].matchAll(/<a class="[^"]*tutor-link" href="([^"]+)">([^<]+)<\/a>/g)];
+    assert.equal(links.length, 1);
+    assert.equal(links[0][1], 'https://portal.skunkworksacademy.com/?tutor=' + id);
+    assert.equal(links[0][2], 'Chat with ' + name);
   });
 });
 

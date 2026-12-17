@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search.png?v=2026.11.05.2" media="(prefers-color-scheme: light)" data-skunkworks-favicon="canonical" />
   <link rel="icon" type="image/png" sizes="96x96" href="https://www.skunkworksacademy.com/images/favicon-search-dark.png?v=2026.11.05.2" media="(prefers-color-scheme: dark)" data-skunkworks-favicon="canonical" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://www.skunkworksacademy.com/images/apple-touch-icon.png?v=2026.11.05.2" data-skunkworks-touch-icon="canonical" />
-  <meta name="description" content="Meet Skunky, Asterisk, Zero and Xefinia, the virtual guides for learning, voice and networking, cybersecurity and languages at Skunkworks Academy." />
+  <meta name="description" content="Meet Skunky, Astrix, Zero and Xefinia, the virtual guides for learning, voice and networking, cybersecurity and languages at Skunkworks Academy." />
   <meta name="author" content="Skunkworks Academy" />
   <meta name="publisher" content="Skunkworks Academy" />
   <meta name="robots" content="noindex, follow">
@@ -30,13 +30,13 @@
   <meta property="og:locale" content="en_ZA" />
   <meta property="og:site_name" content="Skunkworks Academy" />
   <meta property="og:title" content="Meet the faculty | Skunkworks Academy" />
-  <meta property="og:description" content="Meet Skunky, Asterisk, Zero and Xefinia, the virtual guides for learning, voice and networking, cybersecurity and languages at Skunkworks Academy." />
+  <meta property="og:description" content="Meet Skunky, Astrix, Zero and Xefinia, the virtual guides for learning, voice and networking, cybersecurity and languages at Skunkworks Academy." />
   <meta property="og:url" content="https://www.skunkworksacademy.com/faculty/" />
   <meta property="og:image" content="https://www.skunkworksacademy.com/images/favicon-black.png?v=2026.08.20.3" />
   <meta property="og:image:alt" content="Skunkworks Academy logo" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Meet the faculty | Skunkworks Academy" />
-  <meta name="twitter:description" content="Meet Skunky, Asterisk, Zero and Xefinia, the virtual guides for learning, voice and networking, cybersecurity and languages at Skunkworks Academy." />
+  <meta name="twitter:description" content="Meet Skunky, Astrix, Zero and Xefinia, the virtual guides for learning, voice and networking, cybersecurity and languages at Skunkworks Academy." />
   <meta name="twitter:image" content="https://www.skunkworksacademy.com/images/favicon-black.png?v=2026.08.20.3" />
   <meta name="twitter:image:alt" content="Skunkworks Academy logo" />
 
@@ -59,7 +59,7 @@
       "@id": "https://www.skunkworksacademy.com/faculty/#webpage",
       "url": "https://www.skunkworksacademy.com/faculty/",
       "name": "Meet the faculty | Skunkworks Academy",
-      "description": "Meet Skunky, Asterisk, Zero and Xefinia, the virtual guides for learning, voice and networking, cybersecurity and languages at Skunkworks Academy.",
+      "description": "Meet Skunky, Astrix, Zero and Xefinia, the virtual guides for learning, voice and networking, cybersecurity and languages at Skunkworks Academy.",
       "isPartOf": {
         "@id": "https://www.skunkworksacademy.com/#organization"
       },
@@ -86,10 +86,10 @@
             "position": 2,
             "item": {
               "@type": "Thing",
-              "name": "Asterisk",
+              "name": "Astrix",
               "description": "Voice and networking",
-              "url": "https://www.skunkworksacademy.com/faculty/#asterisk",
-              "image": "https://www.skunkworksacademy.com/faculty/assets/portraits/asterisk.webp"
+              "url": "https://www.skunkworksacademy.com/faculty/#astrix",
+              "image": "https://www.skunkworksacademy.com/faculty/assets/portraits/astrix.webp"
             }
           },
           {
@@ -166,7 +166,7 @@
     }
     /* The portrait backdrops pick up the accent on each character's suit. */
     .faculty-page main #skunky { --tint: var(--sw-skunk-blue); }
-    .faculty-page main #asterisk { --tint: var(--sw-signal-orange); }
+    .faculty-page main #astrix { --tint: var(--sw-signal-orange); }
     .faculty-page main #zero { --tint: #00afa9; }
     .faculty-page main #xefinia { --tint: #8941d1; }
     .faculty-page main .portrait::before {
@@ -184,6 +184,16 @@
       height: 94%;
       object-fit: contain;
       filter: drop-shadow(0 .45rem .35rem rgb(3 3 58 / 12%));
+    }
+    /* Preserve existing faculty bookmarks while the tutor and course use distinct names. */
+    .faculty-page main #asterisk { scroll-margin-top: 6rem; }
+    .faculty-page main #astrix:has(#asterisk:target) { outline: 2px solid var(--sk-link); outline-offset: 3px; }
+    .faculty-page main #astrix .portrait img {
+      width: auto;
+      max-width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px var(--sw-white);
     }
     .faculty-page main .profile { padding: clamp(1.1rem, 1.7vw, 1.5rem); }
     .faculty-page main .speciality { display: block; margin-top: .25rem; color: var(--sk-link); font-weight: 700; }
@@ -207,6 +217,16 @@
     .faculty-page main details p { padding-bottom: 1rem; }
     .faculty-page main .resource { margin: .6rem 0 -.5rem; text-decoration: none; }
     .faculty-page main :is(summary, .resource):hover { text-decoration: underline; text-underline-offset: .2em; }
+    .faculty-page main .tutor-link {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 2.875rem;
+      margin-top: 1rem;
+      text-align: center;
+      white-space: normal;
+    }
     .faculty-page main .connect { margin-top: 3rem; border-top: 1px solid var(--sk-border-subtle); }
     .faculty-page main .connect h2 { font-size: 1.35rem; }
     .faculty-page main .connect nav { display: flex; flex-wrap: wrap; column-gap: 1.25rem; font-size: .925rem; }
@@ -237,7 +257,7 @@
         <header class="intro">
           <div>
             <h1>Meet the faculty</h1>
-            <p>Try a question from each of our four virtual guides, then reveal their answers.</p>
+            <p>Try a question here or sign in with a Student account to chat with an AI tutor. All four tutors share your monthly AI allowance.</p>
           </div>
           <a class="sk-button sk-button--primary" href="/courses/">Explore courses <span aria-hidden="true">→</span></a>
         </header>
@@ -255,23 +275,25 @@
                 <summary>Skunky’s answer</summary>
                 <p>Pick a task you want to do at work. If you want to build a sales dashboard, look for a course where you practise turning raw sales figures into charts.</p>
               </details>
-              <a class="resource" href="/contact.html">Talk to Skunky <span aria-hidden="true">→</span></a>
+              <a class="sk-button sk-button--primary tutor-link" href="https://portal.skunkworksacademy.com/?tutor=skunky">Chat with Skunky</a>
+              <a class="resource" href="/contact.html">Course enquiries <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
-          <article class="sk-card" id="asterisk" aria-labelledby="asterisk-name">
-            <div class="portrait">
-              <img src="/faculty/assets/portraits/asterisk.webp" alt="Asterisk, a robotic owl wearing a headset" width="576" height="768" />
+          <article class="sk-card" id="astrix" aria-labelledby="astrix-name">
+            <div class="portrait" id="asterisk">
+              <img src="/faculty/assets/portraits/astrix.webp" alt="Astrix, an orange robot wearing a headset with a microphone" width="1254" height="1254" />
             </div>
             <div class="profile">
-              <h2 id="asterisk-name">Asterisk</h2>
+              <h2 id="astrix-name">Astrix</h2>
               <span class="speciality">Voice and networking</span>
               <p class="question">When you dial extension 204, how does the right phone ring?</p>
               <details>
-                <summary>Asterisk’s answer</summary>
+                <summary>Astrix’s answer</summary>
                 <p>The phone system checks its dial plan, a set of rules for routing calls. One rule could send 204 to a desk phone during the day and to voicemail after hours.</p>
               </details>
-              <a class="resource" href="/asterisk/">Explore Asterisk <span aria-hidden="true">→</span></a>
+              <a class="sk-button sk-button--primary tutor-link" href="https://portal.skunkworksacademy.com/?tutor=astrix">Chat with Astrix</a>
+              <a class="resource" href="/asterisk/">Asterisk course <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
@@ -287,6 +309,7 @@
                 <summary>Zero’s answer</summary>
                 <p>Ask for read-only access to that report, just for the time you need it. This is called least privilege. It keeps you from accidentally changing the lab.</p>
               </details>
+              <a class="sk-button sk-button--primary tutor-link" href="https://portal.skunkworksacademy.com/?tutor=zero">Chat with Zero</a>
               <a class="resource" href="/guides/zero-trust-lab-controls.html">Explore zero trust <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -303,6 +326,7 @@
                 <summary>Xefinia’s answer</summary>
                 <p>Greet one person with <strong lang="zu">Sawubona!</strong> When you’re greeting two or more people, say <strong lang="zu">Sanibonani!</strong> Try both out loud.</p>
               </details>
+              <a class="sk-button sk-button--primary tutor-link" href="https://portal.skunkworksacademy.com/?tutor=xefinia">Chat with Xefinia</a>
               <a class="resource" href="https://www.unisa.ac.za/static/corporate_web/Content/UnisaOpen/freeOnlineCourse/PDF/Zulu/Learn%20online%20Zulu%20-%20Theme%201.pdf">isiZulu greetings (PDF) <span aria-hidden="true">↗</span></a>
             </div>
           </article>
