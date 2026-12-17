@@ -124,12 +124,12 @@
   <style>
     .faculty-page { margin: 0; background: var(--sk-bg); }
     .faculty-page .sk-skip-link:not(:focus) { position: absolute; clip-path: inset(50%); }
-    .faculty-page .sk-container {
+    .faculty-page main .sk-container {
       width: min(var(--swa-content-max), 100% - clamp(2rem, 7vw, 6rem));
       margin-inline: auto;
       line-height: 1.55;
     }
-    .faculty-page .intro, .faculty-page .connect {
+    .faculty-page main .intro, .faculty-page main .connect {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -137,25 +137,25 @@
       gap: 1.25rem;
       padding-block: clamp(2rem, 4vw, 3.75rem);
     }
-    .faculty-page :is(h1, h2, p) { margin: 0; }
-    .faculty-page :is(h1, h2) { line-height: 1.12; letter-spacing: -.035em; }
-    .faculty-page h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
-    .faculty-page h2 { font-size: 1.7rem; }
-    .faculty-page .intro p { font-size: 1.06rem; margin-top: .75rem; max-width: 44rem; }
-    .faculty-page .directory {
+    .faculty-page main :is(h1, h2, p) { margin: 0; }
+    .faculty-page main :is(h1, h2) { line-height: 1.12; letter-spacing: -.035em; }
+    .faculty-page main h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
+    .faculty-page main h2 { font-size: 1.7rem; }
+    .faculty-page main .intro p { font-size: 1.06rem; margin-top: .75rem; max-width: 44rem; }
+    .faculty-page main .directory {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: clamp(1rem, 1.8vw, 1.5rem);
       align-items: start;
     }
-    .faculty-page .sk-card {
+    .faculty-page main .sk-card {
       scroll-margin-top: 6rem;
       box-shadow: var(--sk-shadow-sm);
       overflow: clip;
       overflow-wrap: anywhere;
     }
-    .faculty-page .sk-card:target { outline: 2px solid var(--sk-link); outline-offset: 3px; }
-    .faculty-page .portrait {
+    .faculty-page main .sk-card:target { outline: 2px solid var(--sk-link); outline-offset: 3px; }
+    .faculty-page main .portrait {
       position: relative;
       display: grid;
       place-items: center;
@@ -165,11 +165,11 @@
       border-bottom: 1px solid var(--sk-border-subtle);
     }
     /* The portrait backdrops pick up the accent on each character's suit. */
-    .faculty-page #skunky { --tint: var(--sw-skunk-blue); }
-    .faculty-page #asterisk { --tint: var(--sw-signal-orange); }
-    .faculty-page #zero { --tint: #00afa9; }
-    .faculty-page #xefinia { --tint: #8941d1; }
-    .faculty-page .portrait::before {
+    .faculty-page main #skunky { --tint: var(--sw-skunk-blue); }
+    .faculty-page main #asterisk { --tint: var(--sw-signal-orange); }
+    .faculty-page main #zero { --tint: #00afa9; }
+    .faculty-page main #xefinia { --tint: #8941d1; }
+    .faculty-page main .portrait::before {
       content: "";
       position: absolute;
       height: 72%;
@@ -178,18 +178,18 @@
       background: var(--sw-white);
       box-shadow: 0 0 0 12px color-mix(in srgb, var(--sw-white) 40%, transparent);
     }
-    .faculty-page .portrait img {
+    .faculty-page main .portrait img {
       position: absolute;
       width: 100%;
       height: 94%;
       object-fit: contain;
       filter: drop-shadow(0 .45rem .35rem rgb(3 3 58 / 12%));
     }
-    .faculty-page .profile { padding: clamp(1.1rem, 1.7vw, 1.5rem); }
-    .faculty-page .speciality { display: block; margin-top: .25rem; color: var(--sk-link); font-weight: 700; }
-    .faculty-page .question { margin-block: 1rem; }
-    .faculty-page details { border-block: 1px solid var(--sk-border-subtle); }
-    .faculty-page summary, .faculty-page .resource {
+    .faculty-page main .profile { padding: clamp(1.1rem, 1.7vw, 1.5rem); }
+    .faculty-page main .speciality { display: block; margin-top: .25rem; color: var(--sk-link); font-weight: 700; }
+    .faculty-page main .question { margin-block: 1rem; }
+    .faculty-page main details { border-block: 1px solid var(--sk-border-subtle); }
+    .faculty-page main summary, .faculty-page main .resource {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -200,26 +200,26 @@
       font-size: .95rem;
       cursor: pointer;
     }
-    .faculty-page summary { list-style: none; }
-    .faculty-page summary::-webkit-details-marker { display: none; }
-    .faculty-page summary::after { content: "+"; font-size: 1.3rem; font-weight: 400; }
-    .faculty-page details[open] summary::after { content: "−"; }
-    .faculty-page details p { padding-bottom: 1rem; }
-    .faculty-page .resource { margin: .6rem 0 -.5rem; text-decoration: none; }
-    .faculty-page :is(summary, .resource):hover { text-decoration: underline; text-underline-offset: .2em; }
-    .faculty-page .connect { margin-top: 3rem; border-top: 1px solid var(--sk-border-subtle); }
-    .faculty-page .connect h2 { font-size: 1.35rem; }
-    .faculty-page .connect nav { display: flex; flex-wrap: wrap; column-gap: 1.25rem; font-size: .925rem; }
-    .faculty-page .connect a { display: inline-flex; gap: .4rem; align-items: center; min-height: 44px; }
+    .faculty-page main summary { list-style: none; }
+    .faculty-page main summary::-webkit-details-marker { display: none; }
+    .faculty-page main summary::after { content: "+"; font-size: 1.3rem; font-weight: 400; }
+    .faculty-page main details[open] summary::after { content: "−"; }
+    .faculty-page main details p { padding-bottom: 1rem; }
+    .faculty-page main .resource { margin: .6rem 0 -.5rem; text-decoration: none; }
+    .faculty-page main :is(summary, .resource):hover { text-decoration: underline; text-underline-offset: .2em; }
+    .faculty-page main .connect { margin-top: 3rem; border-top: 1px solid var(--sk-border-subtle); }
+    .faculty-page main .connect h2 { font-size: 1.35rem; }
+    .faculty-page main .connect nav { display: flex; flex-wrap: wrap; column-gap: 1.25rem; font-size: .925rem; }
+    .faculty-page main .connect a { display: inline-flex; gap: .4rem; align-items: center; min-height: 44px; }
     @media (min-width: 68rem) {
-      .faculty-page .question { min-height: 4.65em; }
+      .faculty-page main .question { min-height: 4.65em; }
     }
     @media (max-width: 67.99rem) {
-      .faculty-page .directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .faculty-page main .directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 38rem) {
-      .faculty-page .directory { grid-template-columns: 1fr; }
-      .faculty-page .connect nav { flex-direction: column; }
+      .faculty-page main .directory { grid-template-columns: 1fr; }
+      .faculty-page main .connect nav { flex-direction: column; }
     }
   </style>
 

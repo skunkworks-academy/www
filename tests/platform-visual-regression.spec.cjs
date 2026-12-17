@@ -422,6 +422,9 @@ for (const [name, viewport, columns, colorScheme] of [
     });
     await page.goto(LOCAL_ORIGIN + '/faculty/');
     await expect(page.locator('.swa-global-nav')).toBeVisible();
+    const menu = page.locator('.swa-global-nav__ecosystem-summary');
+    await expect(menu.locator('svg')).toBeVisible();
+    expect(await menu.evaluate(el => getComputedStyle(el, '::after').content)).not.toContain('+');
     const cards = page.locator('main article');
     await expect(cards.locator('h2')).toHaveText(['Skunky', 'Asterisk', 'Zero', 'Xefinia']);
     const images = cards.locator('img');
