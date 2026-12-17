@@ -30,11 +30,30 @@ test('faculty artifacts exclude private organization metadata',()=>{
   assert.equal(/"role"\s*:/i.test(published),false);
 });
 
-test('structured data matches the public member roster',()=>{
+test('Skunky leads the directory with the Academy avatar and enquiry link',()=>{
+  const cards=[...page.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)].map(match=>match[0]);
+  assert.equal(cards.length,data.members.length+1);
+  const [first]=cards;
+  assert.match(first,/id="skunky"/);
+  assert.match(first,/<h3[^>]*>Skunky<\/h3>/);
+  assert.match(first,/Learning companion/);
+  assert.match(first,/<img src="\/assets\/contact-skunkie\.webp" alt="[^"]+"/);
+  assert.match(first,/<a href="\/contact\.html">Talk to Skunky/);
+  assert.doesNotMatch(first,/data-faculty-login|github\.com/);
+});
+
+test('structured data puts Skunky before the public GitHub roster',()=>{
   const match=page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(match);
   const graph=JSON.parse(match[1]);
   const collection=graph['@graph'].find(item=>item['@type']==='CollectionPage');
-  assert.equal(collection.mainEntity.numberOfItems,10);
-  assert.equal(collection.mainEntity.itemListElement.length,10);
+  const {numberOfItems,itemListElement}=collection.mainEntity;
+  assert.equal(numberOfItems,data.members.length+1);
+  assert.equal(itemListElement.length,numberOfItems);
+  const [skunky,...members]=itemListElement;
+  assert.equal(skunky.item.name,'Skunky');
+  assert.equal(skunky.item.url,collection.url+'#skunky');
+  assert.equal(skunky.item.image,'https://www.skunkworksacademy.com/assets/contact-skunkie.webp');
+  assert.deepEqual(members.map(entry=>entry.item.url),data.members.map(member=>member.profile));
+  itemListElement.forEach((entry,index)=>assert.equal(entry.position,index+1));
 });
