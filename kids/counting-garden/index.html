@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counting Garden · Skunkworks Kids</title>
+<style>
+body{margin:0;background:#e8f7ee;color:#132c42;text-align:center;font:600 1.2rem system-ui}main{max-width:42rem;margin:auto;padding:4vh 1rem}h1{font-size:clamp(2rem,6vw,3rem)}button{font:inherit;border:0;border-radius:1.4rem;padding:1rem;background:white;color:inherit;box-shadow:0 5px #bddacb;cursor:pointer;margin:.4rem}button:active{transform:translateY(4px)}#fruit{padding:2rem 0;font-size:clamp(2.5rem,12vw,5rem)}#choices button{font-size:2.5rem;min-width:22%;background:#ffdc77}#result{min-height:2em}button:focus-visible{outline:4px solid #174aa4}
+</style>
+<main><small>SKUNKWORKS KIDS</small><h1 id="title"></h1>
+<button id="language">Afrikaans</button><button id="repeat"></button>
+<p id="prompt"></p><div id="fruit"></div><div id="choices"></div>
+<p id="result" role="status"></p><button id="next" hidden></button></main>
+<script>
+const el=id=>document.getElementById(id);
+const words=[['Counting Garden','How many apples?','Try again','Well done!','Next','Play again','Listen'],['Teltuin','Hoeveel appels?','Probeer weer','Mooi so!','Volgende','Speel weer','Luister']];
+let lang=0,round=0,won=false;
+const counts=[2,1,3], w=i=>words[lang][i];
+function render(){
+ document.documentElement.lang=lang?'af':'en';
+ el('title').textContent=w(0);
+ el('language').textContent=lang?'English':'Afrikaans';
+ el('repeat').textContent='🔊 '+w(6);
+ el('repeat').hidden=!window.speechSynthesis?.getVoices().some(v=>v.localService&&v.lang.startsWith(document.documentElement.lang));
+ el('prompt').textContent=w(1);
+ el('fruit').textContent='🍎'.repeat(counts[round]);
+ el('result').textContent=won?w(3)+' '+'🌻'.repeat(round+1):'';
+ el('next').hidden=!won;
+ el('next').textContent=w(round===2?5:4);
+ el('choices').replaceChildren();
+ for(let n=1;n<=3;n++){
+ const b=document.createElement('button'); b.textContent=n;b.disabled=won;
+ b.onclick=()=>{if(n!==counts[round]){el('result').textContent=w(2);return}won=true;render();el('next').focus()};
+ el('choices').append(b);
+ }
+}
+el('language').onclick=()=>{lang=1-lang;render()};
+el('next').onclick=()=>{round=(round+1)%3;won=false;render()};
+el('repeat').onclick=()=>{
+ const voice=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.startsWith(document.documentElement.lang));
+ if(!voice)return;
+ const line=new SpeechSynthesisUtterance(w(1));line.voice=voice;line.lang=voice.lang;line.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(line);
+};
+window.speechSynthesis?.addEventListener('voiceschanged',render);render();
+</script></html>
