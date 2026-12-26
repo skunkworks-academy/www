@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Counting Garden · Skunkworks Kids</title>
 <style>
 body{margin:0;background:#e8f7ee;color:#132c42;text-align:center;font:600 1.2rem system-ui}main{max-width:42rem;margin:auto;padding:4vh 1rem}h1{font-size:clamp(2rem,6vw,3rem)}button{font:inherit;border:0;border-radius:1.4rem;padding:1rem;background:white;color:inherit;box-shadow:0 5px #bddacb;cursor:pointer;margin:.4rem}button:active{transform:translateY(4px)}#fruit{padding:2rem 0;font-size:clamp(2.5rem,12vw,5rem)}#choices button{font-size:2.5rem;min-width:22%;background:#ffdc77}#result{min-height:2em}button:focus-visible{outline:4px solid #174aa4}
@@ -10,6 +12,8 @@ canvas{width:100%;display:block}#fruit button:focus-visible{outline-color:white}
 #choices button{padding:.6rem;min-width:25%}#choices small{display:block;font-size:1rem}
 @media(max-height:500px) and (orientation:landscape){main{display:grid;grid-template-columns:1fr 1fr;gap:.3rem}main>small,h1{display:none}#fruit{grid-column:1;grid-row:2/5;align-items:center}#prompt,#choices,#result,#next{grid-column:2}}
 </style>
+</head>
+<body>
 <main><small>SKUNKWORKS KIDS</small><h1 id="title"></h1>
 <button id="language">Afrikaans</button><button id="repeat"></button>
 <p id="prompt"></p><div id="fruit"></div><div id="choices"></div>
@@ -89,4 +93,6 @@ function speak(message){
  const line=new SpeechSynthesisUtterance(message);line.voice=voice;line.lang=voice.lang;line.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(line);
 };
 window.speechSynthesis?.addEventListener('voiceschanged',render);render();
-</script></html>
+</script>
+</body>
+</html>
