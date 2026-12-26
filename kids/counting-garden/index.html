@@ -3,16 +3,56 @@
 <title>Counting Garden · Skunkworks Kids</title>
 <style>
 body{margin:0;background:#e8f7ee;color:#132c42;text-align:center;font:600 1.2rem system-ui}main{max-width:42rem;margin:auto;padding:4vh 1rem}h1{font-size:clamp(2rem,6vw,3rem)}button{font:inherit;border:0;border-radius:1.4rem;padding:1rem;background:white;color:inherit;box-shadow:0 5px #bddacb;cursor:pointer;margin:.4rem}button:active{transform:translateY(4px)}#fruit{padding:2rem 0;font-size:clamp(2.5rem,12vw,5rem)}#choices button{font-size:2.5rem;min-width:22%;background:#ffdc77}#result{min-height:2em}button:focus-visible{outline:4px solid #174aa4}
+main{padding:1rem}h1,p{margin:.5rem 0}button{touch-action:manipulation;padding:.8rem;margin:.25rem}
+#fruit{display:flex;justify-content:center;padding:1rem 0;background:radial-gradient(ellipse at bottom,#519749,#206644);border-radius:4rem;margin:1rem 0}
+#fruit button{position:relative;background:transparent;box-shadow:none;font-size:clamp(3rem,18vw,6rem);padding:0;width:25%;aspect-ratio:1;color:white}
+canvas{width:100%;display:block}#fruit button:focus-visible{outline-color:white}
+#choices button{padding:.6rem;min-width:25%}#choices small{display:block;font-size:1rem}
+@media(max-height:500px) and (orientation:landscape){main{display:grid;grid-template-columns:1fr 1fr;gap:.3rem}main>small,h1{display:none}#fruit{grid-column:1;grid-row:2/5;align-items:center}#prompt,#choices,#result,#next{grid-column:2}}
 </style>
 <main><small>SKUNKWORKS KIDS</small><h1 id="title"></h1>
 <button id="language">Afrikaans</button><button id="repeat"></button>
 <p id="prompt"></p><div id="fruit"></div><div id="choices"></div>
-<p id="result" role="status"></p><button id="next" hidden></button></main>
+<p aria-live="polite" id="result" role="status"></p><button id="next" hidden></button></main>
 <script>
 const el=id=>document.getElementById(id);
 const words=[['Counting Garden','How many apples?','Try again','Well done!','Next','Play again','Listen'],['Teltuin','Hoeveel appels?','Probeer weer','Mooi so!','Volgende','Speel weer','Luister']];
 let lang=0,round=0,won=false;
-const counts=[2,1,3], w=i=>words[lang][i];
+const picked=new Map();
+function apple(){
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=192;
+ const gl=canvas.getContext('webgl',{preserveDrawingBuffer:true});
+ if(!gl)return '🍎';
+ const program=gl.createProgram();
+ function shader(type,source){
+ const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);gl.attachShader(program,s);
+ }
+ shader(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 uv;void main(){uv=p;gl_Position=vec4(p,0.,1.);}');
+ shader(gl.FRAGMENT_SHADER,`precision mediump float;
+ varying vec2 uv;
+ void main(){
+ vec2 q=(uv+vec2(0.,.13))/vec2(.85,.76);
+ q.y+=.15*exp(-18.*q.x*q.x)*max(q.y,0.);
+ float d=1.-dot(q,q);
+ if(d<0.){
+ vec2 a=uv-vec2(.2,.75);
+ if(length(vec2(a.x*3.,(a.y-.45*a.x)*8.))<1.)gl_FragColor=vec4(.65,.95,.18,1.);
+ else if(abs(uv.x+.08*uv.y)<.045&&uv.y>.3&&uv.y<.89)gl_FragColor=vec4(.35,.16,.04,1.);
+ else discard;
+ return;}
+ vec3 n=vec3(q,sqrt(d)),l=normalize(vec3(-.55,.7,.65));
+ float light=.45+.65*max(dot(n,l),0.);
+ float shine=pow(max(dot(n,normalize(l+vec3(0.,0.,1.))),0.),38.);
+ gl_FragColor=vec4(vec3(1.,.13,.14)*light+shine*.85,1.);
+ }`);
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return '🍎';
+ gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const p=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);
+ return canvas;
+}
+const apples=[apple(),apple(),apple()];
+const counts=[1,2,3], w=i=>words[lang][i];
 function render(){
  document.documentElement.lang=lang?'af':'en';
  el('title').textContent=w(0);
@@ -20,23 +60,33 @@ function render(){
  el('repeat').textContent='🔊 '+w(6);
  el('repeat').hidden=!window.speechSynthesis?.getVoices().some(v=>v.localService&&v.lang.startsWith(document.documentElement.lang));
  el('prompt').textContent=w(1);
- el('fruit').textContent='🍎'.repeat(counts[round]);
+ el('fruit').replaceChildren();
+ for(let i=0;i<counts[round];i++){
+ const b=document.createElement('button');
+ b.setAttribute('aria-label',(lang?'Appel ':'Apple ')+(i+1));
+ function count(){b.replaceChildren(String(picked.get(i)));b.disabled=true}
+ if(picked.has(i))count();else b.append(apples[i]);
+ b.onclick=()=>{picked.set(i,picked.size+1);count();speak(String(picked.size))};
+ el('fruit').append(b);
+ }
  el('result').textContent=won?w(3)+' '+'🌻'.repeat(round+1):'';
  el('next').hidden=!won;
  el('next').textContent=w(round===2?5:4);
  el('choices').replaceChildren();
  for(let n=1;n<=3;n++){
- const b=document.createElement('button'); b.textContent=n;b.disabled=won;
- b.onclick=()=>{if(n!==counts[round]){el('result').textContent=w(2);return}won=true;render();el('next').focus()};
+ const b=document.createElement('button'); b.textContent=n;const dots=document.createElement('small');dots.textContent='●'.repeat(n);dots.setAttribute('aria-hidden','true');b.append(dots);b.disabled=won;
+ b.onclick=()=>{if(n!==counts[round]){el('result').textContent=w(2);speak(w(2));return}won=true;speak(w(3));render();el('next').focus()};
  el('choices').append(b);
  }
 }
 el('language').onclick=()=>{lang=1-lang;render()};
-el('next').onclick=()=>{round=(round+1)%3;won=false;render()};
-el('repeat').onclick=()=>{
+el('next').onclick=()=>{round=(round+1)%3;won=false;picked.clear();render()};
+el('repeat').onclick=()=>speak(w(1));
+function speak(message){
+ if(!window.speechSynthesis)return;
  const voice=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.startsWith(document.documentElement.lang));
  if(!voice)return;
- const line=new SpeechSynthesisUtterance(w(1));line.voice=voice;line.lang=voice.lang;line.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(line);
+ const line=new SpeechSynthesisUtterance(message);line.voice=voice;line.lang=voice.lang;line.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(line);
 };
 window.speechSynthesis?.addEventListener('voiceschanged',render);render();
 </script></html>
