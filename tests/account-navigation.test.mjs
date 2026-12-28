@@ -266,10 +266,27 @@ test('public footer and explicit theme remain intact on other hosts', t => {
   assert.equal(f.document.querySelectorAll('.swa-global-footer__social-link').length, 7);
 });
 
+test('public social destinations are icon-only and retain distinct accessible link names', t => {
+  const f = fixture(t, { url: 'https://www.skunkworksacademy.com/' });
+  const links = [...f.document.querySelectorAll('.swa-global-footer__social-link')];
+  assert.deepEqual(links.map(a => a.getAttribute('title')), [
+    'LinkedIn · Skunkworks Academy', 'LinkedIn · Skunkworks Africa',
+    'YouTube', 'Blog & Articles', 'Facebook', 'Instagram', 'Forms'
+  ]);
+  assert.equal(new Set(links.map(a => a.href)).size, 7);
+  for (const a of links) {
+    assert.equal(a.textContent.trim(), '');
+    assert.ok(a.getAttribute('aria-label').startsWith(a.getAttribute('title')));
+    assert.equal(a.querySelectorAll('svg').length, 1);
+    assert.equal(a.querySelector('svg').getAttribute('aria-hidden'), 'true');
+    if (a.target === '_blank') assert.equal(a.getAttribute('rel'), 'noopener noreferrer');
+  }
+});
+
 test('navigation and footer dependency cache revisions change without changing stable theme contract', t => {
   const f = fixture(t);
   assert.match(f.query('script[data-skunkworks-ui]').src, /rev=2026\.12\.06\.1/);
-  assert.match(f.query('script[data-skunkworks-global-footer]').src, /rev=2026\.11\.20\.2/);
+  assert.match(f.query('script[data-skunkworks-global-footer]').src, /rev=2026\.12\.28\.1/);
   assert.match(f.query('link[data-skunkworks-brand-theme]').href, /v=2026\.09\.08\.3&rev=2026\.11\.05\.2/);
 });
 

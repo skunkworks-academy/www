@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const route of ['/', '/learn/', '/forms/', '/authors/', '/privacy.html', '/cookie-policy.html', '/terms.html']) {
-  for (const width of [320, 768, 1440]) {
+  for (const width of [320, 390, 768, 1440]) {
     test(`footer ${route} at ${width}px`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ colorScheme: 'light' });
@@ -22,15 +22,27 @@ for (const route of ['/', '/learn/', '/forms/', '/authors/', '/privacy.html', '/
       await expect(footer.locator('a')).toHaveCount(17);
       await expect(page.locator('body > footer')).toHaveCount(1);
       await expect(page.locator('link[data-skunkworks-brand-theme="canonical"]')).toHaveAttribute('href', /rev=2026\.11\.05\.2/);
-      await expect(page.locator('script[data-skunkworks-global-footer="canonical"]')).toHaveAttribute('src', /rev=2026\.11\.05\.1/);
+      await expect(page.locator('script[data-skunkworks-global-footer="canonical"]')).toHaveAttribute('src', /rev=2026\.12\.28\.1/);
       await expect(footer).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       await expect(page.locator('.swa-global-nav')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
       const bounds = await footer.evaluate(el => ({ width: el.clientWidth, scroll: el.scrollWidth }));
       expect(bounds.scroll).toBeLessThanOrEqual(bounds.width);
-      if (width === 1440) {
-        const cards = await footer.locator('.swa-global-footer__social-link').evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().top));
-        expect(new Set(cards.slice(0, 6)).size).toBe(1);
-        expect(cards[6]).toBeGreaterThan(cards[0]);
+      const links = footer.locator('.swa-global-footer__social-link');
+      await expect(links).toHaveCount(7);
+      const cards = await links.evaluateAll(nodes => nodes.map(n => {
+        const box = n.getBoundingClientRect();
+        const icon = n.querySelector('svg')?.getBoundingClientRect();
+        return { top: Math.round(box.top), width: box.width, height: box.height,
+          iconWidth: icon?.width, text: n.textContent.trim(), label: n.getAttribute('aria-label'),
+          title: n.getAttribute('title') };
+      }));
+      expect(new Set(cards.map(c => c.top)).size).toBe(width === 320 ? 2 : 1);
+      for (const c of cards) {
+        expect(c.width).toBeGreaterThanOrEqual(44);
+        expect(c.height).toBeGreaterThanOrEqual(44);
+        expect(c.iconWidth).toBe(20);
+        expect(c.text).toBe('');
+        expect(c.label).toContain(c.title);
       }
       await page.emulateMedia({ colorScheme: 'dark' });
       await expect(footer).toHaveCSS('background-color', 'rgb(0, 0, 0)');
