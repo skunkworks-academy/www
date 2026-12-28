@@ -175,3 +175,83 @@ test("global footer is monochrome in light and dark modes", async ({ page }) => 
   expect(dark.color).toBe("rgb(255, 255, 255)");
   if (dark.iconColor) expect(dark.iconColor).toBe("rgb(255, 255, 255)");
 });
+
+
+const socialDestinations = [
+  ['https://www.linkedin.com/company/skunkworksacademy', 'LinkedIn · Skunkworks Academy'],
+  ['https://www.linkedin.com/company/skunkworks-africa', 'LinkedIn · Skunkworks Africa'],
+  ['https://www.youtube.com/@SkunkworksAcademy', 'YouTube'],
+  ['https://blog.skunkworksacademy.com/', 'Blog & Articles'],
+  ['https://www.facebook.com/SkunkworksAcademy/', 'Facebook'],
+  ['https://www.instagram.com/skunkworks.academy/', 'Instagram'],
+  ['https://www.skunkworksacademy.com/forms/', 'Forms']
+];
+
+const esimFooterBase = '/courses/esim-compliance-essentials';
+const footerRoutes = ['/', '/course-registration/', esimFooterBase,
+  ...['ecosystem', 'standards', 'assurance', 'trust', 'simphone', 'capstone'].map((slug, index) =>
+    `${esimFooterBase}/module-${String(index + 1).padStart(2, '0')}-${slug}`)];
+for (const route of footerRoutes) {
+  test(`compact accessible shared footer reflows at phone, tablet and desktop widths: ${route}`, async ({ page }) => {
+    test.setTimeout(120000);
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto(baseURL + route, { waitUntil: 'domcontentloaded' });
+    const footer = page.locator('.swa-global-footer');
+    const links = footer.locator('.swa-global-footer__social-link');
+    await expect(footer).toHaveCount(1);
+    await expect(links).toHaveCount(7);
+    await expect(footer.locator('a')).toHaveCount(17);
+    for (const [index, [href, name]] of socialDestinations.entries()) {
+      await expect(links.nth(index)).toHaveAttribute('href', href);
+      await expect(links.nth(index)).toHaveAttribute('title', name);
+      await expect(links.nth(index)).toHaveAccessibleName(index === 3 || index === 6 ? name : name + ' (opens in a new tab)');
+      await expect(links.nth(index)).toHaveText('');
+      await expect(links.nth(index).locator('svg')).toHaveAttribute('aria-hidden', 'true');
+    }
+    for (const theme of ['light', 'dark']) {
+      // Drive the existing theme control on a narrow screen; don't introduce a second preference store.
+      await page.setViewportSize({ width: 320, height: 844 });
+      await footer.locator('summary').click();
+      const themeMenu = footer.locator('.swa-global-footer__theme-menu');
+      await expect(themeMenu).toBeVisible();
+      const menuBox = await themeMenu.boundingBox();
+      expect(menuBox.x).toBeGreaterThanOrEqual(0);
+      expect(menuBox.x + menuBox.width).toBeLessThanOrEqual(320);
+      await footer.getByRole('button', { name: theme === 'dark' ? 'Dark' : 'Light', exact: true }).click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      await expect(footer).toHaveCSS('background-color', theme === 'dark' ? 'rgb(0, 0, 0)' : 'rgb(255, 255, 255)');
+      await expect(links.first().locator('svg')).toHaveCSS('color', theme === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)');
+      for (const width of [320, 390, 768, 1440]) {
+        await page.setViewportSize({ width, height: 844 });
+        const measurements = await footer.evaluate(el => {
+          const boxes = [...el.querySelectorAll('.swa-global-footer__social-link')].map(link => {
+            const rect = link.getBoundingClientRect();
+            const icon = link.querySelector('svg').getBoundingClientRect();
+            return { top: Math.round(rect.top), left: rect.left, right: rect.right,
+              width: rect.width, height: rect.height, iconWidth: icon.width,
+              iconHeight: icon.height, color: getComputedStyle(link.querySelector('svg')).color };
+          });
+          const social = el.querySelector('.swa-global-footer__social').getBoundingClientRect();
+          return { boxes, width: el.clientWidth, scroll: el.scrollWidth, pageWidth: document.documentElement.scrollWidth, socialHeight: social.height };
+        });
+        expect(measurements.scroll, 'footer must not overflow').toBeLessThanOrEqual(measurements.width + 1);
+        expect(measurements.pageWidth, 'page must not overflow').toBeLessThanOrEqual(width + 3);
+        expect(new Set(measurements.boxes.map(box => box.top)).size).toBe(width === 320 ? 2 : 1);
+        expect(measurements.socialHeight).toBeLessThanOrEqual(width === 320 ? 105 : 56);
+        for (const box of measurements.boxes) {
+          expect(box.width).toBeGreaterThanOrEqual(44);
+          expect(box.height).toBeGreaterThanOrEqual(44);
+          expect(box.iconWidth).toBe(20);
+          expect(box.iconHeight).toBe(20);
+          expect(box.left).toBeGreaterThanOrEqual(0);
+          expect(box.right).toBeLessThanOrEqual(width);
+          expect(box.color).toBe(theme === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)');
+        }
+      }
+    }
+    await links.first().focus();
+    await expect(links.first()).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(links.nth(1)).toBeFocused();
+  });
+}
