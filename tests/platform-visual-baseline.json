@@ -26,21 +26,21 @@
     },
     "cisco-mobile": {
       "width": 390,
-      "height": 9113,
-      "dhash": "0000008000b02080",
-      "avgLuma": 229.390625,
-      "sourceWorkflowRun": 52246794295,
-      "sourceHead": "956c2dbc84ea6ece6f77ff4fb6fce905709a8604",
-      "reviewNote": "Compared the full CI screenshot and detailed footer crop from artifact 18028903990 against the successful immediately preceding PR #212 visual run 52229819706, artifact 18023018180. Page height decreased exactly 508px; aligned pre-footer mean absolute RGB difference was 0.000 on a 0–255 scale. Main content and global header remain present; all seven social/resource destinations and legal links remain in the requested compact icon-only footer without clipping. Global visual tolerances are unchanged."
+      "height": 4336,
+      "dhash": "50f800a000808000",
+      "avgLuma": 234.71875,
+      "sourceWorkflowRun": 52356104375,
+      "sourceHead": "4aeb3ae32049175691e4a99ea1928c3c5b8bdeef",
+      "reviewNote": "Reviewed full desktop/mobile CI screenshot from artifact 18076465523. The live-only catalogue intentionally replaces static listings (Cisco and IBM), or adds a separate Dataverse panel above clearly labelled vendor/store references (Microsoft and CompTIA). Shared navigation, page content, controls and footer remain visible; the unavailable state renders no catalogue rows. No positive live-data acceptance is implied. Global fingerprint tolerances remain unchanged."
     },
     "microsoft-mobile": {
       "width": 390,
-      "height": 11778,
-      "dhash": "0080000000010080",
-      "avgLuma": 200.34375,
-      "sourceWorkflowRun": 52246794295,
-      "sourceHead": "956c2dbc84ea6ece6f77ff4fb6fce905709a8604",
-      "reviewNote": "Compared the full CI screenshot and detailed footer crop from artifact 18028903990 against the successful immediately preceding PR #212 visual run 52229819706, artifact 18023018180. Page height decreased exactly 508px; aligned pre-footer mean absolute RGB difference was 0.001 on a 0–255 scale. Main content and global header remain present; all seven social/resource destinations and legal links remain in the requested compact icon-only footer without clipping. Global visual tolerances are unchanged."
+      "height": 12221,
+      "dhash": "0a80000000000001",
+      "avgLuma": 242.40625,
+      "sourceWorkflowRun": 52356104375,
+      "sourceHead": "4aeb3ae32049175691e4a99ea1928c3c5b8bdeef",
+      "reviewNote": "Reviewed full desktop/mobile CI screenshot from artifact 18076465523. The live-only catalogue intentionally replaces static listings (Cisco and IBM), or adds a separate Dataverse panel above clearly labelled vendor/store references (Microsoft and CompTIA). Shared navigation, page content, controls and footer remain visible; the unavailable state renders no catalogue rows. No positive live-data acceptance is implied. Global fingerprint tolerances remain unchanged."
     },
     "registration-mobile": {
       "width": 390,
@@ -71,12 +71,12 @@
     },
     "ibm-desktop": {
       "width": 1440,
-      "height": 4471,
-      "dhash": "4cc100a400001000",
-      "avgLuma": 225.5,
-      "sourceWorkflowRun": 52246794295,
-      "sourceHead": "956c2dbc84ea6ece6f77ff4fb6fce905709a8604",
-      "reviewNote": "Compared the full CI screenshot and detailed footer crop from artifact 18028903990 against the successful immediately preceding PR #212 visual run 52229819706, artifact 18023018180. Page height decreased exactly 104px; aligned pre-footer mean absolute RGB difference was 0.496 on a 0–255 scale. Main content and global header remain present; all seven social/resource destinations and legal links remain in the requested compact icon-only footer without clipping. Global visual tolerances are unchanged."
+      "height": 2605,
+      "dhash": "0008000000102000",
+      "avgLuma": 239.453125,
+      "sourceWorkflowRun": 52356104375,
+      "sourceHead": "4aeb3ae32049175691e4a99ea1928c3c5b8bdeef",
+      "reviewNote": "Reviewed full desktop/mobile CI screenshot from artifact 18076465523. The live-only catalogue intentionally replaces static listings (Cisco and IBM), or adds a separate Dataverse panel above clearly labelled vendor/store references (Microsoft and CompTIA). Shared navigation, page content, controls and footer remain visible; the unavailable state renders no catalogue rows. No positive live-data acceptance is implied. Global fingerprint tolerances remain unchanged."
     },
     "learn-desktop": {
       "width": 1440,
@@ -89,21 +89,21 @@
     },
     "comptia-desktop": {
       "width": 1440,
-      "height": 3026,
-      "dhash": "ac51916a51a14000",
-      "avgLuma": 235.46875,
-      "sourceWorkflowRun": 52246794295,
-      "sourceHead": "956c2dbc84ea6ece6f77ff4fb6fce905709a8604",
-      "reviewNote": "Compared the full CI screenshot and detailed footer crop from artifact 18028903990 against the successful immediately preceding PR #212 visual run 52229819706, artifact 18023018180. Page height decreased exactly 104px; aligned pre-footer mean absolute RGB difference was 0.042 on a 0–255 scale. Main content and global header remain present; all seven social/resource destinations and legal links remain in the requested compact icon-only footer without clipping. Global visual tolerances are unchanged."
+      "height": 3224,
+      "dhash": "c402516255518000",
+      "avgLuma": 230.859375,
+      "sourceWorkflowRun": 52356104375,
+      "sourceHead": "4aeb3ae32049175691e4a99ea1928c3c5b8bdeef",
+      "reviewNote": "Reviewed full desktop/mobile CI screenshot from artifact 18076465523. The live-only catalogue intentionally replaces static listings (Cisco and IBM), or adds a separate Dataverse panel above clearly labelled vendor/store references (Microsoft and CompTIA). Shared navigation, page content, controls and footer remain visible; the unavailable state renders no catalogue rows. No positive live-data acceptance is implied. Global fingerprint tolerances remain unchanged."
     },
     "ibm-mobile": {
       "width": 390,
-      "height": 10225,
-      "dhash": "0000000000002000",
-      "avgLuma": 241.15625,
-      "sourceWorkflowRun": 43447211862,
-      "sourceHead": "a6f478f3975889358fabb6f06c84cf6f100ce497",
-      "reviewNote": "Reviewed November 13 CI screenshot; IBM course grid has expanded while canonical page header, search/filters, cards and footer remain usable without horizontal overflow."
+      "height": 4628,
+      "dhash": "c080000000000000",
+      "avgLuma": 228.265625,
+      "sourceWorkflowRun": 52356104375,
+      "sourceHead": "4aeb3ae32049175691e4a99ea1928c3c5b8bdeef",
+      "reviewNote": "Reviewed full desktop/mobile CI screenshot from artifact 18076465523. The live-only catalogue intentionally replaces static listings (Cisco and IBM), or adds a separate Dataverse panel above clearly labelled vendor/store references (Microsoft and CompTIA). Shared navigation, page content, controls and footer remain visible; the unavailable state renders no catalogue rows. No positive live-data acceptance is implied. Global fingerprint tolerances remain unchanged."
     },
     "publisher-mobile": {
       "width": 390,
@@ -161,30 +161,30 @@
     },
     "microsoft-desktop": {
       "width": 1440,
-      "height": 5700,
-      "dhash": "10a9880101a2a209",
-      "avgLuma": 189.078125,
-      "sourceWorkflowRun": 52246794295,
-      "sourceHead": "956c2dbc84ea6ece6f77ff4fb6fce905709a8604",
-      "reviewNote": "Compared the full CI screenshot and detailed footer crop from artifact 18028903990 against the successful immediately preceding PR #212 visual run 52229819706, artifact 18023018180. Page height decreased exactly 104px; aligned pre-footer mean absolute RGB difference was 0.005 on a 0–255 scale. Main content and global header remain present; all seven social/resource destinations and legal links remain in the requested compact icon-only footer without clipping. Global visual tolerances are unchanged."
+      "height": 6015,
+      "dhash": "500101aa21800109",
+      "avgLuma": 204.890625,
+      "sourceWorkflowRun": 52356104375,
+      "sourceHead": "4aeb3ae32049175691e4a99ea1928c3c5b8bdeef",
+      "reviewNote": "Reviewed full desktop/mobile CI screenshot from artifact 18076465523. The live-only catalogue intentionally replaces static listings (Cisco and IBM), or adds a separate Dataverse panel above clearly labelled vendor/store references (Microsoft and CompTIA). Shared navigation, page content, controls and footer remain visible; the unavailable state renders no catalogue rows. No positive live-data acceptance is implied. Global fingerprint tolerances remain unchanged."
     },
     "cisco-desktop": {
       "width": 1440,
-      "height": 5025,
-      "dhash": "012500a501080000",
-      "avgLuma": 246.09375,
-      "sourceWorkflowRun": 48918510044,
-      "sourceHead": "c75d386838ec1d4af1331529bd46b29845821988",
-      "reviewNote": "Reviewed the complete CI desktop screenshot after the shared Academy shell and theme update. Cisco programme content, course cards, actions, membership material and compact footer remain visible without clipping. Fingerprint tolerances are unchanged."
+      "height": 3079,
+      "dhash": "09012500000a0100",
+      "avgLuma": 241.484375,
+      "sourceWorkflowRun": 52356104375,
+      "sourceHead": "4aeb3ae32049175691e4a99ea1928c3c5b8bdeef",
+      "reviewNote": "Reviewed full desktop/mobile CI screenshot from artifact 18076465523. The live-only catalogue intentionally replaces static listings (Cisco and IBM), or adds a separate Dataverse panel above clearly labelled vendor/store references (Microsoft and CompTIA). Shared navigation, page content, controls and footer remain visible; the unavailable state renders no catalogue rows. No positive live-data acceptance is implied. Global fingerprint tolerances remain unchanged."
     },
     "comptia-mobile": {
       "width": 390,
-      "height": 8884,
-      "dhash": "e401010101010100",
-      "avgLuma": 253.140625,
-      "sourceWorkflowRun": 48918510044,
-      "sourceHead": "c75d386838ec1d4af1331529bd46b29845821988",
-      "reviewNote": "Reviewed the complete CI mobile screenshot after the shared Academy shell and theme update. All 13 certification cards, prices, actions, pricing note and compact footer remain readable without clipping or horizontal overflow. Fingerprint tolerances are unchanged."
+      "height": 8522,
+      "dhash": "498181b901810180",
+      "avgLuma": 236.890625,
+      "sourceWorkflowRun": 52356104375,
+      "sourceHead": "4aeb3ae32049175691e4a99ea1928c3c5b8bdeef",
+      "reviewNote": "Reviewed full desktop/mobile CI screenshot from artifact 18076465523. The live-only catalogue intentionally replaces static listings (Cisco and IBM), or adds a separate Dataverse panel above clearly labelled vendor/store references (Microsoft and CompTIA). Shared navigation, page content, controls and footer remain visible; the unavailable state renders no catalogue rows. No positive live-data acceptance is implied. Global fingerprint tolerances remain unchanged."
     }
   }
 }
