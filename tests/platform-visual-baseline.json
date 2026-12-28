@@ -89,12 +89,12 @@
     },
     "comptia-desktop": {
       "width": 1440,
-      "height": 3224,
-      "dhash": "c402516255518000",
-      "avgLuma": 230.859375,
-      "sourceWorkflowRun": 52356104375,
-      "sourceHead": "4aeb3ae32049175691e4a99ea1928c3c5b8bdeef",
-      "reviewNote": "Reviewed full desktop/mobile CI screenshot from artifact 18076465523. The live-only catalogue intentionally replaces static listings (Cisco and IBM), or adds a separate Dataverse panel above clearly labelled vendor/store references (Microsoft and CompTIA). Shared navigation, page content, controls and footer remain visible; the unavailable state renders no catalogue rows. No positive live-data acceptance is implied. Global fingerprint tolerances remain unchanged."
+      "height": 3165,
+      "dhash": "f2015151aa914024",
+      "avgLuma": 236.484375,
+      "sourceWorkflowRun": 52358682610,
+      "sourceHead": "8de5d6e764ee403fc8f2dd004960ea79dedcd839",
+      "reviewNote": "Reviewed full desktop/mobile CompTIA CI screenshot from artifact 18077850123 after the correction removing stale Shopify pricing claims. The live catalogue is explicitly unavailable and displays zero records; separately labelled vendor/store references retain visible links, no price is represented as live. Shared navigation and footer are visible. Global fingerprint tolerances remain unchanged."
     },
     "ibm-mobile": {
       "width": 390,
@@ -179,12 +179,12 @@
     },
     "comptia-mobile": {
       "width": 390,
-      "height": 8522,
-      "dhash": "498181b901810180",
-      "avgLuma": 236.890625,
-      "sourceWorkflowRun": 52356104375,
-      "sourceHead": "4aeb3ae32049175691e4a99ea1928c3c5b8bdeef",
-      "reviewNote": "Reviewed full desktop/mobile CI screenshot from artifact 18076465523. The live-only catalogue intentionally replaces static listings (Cisco and IBM), or adds a separate Dataverse panel above clearly labelled vendor/store references (Microsoft and CompTIA). Shared navigation, page content, controls and footer remain visible; the unavailable state renders no catalogue rows. No positive live-data acceptance is implied. Global fingerprint tolerances remain unchanged."
+      "height": 8323,
+      "dhash": "80a90141019101c0",
+      "avgLuma": 222.984375,
+      "sourceWorkflowRun": 52358682610,
+      "sourceHead": "8de5d6e764ee403fc8f2dd004960ea79dedcd839",
+      "reviewNote": "Reviewed full desktop/mobile CompTIA CI screenshot from artifact 18077850123 after the correction removing stale Shopify pricing claims. The live catalogue is explicitly unavailable and displays zero records; separately labelled vendor/store references retain visible links, no price is represented as live. Shared navigation and footer are visible. Global fingerprint tolerances remain unchanged."
     }
   }
 }
