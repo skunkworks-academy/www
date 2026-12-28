@@ -60,19 +60,36 @@ for (const route of routes) {
   });
 }
 
-test("Cisco catalogue search remains functional", async ({ page }) => {
-  await page.goto(baseURL + "/cisco/", { waitUntil: "networkidle" });
-  const search = page.locator("#cisco-course-search");
-  const results = page.locator("#cisco-course-results");
-  await expect(search).toBeVisible();
-  await expect(results).toBeVisible();
-
-  const before = await results.innerText();
-  await search.fill("network");
-  await expect(search).toHaveValue("network");
-  await expect.poll(async () => results.innerText()).not.toBe(before);
-  await expect(results).toContainText(/network/i);
-});
+// Production records are never substituted with fixture data. Verify the error
+// contract in staged CI; positive record/search tests require the live gateway.
+for (const [route,vendor] of [
+  ["/checkpoint/","checkpoint"],["/cisco/","cisco"],["/comptia/","comptia"],
+  ["/ibm/","ibm"],["/microsoft/","microsoft"],["/paloalto/","palo-alto"],
+  ["/redhat/","red-hat"],["/sap/","sap"]
+]) {
+  test(`${route} catalogue fails closed and switches resource types`,async ({page})=>{
+    const relay="https://skunkworks-academy-public-catalogue.burnt-exe.chatgpt.site";
+    await page.route(relay+"/**",r=>r.abort());
+    await page.goto(baseURL+route,{waitUntil:"domcontentloaded"});
+    const panel=page.locator(`[data-academy-live-catalogue="${vendor}"]`);
+    await expect(panel).toBeVisible();
+    await expect(panel.locator("[data-alc-status]")).toContainText(/unavailable/i);
+    await expect(panel.locator(".alc-card")).toHaveCount(0);
+    await expect(panel.locator("[data-alc-search]")).toBeDisabled();
+    for(const resource of ["tracks","certifications","catalogue"]){
+      const request=page.waitForRequest(r=>r.url()===relay+"/api/v1/"+resource+"?vendor="+vendor);
+      await panel.locator("[data-alc-resource]").selectOption(resource);
+      await request;
+      await expect(panel.locator("[data-alc-status]")).toContainText(/unavailable/i);
+      await expect(panel.locator(".alc-card")).toHaveCount(0);
+    }
+    const retry=page.waitForRequest(r=>r.url()===relay+"/api/v1/catalogue?vendor="+vendor);
+    await panel.locator("[data-alc-retry]").click();
+    await retry;
+    await expect(panel.locator("[data-alc-status]")).toContainText(/unavailable/i);
+    await expect(panel.locator(".alc-card")).toHaveCount(0);
+  });
+}
 
 test("responsive shell fits mobile viewport", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
