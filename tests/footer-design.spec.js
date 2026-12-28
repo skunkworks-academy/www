@@ -24,7 +24,7 @@ for (const route of ['/', '/learn/', '/forms/', '/authors/', '/privacy.html', '/
       await expect(page.locator('link[data-skunkworks-brand-theme="canonical"]')).toHaveAttribute('href', /rev=2026\.11\.05\.2/);
       await expect(page.locator('script[data-skunkworks-global-footer="canonical"]')).toHaveAttribute('src', /rev=2026\.12\.28\.1/);
       await expect(footer).toHaveCSS('background-color', 'rgb(255, 255, 255)');
-      await expect(page.locator('.swa-global-nav')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+      await expect(page.locator('.swa-global-nav')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       const bounds = await footer.evaluate(el => ({ width: el.clientWidth, scroll: el.scrollWidth }));
       expect(bounds.scroll).toBeLessThanOrEqual(bounds.width);
       const links = footer.locator('.swa-global-footer__social-link');
@@ -47,6 +47,7 @@ for (const route of ['/', '/learn/', '/forms/', '/authors/', '/privacy.html', '/
       await page.emulateMedia({ colorScheme: 'dark' });
       await expect(footer).toHaveCSS('background-color', 'rgb(0, 0, 0)');
       await expect(footer).toHaveCSS('color', 'rgb(255, 255, 255)');
+      await expect(page.locator('.swa-global-nav')).toHaveCSS('background-color', 'rgb(17, 17, 17)');
       const summary = footer.locator('summary');
       await summary.click();
       await footer.getByRole('button', { name: 'Light', exact: true }).click();
