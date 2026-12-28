@@ -20,7 +20,8 @@
     "cisco/getting-started-with-cisco-packet-tracer/index.html",
     "cisco/introduction-to-cybersecurity/index.html",
     "cisco/networking-basics/index.html",
-    "cisco/python-essentials-1/index.html"
+    "cisco/python-essentials-1/index.html",
+    "technology-providers/index.html"
   ],
   "adsenseEligiblePages": [
     "index.html",
@@ -36,6 +37,7 @@
     "cisco/getting-started-with-cisco-packet-tracer/index.html": "2026-12-04",
     "cisco/introduction-to-cybersecurity/index.html": "2026-12-04",
     "cisco/networking-basics/index.html": "2026-12-04",
-    "cisco/python-essentials-1/index.html": "2026-12-04"
+    "cisco/python-essentials-1/index.html": "2026-12-04",
+    "technology-providers/index.html": "2026-12-27"
   }
 }
