@@ -231,11 +231,16 @@ for (const [surface, path] of surfaces) {
         await route.fulfill({ response });
       });
 
+      // Catalogue screenshots cover the fail-closed state deterministically; no
+      // records are fabricated or replayed when the live source is unavailable.
+      if (['ibm','microsoft','cisco','comptia'].includes(surface)) {
+        await page.route('https://skunkworks-academy-public-catalogue.burnt-exe.chatgpt.site/**', route => route.abort());
+      }
       page.on('pageerror', error => pageErrors.push(String(error)));
       page.on('response', response => {
         const url = new URL(response.url());
         const isAcademy = url.origin === LOCAL_ORIGIN || academyHosts.has(url.hostname);
-        const isCriticalAsset = /\.(?:css|js|png|svg|ico)(?:\?|$)/i.test(url.pathname);
+        const isCriticalAsset = /\.(?:css|m?js|png|svg|ico)(?:\?|$)/i.test(url.pathname);
         if (isAcademy && isCriticalAsset && response.status() >= 400) {
           failedAcademyAssets.push(`${response.status()} ${url.pathname}`);
         }
@@ -265,6 +270,12 @@ for (const [surface, path] of surfaces) {
       expect(headerBounds.height, `${surface} must retain the compact shared header`)
         .toBeLessThanOrEqual(viewportName === 'mobile' ? 66 : 74);
       await page.waitForLoadState('networkidle');
+      if (['ibm','microsoft','cisco','comptia'].includes(surface)) {
+        const panel = page.locator('[data-academy-live-catalogue]');
+        await expect(panel).toBeVisible();
+        await expect(panel.locator('[data-alc-status]')).toContainText(/unavailable/i);
+        await expect(panel.locator('.alc-card')).toHaveCount(0);
+      }
       await page.waitForFunction(() => [...document.querySelectorAll('link[rel="stylesheet"]')]
         .every(link => link.disabled || Boolean(link.sheet)));
       // A completed FontFaceSet.ready can still represent fallback fonts when

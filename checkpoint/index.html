@@ -85,6 +85,8 @@
                                                                       <link rel="canonical" href="https://www.skunkworksacademy.com/checkpoint/">
                                                                                                                                                                                                                                                                                                                                                                                                                 <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
   <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2" data-skunkworks-page-contract="runtime"></script>
+<link rel="stylesheet" href="/assets/academy-live-catalogue.css">
+<script type="module" src="/assets/academy-live-catalogue.mjs"></script>
 </head>
 <body data-ad-inventory="ineligible">
     <div id="app" class="p-6">
@@ -148,153 +150,20 @@
             </div>
         </div>
 
-        <!-- Course Search -->
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-                <input 
-                    type="text" 
-                    id="searchInput"
-                    placeholder="Search courses..." 
-                    class="search-input"
-                >
-                <div class="flex gap-2">
-                    <button class="px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors">CCSA</button>
-                    <button class="px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors">CCSE</button>
-                    <button class="px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors">Expert</button>
-                </div>
-            </div>
-
-            <!-- Course Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="coursesContainer">
-                <!-- Courses will be inserted here -->
-            </div>
+<section id="live-catalogue" class="academy-live-catalogue max-w-7xl mx-auto" data-academy-live-catalogue="checkpoint" aria-labelledby="academy-live-title">
+  <h2 id="academy-live-title">Check Point live catalogue</h2>
+  <div class="alc-controls">
+    <label>Record type<select data-alc-resource><option value="catalogue">Courses</option><option value="tracks">Learning tracks</option><option value="certifications">Certifications</option></select></label>
+    <label>Search published records<input type="search" data-alc-search autocomplete="off" disabled></label>
+    <button type="button" data-alc-retry>Refresh</button>
+  </div>
+  <p data-alc-status role="status" aria-live="polite">Loading the live Dataverse catalogue…</p>
+  <div data-alc-records class="alc-grid" aria-busy="true"></div>
+  <noscript><p>Enable JavaScript to retrieve current catalogue records from Dataverse.</p></noscript>
+</section>
         </div>
     </div>
 
-    <script>
-        const courses = [
-            {
-                title: "Check Point Security Administration (CCSA)",
-                level: "ccsa",
-                levelDisplay: "CCSA R81",
-                description: "Master the fundamentals of Check Point Security Gateway and Management",
-                duration: "3 days",
-                topics: ["Security Policy", "Gateway Management", "Monitoring & Logging"],
-                exam: "156-215.81",
-                prerequisites: "Network knowledge",
-                certification: "CCSA"
-            },
-            {
-                title: "Check Point Security Engineering (CCSE)",
-                level: "ccse",
-                levelDisplay: "CCSE R81",
-                description: "Advanced security concepts and implementations",
-                duration: "4 days",
-                topics: ["ClusterXL", "Advanced Networking", "Threat Prevention"],
-                exam: "156-315.81",
-                prerequisites: "CCSA Certification",
-                certification: "CCSE"
-            },
-            {
-                title: "Check Point Security Expert (CCSM)",
-                level: "expert",
-                levelDisplay: "Expert R81",
-                description: "Master advanced security techniques and troubleshooting",
-                duration: "5 days",
-                topics: ["Advanced Clustering", "Security Optimization", "Expert Troubleshooting"],
-                exam: "156-415.81",
-                prerequisites: "CCSE Certification",
-                certification: "Expert"
-            },
-            {
-                title: "Security Management",
-                level: "ccsa",
-                levelDisplay: "CCSA R81",
-                description: "Management Server configuration and administration",
-                duration: "2 days",
-                topics: ["Management Architecture", "Database Management", "High Availability"],
-                exam: "156-215.81",
-                prerequisites: "Basic networking",
-                certification: "CCSA"
-            },
-            {
-                title: "Advanced Threat Prevention",
-                level: "ccse",
-                levelDisplay: "CCSE R81",
-                description: "In-depth study of Check Point's threat prevention features",
-                duration: "3 days",
-                topics: ["IPS", "Anti-Bot", "Threat Extraction"],
-                exam: "156-315.81",
-                prerequisites: "CCSA Certification",
-                certification: "CCSE"
-            }
-        ];
 
-        function createCourseCard(course) {
-            return `
-                <div class="course-card p-6">
-                    <div class="flex justify-between items-start mb-4">
-                        <div class="flex items-center gap-2">
-                            <span class="cert-icon text-sm">${course.certification}</span>
-                        </div>
-                        <span class="level-badge level-${course.level}">
-                            ${course.levelDisplay}
-                        </span>
-                    </div>
-
-                    <h3 class="text-lg font-semibold mb-2">${course.title}</h3>
-                    <p class="text-gray-600 text-sm mb-4">${course.description}</p>
-
-                    <div class="space-y-4">
-                        <div class="flex justify-between text-sm text-gray-600">
-                            <span>Duration: ${course.duration}</span>
-                            <span>Exam: ${course.exam}</span>
-                        </div>
-
-                        <div>
-                            <p class="text-sm font-medium mb-2">Key Topics:</p>
-                            <div class="flex flex-wrap gap-2">
-                                ${course.topics.map(topic => `
-                                    <span class="text-sm bg-gray-100 px-2 py-1 rounded">
-                                        ${topic}
-                                    </span>
-                                `).join('')}
-                            </div>
-                        </div>
-
-                        <div class="pt-4 border-t border-gray-100">
-                            <p class="text-sm text-gray-600">Prerequisites: ${course.prerequisites}</p>
-                        </div>
-
-                        <button class="w-full text-center bg-blue-500 text-white py-2 rounded hover:bg-blue-600 transition-colors">
-                            Enroll Now
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
-
-        // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
-            const container = document.getElementById('coursesContainer');
-            if (container) {
-                container.innerHTML = courses.map(createCourseCard).join('');
-            }
-
-            // Search functionality
-            const searchInput = document.getElementById('searchInput');
-            if (searchInput) {
-                searchInput.addEventListener('input', function(e) {
-                    const searchTerm = e.target.value.toLowerCase();
-                    const filteredCourses = courses.filter(course => 
-                        course.title.toLowerCase().includes(searchTerm) ||
-                        course.description.toLowerCase().includes(searchTerm) ||
-                        course.topics.some(topic => topic.toLowerCase().includes(searchTerm))
-                    );
-                    container.innerHTML = filteredCourses.map(createCourseCard).join('');
-                });
-            }
-        });
-    </script>
 </body>
 </html>

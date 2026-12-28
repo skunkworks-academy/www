@@ -20,9 +20,10 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/ibm-fonts/Regular.woff2" crossorigin>
   <script defer src="/assets/academy-navigation.js?v=2026.11.11" data-skunkworks-global-nav="v3"></script>
   <script defer src="/assets/publisher.js"></script>
-  <script type="module" src="/assets/ibm-learning.mjs?v=2026.11.11"></script>
                                                                                                                                             <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
   <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2" data-skunkworks-page-contract="runtime"></script>
+<link rel="stylesheet" href="/assets/academy-live-catalogue.css">
+<script type="module" src="/assets/academy-live-catalogue.mjs"></script>
 </head>
 <body data-ad-inventory="ineligible">
 <a class="ibm-skip" href="#ibm-catalogue">Skip to IBM courses</a>
@@ -52,30 +53,27 @@
       <a href="#ibm-teams">Talk to Skunkworks Academy <span aria-hidden="true">↗</span></a>
     </aside>
   </section>
-  <nav class="ibm-section-nav ibm-wrap" aria-label="IBM learning sections"><a href="#ibm-catalogue">Course catalogue</a><a href="#ibm-start">Find your starting point</a><a href="#ibm-teams">Team training</a><button id="ibm-shortlist-toggle" aria-pressed="false">Shortlist <span id="ibm-saved-count">0</span></button></nav>
-  <section id="ibm-catalogue" class="ibm-wrap ibm-section" aria-labelledby="ibm-catalogue-title">
-    <div class="ibm-section-heading"><div><p class="ibm-kicker">Explore with Skunkworks Academy</p><h2 id="ibm-catalogue-title">Training for IBM technologies</h2></div><p>Browse IBM’s course references.<br>Discuss your training requirements with Skunkworks.</p></div>
-    <form id="ibm-filters" role="search" aria-label="Find IBM courses">
-      <div class="ibm-search-field"><label for="ibm-search">Search courses</label><div><span aria-hidden="true">⌕</span><input id="ibm-search" type="search" placeholder="Try Db2, Maximo, MQ or a course code…" autocomplete="off"></div></div>
-      <div class="ibm-filter-row"><label>Technology<select id="ibm-family"><option value="">All technologies</option><option>Data & AI</option><option>Automation & integration</option><option>Infrastructure</option><option>Cloud</option><option>Security</option><option>Asset management</option></select></label><label>Experience level<select id="ibm-level"><option value="">All levels</option><option>Foundational</option><option>Intermediate</option><option>Advanced</option><option>Not specified</option></select></label><label>Catalogue status<select id="ibm-status"><option value="current">Current content only</option><option value="all">Include reference / retired</option></select></label><button class="cds--btn cds--btn--ghost" type="reset">Reset filters <span aria-hidden="true">↺</span></button></div>
-    </form>
-    <div class="ibm-results-meta"><p id="ibm-results-count" role="status" aria-live="polite">Loading the IBM catalogue…</p><label>Sort by <select id="ibm-sort"><option value="title">Course title</option><option value="code">Course code</option></select></label></div>
-    <div id="ibm-results" class="ibm-course-grid" aria-busy="true"></div>
-    <div id="ibm-empty" hidden><h3>No courses match these filters.</h3><p>Try a broader search or reset the filters. Your shortlist is saved on this browser.</p><button id="ibm-empty-reset" class="cds--btn cds--btn--primary">Reset filters</button></div>
-    <div id="ibm-error" hidden role="alert"><h3>The catalogue couldn’t load.</h3><p>You can still explore IBM’s catalogue or ask our team for help.</p><button id="ibm-retry" class="cds--btn cds--btn--primary">Try again</button> <a href="https://www.ibm.com/training/search">Open IBM Training ↗</a></div>
-    <nav id="ibm-pagination" class="ibm-pagination" aria-label="Course result pages" hidden><button id="ibm-prev" class="cds--btn cds--btn--tertiary">← Previous</button><span id="ibm-page" aria-live="polite"></span><button id="ibm-next" class="cds--btn cds--btn--tertiary">Next →</button></nav>
-    <div class="ibm-source-note"><p><strong>Plan with confidence.</strong> These are IBM catalogue references. Skunkworks confirms delivery, dates, pricing and lab access before you book.</p><p id="ibm-source-date">Source: IBM Global Training course feed.</p></div>
-    <noscript><p>Enable JavaScript to search the catalogue, or <a href="https://www.ibm.com/training/search">browse courses on IBM Training</a> and <a href="/course-registration/">request training from Skunkworks</a>.</p></noscript>
-  </section>
+  <nav class="ibm-section-nav ibm-wrap" aria-label="IBM learning sections"><a href="#ibm-catalogue">Course catalogue</a><a href="#ibm-start">Find your starting point</a><a href="#ibm-teams">Team training</a></nav>
+<section id="ibm-catalogue" class="academy-live-catalogue ibm-wrap ibm-section" data-academy-live-catalogue="ibm" aria-labelledby="academy-live-title">
+  <h2 id="academy-live-title">IBM live catalogue</h2>
+  <div class="alc-controls">
+    <label>Record type<select data-alc-resource><option value="catalogue">Courses</option><option value="tracks">Learning tracks</option><option value="certifications">Certifications</option></select></label>
+    <label>Search published records<input type="search" data-alc-search autocomplete="off" disabled></label>
+    <button type="button" data-alc-retry>Refresh</button>
+  </div>
+  <p data-alc-status role="status" aria-live="polite">Loading the live Dataverse catalogue…</p>
+  <div data-alc-records class="alc-grid" aria-busy="true"></div>
+  <noscript><p>Enable JavaScript to retrieve current catalogue records from Dataverse.</p></noscript>
+</section>
   <section id="ibm-start" class="ibm-start ibm-section" aria-labelledby="ibm-start-title"><div class="ibm-wrap"><p class="ibm-kicker">A direction. Then a next step.</p><h2 id="ibm-start-title">What do you want to build?</h2><p class="ibm-lead">Choose an area to explore. Review each course’s audience and prerequisites before you decide.</p><div class="ibm-focus-grid">
-    <a href="?family=Data%20%26%20AI#ibm-catalogue" data-family="Data & AI"><span class="ibm-focus-number">01</span><h3>Better decisions<br>with data & AI</h3><p>Explore analytics, data platforms and the foundations of enterprise AI.</p><span>Explore data & AI ↗</span></a>
-    <a href="?family=Automation%20%26%20integration#ibm-catalogue" data-family="Automation & integration"><span class="ibm-focus-number">02</span><h3>Connected systems.<br>Less manual work.</h3><p>Develop skills in messaging, integration and process automation.</p><span>Explore automation ↗</span></a>
-    <a href="?family=Infrastructure#ibm-catalogue" data-family="Infrastructure"><span class="ibm-focus-number">03</span><h3>A resilient<br>technology foundation</h3><p>Work towards administering and operating enterprise infrastructure.</p><span>Explore infrastructure ↗</span></a>
-    <a href="?family=Security#ibm-catalogue" data-family="Security"><span class="ibm-focus-number">04</span><h3>Security that<br>starts with skills</h3><p>Explore threat detection, data protection and security operations.</p><span>Explore security ↗</span></a>
+    <a href="#ibm-catalogue" data-family="Data & AI"><span class="ibm-focus-number">01</span><h3>Better decisions<br>with data & AI</h3><p>Explore analytics, data platforms and the foundations of enterprise AI.</p><span>Explore data & AI ↗</span></a>
+    <a href="#ibm-catalogue" data-family="Automation & integration"><span class="ibm-focus-number">02</span><h3>Connected systems.<br>Less manual work.</h3><p>Develop skills in messaging, integration and process automation.</p><span>Explore automation ↗</span></a>
+    <a href="#ibm-catalogue" data-family="Infrastructure"><span class="ibm-focus-number">03</span><h3>A resilient<br>technology foundation</h3><p>Work towards administering and operating enterprise infrastructure.</p><span>Explore infrastructure ↗</span></a>
+    <a href="#ibm-catalogue" data-family="Security"><span class="ibm-focus-number">04</span><h3>Security that<br>starts with skills</h3><p>Explore threat detection, data protection and security operations.</p><span>Explore security ↗</span></a>
   </div></div></section>
-  <section id="ibm-teams" class="ibm-wrap ibm-section ibm-teams" aria-labelledby="ibm-teams-title"><div><p class="ibm-kicker">For people. For teams. For what’s next.</p><h2 id="ibm-teams-title">Make learning part<br>of your delivery plan.</h2><p class="ibm-lead">Tell us what your team needs to do, which IBM platforms you use, and when you need the capability. We’ll confirm an appropriate scope and delivery plan.</p><a id="ibm-team-enquiry" class="cds--btn cds--btn--primary" href="/course-registration/?source=ibm-learning&amp;course=IBM%20team%20training">Discuss team training ↗</a><p id="ibm-shortlist-note" class="ibm-fine">Save courses to include them in your enquiry.</p></div><ol class="ibm-steps"><li><span>01</span><div><h3>Define the outcome</h3><p>Start with the work your people need to perform.</p></div></li><li><span>02</span><div><h3>Choose the right level</h3><p>Check experience, prerequisites and the technology version.</p></div></li><li><span>03</span><div><h3>Confirm the plan</h3><p>Agree course scope, dates, instructor and lab requirements before booking.</p></div></li></ol></section>
+  <section id="ibm-teams" class="ibm-wrap ibm-section ibm-teams" aria-labelledby="ibm-teams-title"><div><p class="ibm-kicker">For people. For teams. For what’s next.</p><h2 id="ibm-teams-title">Make learning part<br>of your delivery plan.</h2><p class="ibm-lead">Tell us what your team needs to do, which IBM platforms you use, and when you need the capability. We’ll confirm an appropriate scope and delivery plan.</p><a id="ibm-team-enquiry" class="cds--btn cds--btn--primary" href="/course-registration/?source=ibm-learning&amp;course=IBM%20team%20training">Discuss team training ↗</a></div><ol class="ibm-steps"><li><span>01</span><div><h3>Define the outcome</h3><p>Start with the work your people need to perform.</p></div></li><li><span>02</span><div><h3>Choose the right level</h3><p>Check experience, prerequisites and the technology version.</p></div></li><li><span>03</span><div><h3>Confirm the plan</h3><p>Agree course scope, dates, instructor and lab requirements before booking.</p></div></li></ol></section>
   <div class="ibm-wrap ibm-endnote"><div><p>Website and training enquiries operated by Skunkworks Academy. Course listings do not imply IBM endorsement, certification or guaranteed availability.</p><p class="academy-trademark">IBM and the IBM product names referenced here are trademarks or registered trademarks of International Business Machines Corporation. Other product names are the property of their respective owners.</p></div><a href="https://www.ibm.com/training/">IBM’s own training website ↗</a></div>
-  <dialog id="ibm-detail" aria-labelledby="ibm-detail-title"><div class="ibm-dialog-top"><span id="ibm-detail-code" class="ibm-kicker"></span><button id="ibm-detail-close" aria-label="Close course details">×</button></div><h2 id="ibm-detail-title"></h2><div id="ibm-detail-content"></div><div class="ibm-dialog-actions"><a id="ibm-detail-enquiry" class="cds--btn cds--btn--primary">Request this training ↗</a><a id="ibm-detail-source" class="cds--btn cds--btn--tertiary" target="_blank" rel="noopener">View on IBM Training ↗</a></div></dialog>
+
 </main>
 </body>
 </html>

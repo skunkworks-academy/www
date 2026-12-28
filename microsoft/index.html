@@ -59,6 +59,8 @@
   
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
   <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2" data-skunkworks-page-contract="runtime"></script>
+<link rel="stylesheet" href="/assets/academy-live-catalogue.css">
+<script type="module" src="/assets/academy-live-catalogue.mjs"></script>
 </head>
 <body data-ad-inventory="ineligible">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -92,17 +94,28 @@
           <span class="eyebrow"><i class="fa-brands fa-microsoft"></i> Microsoft Training Catalogue</span>
           <h1>Build Microsoft skills across cloud, security, data and productivity.</h1>
           <p class="lead">Explore Skunkworks Academy Microsoft learning areas for Azure, Microsoft 365, Security, Power Platform, Power BI, Teams, SharePoint, SQL Server, Windows Server, Dynamics 365 and developer tooling.</p>
-          <div class="hero-actions"><a class="button primary" href="#catalogue"><i class="fa-solid fa-layer-group"></i>Browse catalogue</a><a class="button secondary" href="/contact.html"><i class="fa-solid fa-calendar-check"></i>Request training</a><a class="button ghost" href="https://portal.skunkworksacademy.com/"><i class="fa-solid fa-right-to-bracket"></i>LMS portal</a></div>
+          <div class="hero-actions"><a class="button primary" href="#live-catalogue"><i class="fa-solid fa-layer-group"></i>Browse live catalogue</a><a class="button secondary" href="/contact.html"><i class="fa-solid fa-calendar-check"></i>Request training</a><a class="button ghost" href="https://portal.skunkworksacademy.com/"><i class="fa-solid fa-right-to-bracket"></i>LMS portal</a></div>
         </div>
         <aside class="hero-panel" aria-label="Microsoft catalogue overview">
           <div class="hero-stat"><strong>28</strong><span>Microsoft category pages</span></div><div class="hero-stat"><strong>Cloud</strong><span>Azure, M365 and platform skills</span></div><div class="hero-stat"><strong>Role-based</strong><span>Admin, security, data and app paths</span></div><div class="hero-stat"><strong>Flexible</strong><span>Self-paced and instructor-led options</span></div>
         </aside>
       </div>
     </section>
+<section id="live-catalogue" class="academy-live-catalogue " data-academy-live-catalogue="microsoft" aria-labelledby="academy-live-title">
+  <h2 id="academy-live-title">Microsoft live catalogue</h2>
+  <div class="alc-controls">
+    <label>Record type<select data-alc-resource><option value="catalogue">Courses</option><option value="tracks">Learning tracks</option><option value="certifications">Certifications</option></select></label>
+    <label>Search published records<input type="search" data-alc-search autocomplete="off" disabled></label>
+    <button type="button" data-alc-retry>Refresh</button>
+  </div>
+  <p data-alc-status role="status" aria-live="polite">Loading the live Dataverse catalogue…</p>
+  <div data-alc-records class="alc-grid" aria-busy="true"></div>
+  <noscript><p>Enable JavaScript to retrieve current catalogue records from Dataverse.</p></noscript>
+</section>
 
     <section class="section" id="search">
       <div class="section-heading"><span class="eyebrow">Find Training</span><h2>Search Microsoft course areas</h2><p>Search by product, role, technology area or learning goal. Cards filter instantly without leaving the page.</p></div>
-      <div class="search-box"><input id="catalogueSearch" type="search" placeholder="Search Azure, Power BI, Teams, Security, SQL Server, Windows Server..." aria-label="Search Microsoft training catalogue" /><i class="fa-solid fa-search"></i></div>
+      <div class="search-box"><input id="catalogueSearch" type="search" placeholder="Search Azure, Power BI, Teams, Security, SQL Server, Windows Server..." aria-label="Search Microsoft technology references" /><i class="fa-solid fa-search"></i></div>
     </section>
 
     <section class="section" id="priority-pathways">
@@ -126,7 +139,7 @@
     </section>
 
     <section class="section" id="catalogue">
-      <div class="section-heading"><span class="eyebrow">Full Catalogue</span><h2>Microsoft training categories</h2><p>The catalogue below preserves the existing Microsoft page links while applying the unified Skunkworks Academy visual language and navigation model.</p></div>
+      <div class="section-heading"><span class="eyebrow">Technology references</span><h2>Microsoft training categories</h2><p>The catalogue below preserves the existing Microsoft page links while applying the unified Skunkworks Academy visual language and navigation model.</p></div>
       <div class="grid" id="cards">
         <a class="card catalogue-card" href="data-platform.html" data-search="data platform database management analytics sql"><h3><i class="fa-solid fa-database"></i>Data Platform</h3><p>Database management, data services and analytics foundations.</p><span class="arrow">â†’</span></a>
         <a class="card catalogue-card" href="microsoft-365.html" data-search="microsoft 365 productivity collaboration office cloud"><h3><i class="fa-solid fa-cloud"></i>Microsoft 365</h3><p>Cloud productivity, collaboration, administration and workplace enablement.</p><span class="arrow">â†’</span></a>

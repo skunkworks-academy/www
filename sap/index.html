@@ -1026,6 +1026,8 @@ nav {
                                                                       <link rel="canonical" href="https://www.skunkworksacademy.com/sap/">
                                                                                                                                                                                                                                                                                                                                                                                                                 <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
   <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2" data-skunkworks-page-contract="runtime"></script>
+<link rel="stylesheet" href="/assets/academy-live-catalogue.css">
+<script type="module" src="/assets/academy-live-catalogue.mjs"></script>
 </head>
 <body data-ad-inventory="ineligible">
 
@@ -1114,32 +1116,17 @@ nav {
     
 <div class="course-cont">
     
-            <!-- Course Search and Filters -->
-            <section class="mb-8">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                    <div class="w-full sm:w-auto">
-                        <input 
-                            type="text" 
-                            id="searchInput"
-                            placeholder="Search courses..."
-                            class="search-input"
-                        >
-                    </div>
-                    <div class="flex flex-wrap gap-2" id="filterButtons">
-                        <button class="filter-button active" data-filter="all">All Courses</button>
-                        <button class="filter-button" data-filter="beginner">Beginner</button>
-                        <button class="filter-button" data-filter="intermediate">Intermediate</button>
-                        <button class="filter-button" data-filter="advanced">Advanced</button>
-                    </div>
-                </div>
-            </section>
-    
-            <!-- Course Grid -->
-            <section>
-                <div id="courseCount" class="text-sm text-gray-600 mb-4"></div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="coursesContainer">
-                    <!-- Courses will be inserted here by JavaScript -->
-                </div>
+<section id="live-catalogue" class="academy-live-catalogue " data-academy-live-catalogue="sap" aria-labelledby="academy-live-title">
+  <h2 id="academy-live-title">SAP live catalogue</h2>
+  <div class="alc-controls">
+    <label>Record type<select data-alc-resource><option value="catalogue">Courses</option><option value="tracks">Learning tracks</option><option value="certifications">Certifications</option></select></label>
+    <label>Search published records<input type="search" data-alc-search autocomplete="off" disabled></label>
+    <button type="button" data-alc-retry>Refresh</button>
+  </div>
+  <p data-alc-status role="status" aria-live="polite">Loading the live Dataverse catalogue…</p>
+  <div data-alc-records class="alc-grid" aria-busy="true"></div>
+  <noscript><p>Enable JavaScript to retrieve current catalogue records from Dataverse.</p></noscript>
+</section>
             </section>
 </div>
 
@@ -1149,25 +1136,7 @@ nav {
     
 
     
-<section class="stats-section my-5">
-    <div class="stats-grid">
-        <div class="stat-card">
-            <div class="stat-number">1000+</div>
-            <p>Certified Professionals</p>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">95%</div>
-            <p>Pass Rate</p>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">20+</div>
-            <p>SAP Modules</p>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">24/7</div>
-            <p>Support Available</p>
-        </div>
-    </div>
+
 </section>
     
 
@@ -1250,265 +1219,7 @@ nav {
         });
     });
 
-    // Course filter and search section
 
-           // Course Data
-           const courses = [
-           {
-        id: 1,
-        title: "SAP S/4HANA Advanced Certification",
-        level: "advanced",
-        levelDisplay: "Advanced",
-        description: `The SAP S/4HANA Advanced Certification course is designed for professionals aiming to gain expertise in SAP's next-generation enterprise resource planning (ERP) suite. It covers advanced concepts and configuration options to optimize business processes and improve performance using SAP S/4HANA.`,
-        duration: "Self-Paced",
-        price: "$1,199",
-        link: `https://training.sap.com/course/sap-s4hana-advanced-certification`,
-        topics: [
-            "SAP S/4HANA Architecture and Configuration",
-            "Advanced SAP S/4HANA Financials (FI)",
-            "SAP S/4HANA Materials Management (MM)",
-            "SAP S/4HANA Sales and Distribution (SD)",
-            "SAP S/4HANA Data Migration and Integration",
-            "SAP S/4HANA Cloud and Hybrid Solutions"
-        ],
-        skills: [
-            "SAP S/4HANA System Configuration",
-            "Data Management and Migration in SAP S/4HANA",
-            "Advanced S/4HANA Cloud Integration",
-            "Optimization of S/4HANA Modules",
-            "Implementing SAP S/4HANA in Complex Environments"
-        ],
-        prerequisites: "SAP S/4HANA Foundation or extensive experience with SAP S/4HANA",
-        certification: "SAP Certified Professional - S/4HANA",
-        startDate: "2024-11-15",
-        progress: 0
-    },
-    {
-        id: 2,
-        title: "SAP FICO Advanced Certification",
-        level: "advanced",
-        levelDisplay: "Advanced",
-        description: `The SAP FICO Advanced Certification is designed for professionals who want to deepen their knowledge of financial accounting and controlling in SAP. The course covers advanced concepts in managing financial transactions, reporting, and integrating controlling functions across the enterprise.`,
-        duration: "Self-Paced",
-        price: "$999",
-        link: `https://training.sap.com/course/sap-fico-advanced-certification`,
-        topics: [
-            "SAP Financial Accounting (FI) Advanced Configuration",
-            "SAP Controlling (CO) Advanced Configuration",
-            "Integration of Financial Accounting with Controlling",
-            "SAP Financial Reporting and Closing",
-            "Cost Center and Internal Order Management",
-            "Profitability Analysis (CO-PA)"
-        ],
-        skills: [
-            "SAP Financial Accounting and Reporting",
-            "Cost Management and Internal Order Tracking",
-            "Integration of FICO with Other SAP Modules",
-            "Advanced Profitability Analysis",
-            "SAP FICO Configuration and Optimization"
-        ],
-        prerequisites: "SAP FICO Foundation or practical experience with SAP FI and CO modules",
-        certification: "SAP Certified Application Associate - SAP FICO",
-        startDate: "2024-11-15",
-        progress: 0
-    }
-,
-{
-        id: 3,
-        title: "SAP MM Advanced Certification",
-        level: "advanced",
-        levelDisplay: "Advanced",
-        description: `The SAP MM Advanced Certification is for professionals looking to master materials management processes in SAP, including advanced configuration, inventory management, procurement, and integration with other SAP modules. Focuses on managing and maintaining critical material data.`,
-        duration: "Self-Paced",
-        price: "$999",
-        link: `https://training.sap.com/course/sap-mm-advanced-certification`,
-        topics: [
-            "SAP Materials Management (MM) Advanced Configuration",
-            "Inventory and Warehouse Management",
-            "Procurement Process and Supplier Management",
-            "SAP MM Integration with SAP SD and SAP FICO",
-            "Material Valuation and Pricing",
-            "SAP MM Reporting and Optimization"
-        ],
-        skills: [
-            "Advanced SAP MM Configuration",
-            "Inventory and Warehouse Management Optimization",
-            "Procurement and Supplier Integration",
-            "Material Valuation and Pricing Configuration",
-            "Optimizing Material Management Processes",
-            "SAP MM Reporting and Analytics"
-
-        ],
-        prerequisites: "SAP MM Foundation or practical experience with SAP MM module",
-        certification: "SAP Certified Application Associate - SAP MM",
-        startDate: "2024-11-15",
-        progress: 0
-    }        ];
-
-        // Utility Functions
-        function showAlert(message, type = 'info') {
-            const alert = document.getElementById('alert');
-            alert.textContent = message;
-            alert.style.display = 'block';
-            alert.style.backgroundColor = type === 'error' ? '#fee2e2' : '#dcfce7';
-            alert.style.color = type === 'error' ? '#991b1b' : '#166534';
-
-            setTimeout(() => {
-                alert.style.display = 'none';
-            }, 3000);
-        }
-
-        function formatDate(dateString) {
-            return new Date(dateString).toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
-        }
-
-        // Create Course Card
-        function createCourseCard(course) {
-    return `
-        <div class="course-card" data-course-id="${course.id}">
-            <div class="p-6">
-                <div class="flex justify-between items-start mb-4">
-                    <div class="github-icon">
-                        <img src="SAP_2011_logo.png"></img>
-                    </div>
-                    <span class="level-badge level-${course.level}">
-                        ${course.levelDisplay}
-                    </span>
-                </div>
-
-                <h3 class="text-lg font-semibold text-gray-900 mb-2">${course.title}</h3>
-                <p class="text-gray-600 text-sm mb-4">${course.description}</p>
-
-                <div class="space-y-4">
-                    <div class="flex justify-between text-sm text-gray-600">
-                        <span>${course.duration}</span>
-                        <span>${course.price}</span>
-                    </div>
-
-                    <div>
-                        <p class="text-sm font-medium text-gray-900 mb-2">Key Topics:</p>
-                        <div class="flex flex-wrap gap-2">
-                            ${course.topics.map(topic => `
-                                <span class="tag">${topic}</span>
-                            `).join('')}
-                        </div>
-                    </div>
-
-                    <div>
-                        <p class="text-sm font-medium text-gray-900 mb-2">Skills Gained:</p>
-                        <div class="flex flex-wrap gap-2">
-                            ${course.skills.map(skill => `
-                                <span class="tag">${skill}</span>
-                            `).join('')}
-                        </div>
-                    </div>
-
-                    <div class="pt-4 border-t border-gray-100">
-                        <div class="flex justify-between text-sm text-gray-600 mb-2">
-                            <span>Start Date: ${formatDate(course.startDate)}</span>
-                            <span>${course.certification}</span>
-                        </div>
-                        <p class="text-sm text-gray-600">Prerequisites: ${course.prerequisites}</p>
-                    </div>
-<a href="${course.link}" class="w-full text-center bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition-colors enroll-button" target="_blank">
-
-                        Learn More
-                    </a>
-                </div>
-            </div>
-        </div>
-    `;
-}
-
-        // Filter and Display Functions
-        function filterCourses(level = 'all') {
-            return level === 'all' 
-                ? courses 
-                : courses.filter(course => course.level === level);
-        }
-
-        function updateDisplay(filteredCourses) {
-            const container = document.getElementById('coursesContainer');
-            const countDisplay = document.getElementById('courseCount');
-            
-            if (container && countDisplay) {
-                container.innerHTML = filteredCourses.map(course => createCourseCard(course)).join('');
-                countDisplay.textContent = `Showing ${filteredCourses.length} of ${courses.length} courses`;
-            }
-        }
-
-        // Search Function
-        function searchCourses(query, currentFilter = 'all') {
-            const searchTerm = query.toLowerCase();
-            let filtered = filterCourses(currentFilter);
-            
-            return filtered.filter(course => 
-                course.title.toLowerCase().includes(searchTerm) ||
-                course.description.toLowerCase().includes(searchTerm) ||
-                course.topics.some(topic => topic.toLowerCase().includes(searchTerm)) ||
-                course.skills.some(skill => skill.toLowerCase().includes(searchTerm))
-            );
-        }
-
-        // Event Listeners
-        document.addEventListener('DOMContentLoaded', () => {
-            // Initial display
-            updateDisplay(courses);
-
-            // Filter buttons
-            const filterButtons = document.querySelectorAll('.filter-button');
-            let currentFilter = 'all';
-
-            filterButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    // Update active state
-                    filterButtons.forEach(btn => btn.classList.remove('active'));
-                    button.classList.add('active');
-
-                    // Apply filter
-                    currentFilter = button.dataset.filter;
-                    const searchInput = document.getElementById('searchInput');
-                    const filtered = searchCourses(searchInput.value, currentFilter);
-                    updateDisplay(filtered);
-                });
-            });
-
-            // Search input
-            const searchInput = document.getElementById('searchInput');
-            searchInput.addEventListener('input', (e) => {
-                const filtered = searchCourses(e.target.value, currentFilter);
-                updateDisplay(filtered);
-            });
-
-            // Enroll buttons
-            document.addEventListener('click', (e) => {
-                if (e.target.classList.contains('enroll-button')) {
-                    const courseCard = e.target.closest('.course-card');
-                    if (courseCard) {
-                        const courseId = parseInt(courseCard.dataset.courseId);
-                        const course = courses.find(c => c.id === courseId);
-                        if (course) {
-                            showAlert(`Successfully enrolled in ${course.title}!`);
-                            
-                            // Update progress (example functionality)
-                            course.progress = 0;
-                            const progressInterval = setInterval(() => {
-                                course.progress += 25;
-                                if (course.progress >= 100) {
-                                    clearInterval(progressInterval);
-                                    showAlert('Enrollment process completed!');
-                                }
-                            }, 500);
-                        }
-                    }
-                }
-            });
-        });
- 
     </script>
 </body>
 </html>

@@ -19,15 +19,9 @@ const write = (p, text) => {
 const block = (html, name, content) => html.replace(new RegExp(`<!-- cisco:${name}:start -->[\\s\\S]*?<!-- cisco:${name}:end -->`), `<!-- cisco:${name}:start -->\n${content}\n<!-- cisco:${name}:end -->`);
 const enrol = c => `/enrol/cisco/?course=${encodeURIComponent(c.id)}`;
 const subjects = [...new Set(courses.map(c => c.subject))].sort();
-let hub = read('cisco/index.html');
-hub = block(hub, 'subjects', '<option value="">All subject areas</option>\n' + subjects.map(s=>`<option>${esc(s)}</option>`).join('\n'));
-hub = block(hub, 'cards', courses.map(c => `<article class="cisco-course-card" data-sk-component="card" data-course-id="${c.id}" data-subject="${esc(c.subject)}">
-  <h3 class="cisco-course-card__title">${esc(c.title)}</h3>
-  <div class="cisco-course-card__metadata"><span class="cisco-course-card__subject">${esc(c.subject)}</span>${c.beta ? '<span class="cisco-course-card__beta">Beta · confirm availability</span>' : ''}</div>
-  <p>${c.summary ? esc(c.summary) : 'Ask the Academy team about the current course version, language and study options.'}</p>
-  ${c.hours ? `<p class="cisco-course-card__facts">${c.hours} hours estimated · ${esc(c.level)}<br>${esc(c.delivery)}</p>` : ''}
-  <div class="cisco-card-actions">${c.summary ? `<a href="/cisco/${c.id}/" aria-label="View ${esc(c.title)} course details">View course details →</a>` : ''}<a href="${enrol(c)}" aria-label="Request ${esc(c.title)} enrolment">Request enrolment →</a></div>
-</article>`).join('\n'));
+const hub = read('cisco/index.html');
+// The live catalogue is retrieved from Dataverse at runtime; the export is retained only for vetted detail references and the existing enquiry form.
+if (!hub.includes('data-academy-live-catalogue="cisco"') || /cisco:cards:start|class="cisco-course-card"/.test(hub)) throw new Error('Cisco live catalogue contract missing');
 write('cisco/index.html', hub);
 write('enrol/cisco/index.html', block(read('enrol/cisco/index.html'), 'options', '<option value="">Select a course</option>\n'+subjects.map(s=>`<optgroup label="${esc(s)}">${courses.filter(c=>c.subject===s).map(c=>`<option data-course-id="${c.id}" value="${esc(c.title)}">${esc(c.title)}</option>`).join('')}</optgroup>`).join('\n')));
 function head(title, description, route, index = true, structuredData = '') {
@@ -37,7 +31,9 @@ function head(title, description, route, index = true, structuredData = '') {
     .replace(/<meta name="robots"[^>]*>/, `<meta name="robots" content="${index ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, follow'}">`)
     .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="https://www.skunkworksacademy.com${route}">`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
-    .replace(/<script defer src="catalogue.js"><\/script>/, '')
+     .replace(/<script defer src="catalogue.js"><\/script>/, '')
+    .replace(/<link rel="stylesheet" href="\/assets\/academy-live-catalogue\.css">\s*/, '')
+    .replace(/<script type="module" src="\/assets\/academy-live-catalogue\.mjs"><\/script>\s*/, '')
     .replace(/href="cisco.css"/, 'href="/cisco/cisco.css"')
     .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(title)} | Skunkworks Academy">`)
     .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(description)}">`)
