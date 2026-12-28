@@ -1024,6 +1024,8 @@ nav {
                                                                       <link rel="canonical" href="https://www.skunkworksacademy.com/paloalto/">
                                                                                                                                                                                                                                                                                                                                                                                                                 <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
   <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2" data-skunkworks-page-contract="runtime"></script>
+<link rel="stylesheet" href="/assets/academy-live-catalogue.css">
+<script type="module" src="/assets/academy-live-catalogue.mjs"></script>
 </head>
 <body data-ad-inventory="ineligible">
 
@@ -1108,53 +1110,19 @@ nav {
     
 <div class="course-cont">
     
-            <!-- Course Search and Filters -->
-            <section class="mb-8">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                    <div class="w-full sm:w-auto">
-                        <input 
-                            type="text" 
-                            id="searchInput"
-                            placeholder="Search courses..."
-                            class="search-input"
-                        >
-                    </div>
-                    <div class="flex flex-wrap gap-2" id="filterButtons">
-                        <button class="filter-button active" data-filter="all">All Courses</button>
-                        <button class="filter-button" data-filter="beginner">Beginner</button>
-                        <button class="filter-button" data-filter="intermediate">Intermediate</button>
-                        <button class="filter-button" data-filter="advanced">Advanced</button>
-                    </div>
-                </div>
-            </section>
-    
-            <!-- Course Grid -->
-            <section>
-                <div id="courseCount" class="text-sm text-gray-600 mb-4"></div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="coursesContainer">
-                    <!-- Courses will be inserted here by JavaScript -->
-                </div>
-            </section>
+<section id="live-catalogue" class="academy-live-catalogue " data-academy-live-catalogue="palo-alto" aria-labelledby="academy-live-title">
+  <h2 id="academy-live-title">Palo Alto Networks live catalogue</h2>
+  <div class="alc-controls">
+    <label>Record type<select data-alc-resource><option value="catalogue">Courses</option><option value="tracks">Learning tracks</option><option value="certifications">Certifications</option></select></label>
+    <label>Search published records<input type="search" data-alc-search autocomplete="off" disabled></label>
+    <button type="button" data-alc-retry>Refresh</button>
+  </div>
+  <p data-alc-status role="status" aria-live="polite">Loading the live Dataverse catalogue…</p>
+  <div data-alc-records class="alc-grid" aria-busy="true"></div>
+  <noscript><p>Enable JavaScript to retrieve current catalogue records from Dataverse.</p></noscript>
+</section>
 </div>
-<section class="stats-section my-5">
-    <div class="stats-grid">
-        <div class="stat-card">
-            <div class="stat-number">10,000+</div>
-            <p>Certified Palo Alto Professionals</p>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">95%</div>
-            <p>Pass Rate</p>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">20+</div>
-            <p>Certification Tracks</p>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">98%</div>
-            <p>Global Coverage</p>
-        </div>
-    </div>
+
 </section>
 
     
@@ -1240,265 +1208,7 @@ nav {
         });
     });
 
-    // Course filter and search section
 
-           // Course Data
-           const courses = [
-           {
-        id: 1,
-        title: "Palo Alto Networks Cybersecurity Apprentice",
-        level: "beginner",
-        levelDisplay: "Beginner",
-        description: `The Palo Alto Networks Cybersecurity Apprentice certification is tailored for individuals starting their journey in cybersecurity. This certification introduces foundational concepts in network security, threat prevention, and firewall management, focusing on Palo Alto Networks' tools and solutions. It also provides hands-on experience with real-world scenarios.`,
-        duration: "Self-Paced",
-        price: "Free (Training Materials)",
-        link: `https://www.paloaltonetworks.com/certifications/apprentice`,
-        topics: [
-            "Introduction to Cybersecurity Principles",
-            "Basic Threat Detection and Prevention",
-            "Firewall Configuration and Management",
-            "Understanding Network Traffic Patterns",
-            "Using Palo Alto Networks Security Tools"
-        ],
-        skills: [
-            "Recognizing and Mitigating Cybersecurity Threats",
-            "Configuring Basic Firewall Rules",
-            "Monitoring Network Traffic for Anomalies",
-            "Understanding Cybersecurity Concepts",
-            "Utilizing Palo Alto Networks Cybersecurity Platforms"
-        ],
-        prerequisites: "None",
-        certification: "Palo Alto Networks Cybersecurity Apprentice",
-        startDate: "2024-11-20",
-        progress: 0
-    }
-,
-
-{
-        id: 2,
-        title: "Palo Alto Networks Network Security Generalist",
-        level: "intermediate",
-        levelDisplay: "Intermediate",
-        description: `The Palo Alto Networks Network Security Generalist certification is designed for IT professionals with experience in network administration and cybersecurity. This certification validates the ability to deploy, configure, and manage network security solutions using Palo Alto Networks' technologies.`,
-        duration: "Self-Paced",
-        price: "$125 (Exam Fee)",
-        link: `https://www.paloaltonetworks.com/certifications/generalist`,
-        topics: [
-            "Advanced Firewall Configuration",
-            "Threat Detection and Incident Response",
-            "VPN and Remote Access Solutions",
-            "Network Traffic Analysis and Monitoring",
-            "Integrating Palo Alto Networks Products in Hybrid Environments"
-        ],
-        skills: [
-            "Configuring and Managing Next-Generation Firewalls",
-            "Implementing Secure VPN Connections",
-            "Analyzing Network Traffic for Threat Indicators",
-            "Responding to Cybersecurity Incidents",
-            "Integrating Network Security Across Platforms"
-        ],
-        prerequisites: "Basic knowledge of network security and experience with Palo Alto Networks products or equivalent technologies",
-        certification: "Palo Alto Networks Network Security Generalist",
-        startDate: "2024-11-20",
-        progress: 0
-    },
-
-    
-    {
-        id: 3,
-        title: "Palo Alto Networks Certified Network Security Administrator (PCNSA)",
-        level: "intermediate",
-        levelDisplay: "Intermediate",
-        description: `The Palo Alto Networks Certified Network Security Administrator (PCNSA) certification is tailored for network security administrators who deploy and manage Palo Alto Networks' next-generation firewalls.
-        This certification validates skills in implementing security policies, user-based protections, and threat prevention strategies. `,
-        duration: "Self-Paced",
-        price: "$140 (Exam Fee)",
-        link: `https://www.paloaltonetworks.com/certifications/pcnsa`,
-        topics: [
-            "Firewall Deployment and Configuration",
-            "Security Policy Management",
-            "Application and User Identification",
-            "Threat Prevention with Palo Alto Networks Tools",
-            "Network Traffic Monitoring and Analysis"
-        ],
-        skills: [
-            "Configuring Security Policies and Zones",
-            "Managing Application and User Access",
-            "Monitoring and Preventing Network Threats",
-            "Implementing and Troubleshooting Firewall Configurations",
-            "Optimizing Network Security with Next-Generation Firewalls"
-        ],
-        prerequisites: "Basic understanding of networking and cybersecurity principles",
-        certification: "Palo Alto Networks Certified Network Security Administrator (PCNSA)",
-        startDate: "2024-11-20",
-        progress: 0
-    }
-];
-
-        // Utility Functions
-        function showAlert(message, type = 'info') {
-            const alert = document.getElementById('alert');
-            alert.textContent = message;
-            alert.style.display = 'block';
-            alert.style.backgroundColor = type === 'error' ? '#fee2e2' : '#dcfce7';
-            alert.style.color = type === 'error' ? '#991b1b' : '#166534';
-
-            setTimeout(() => {
-                alert.style.display = 'none';
-            }, 3000);
-        }
-
-        function formatDate(dateString) {
-            return new Date(dateString).toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
-        }
-
-        // Create Course Card
-        function createCourseCard(course) {
-    return `
-        <div class="course-card" data-course-id="${course.id}">
-            <div class="p-6">
-                <div class="flex justify-between items-start mb-4">
-                    <div class="github-icon">
-                        <img src="paloalto_logo.png"></img>
-                    </div>
-                    <span class="level-badge level-${course.level}">
-                        ${course.levelDisplay}
-                    </span>
-                </div>
-
-                <h3 class="text-lg font-semibold text-gray-900 mb-2">${course.title}</h3>
-                <p class="text-gray-600 text-sm mb-4">${course.description}</p>
-
-                <div class="space-y-4">
-                    <div class="flex justify-between text-sm text-gray-600">
-                        <span>${course.duration}</span>
-                        <span>${course.price}</span>
-                    </div>
-
-                    <div>
-                        <p class="text-sm font-medium text-gray-900 mb-2">Key Topics:</p>
-                        <div class="flex flex-wrap gap-2">
-                            ${course.topics.map(topic => `
-                                <span class="tag">${topic}</span>
-                            `).join('')}
-                        </div>
-                    </div>
-
-                    <div>
-                        <p class="text-sm font-medium text-gray-900 mb-2">Skills Gained:</p>
-                        <div class="flex flex-wrap gap-2">
-                            ${course.skills.map(skill => `
-                                <span class="tag">${skill}</span>
-                            `).join('')}
-                        </div>
-                    </div>
-
-                    <div class="pt-4 border-t border-gray-100">
-                        <div class="flex justify-between text-sm text-gray-600 mb-2">
-                            <span>Start Date: ${formatDate(course.startDate)}</span>
-                            <span>${course.certification}</span>
-                        </div>
-                        <p class="text-sm text-gray-600">Prerequisites: ${course.prerequisites}</p>
-                    </div>
-<a href="${course.link}" class="w-full text-center bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition-colors enroll-button" target="_blank">
-
-                        Learn More
-                    </a>
-                </div>
-            </div>
-        </div>
-    `;
-}
-
-        // Filter and Display Functions
-        function filterCourses(level = 'all') {
-            return level === 'all' 
-                ? courses 
-                : courses.filter(course => course.level === level);
-        }
-
-        function updateDisplay(filteredCourses) {
-            const container = document.getElementById('coursesContainer');
-            const countDisplay = document.getElementById('courseCount');
-            
-            if (container && countDisplay) {
-                container.innerHTML = filteredCourses.map(course => createCourseCard(course)).join('');
-                countDisplay.textContent = `Showing ${filteredCourses.length} of ${courses.length} courses`;
-            }
-        }
-
-        // Search Function
-        function searchCourses(query, currentFilter = 'all') {
-            const searchTerm = query.toLowerCase();
-            let filtered = filterCourses(currentFilter);
-            
-            return filtered.filter(course => 
-                course.title.toLowerCase().includes(searchTerm) ||
-                course.description.toLowerCase().includes(searchTerm) ||
-                course.topics.some(topic => topic.toLowerCase().includes(searchTerm)) ||
-                course.skills.some(skill => skill.toLowerCase().includes(searchTerm))
-            );
-        }
-
-        // Event Listeners
-        document.addEventListener('DOMContentLoaded', () => {
-            // Initial display
-            updateDisplay(courses);
-
-            // Filter buttons
-            const filterButtons = document.querySelectorAll('.filter-button');
-            let currentFilter = 'all';
-
-            filterButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    // Update active state
-                    filterButtons.forEach(btn => btn.classList.remove('active'));
-                    button.classList.add('active');
-
-                    // Apply filter
-                    currentFilter = button.dataset.filter;
-                    const searchInput = document.getElementById('searchInput');
-                    const filtered = searchCourses(searchInput.value, currentFilter);
-                    updateDisplay(filtered);
-                });
-            });
-
-            // Search input
-            const searchInput = document.getElementById('searchInput');
-            searchInput.addEventListener('input', (e) => {
-                const filtered = searchCourses(e.target.value, currentFilter);
-                updateDisplay(filtered);
-            });
-
-            // Enroll buttons
-            document.addEventListener('click', (e) => {
-                if (e.target.classList.contains('enroll-button')) {
-                    const courseCard = e.target.closest('.course-card');
-                    if (courseCard) {
-                        const courseId = parseInt(courseCard.dataset.courseId);
-                        const course = courses.find(c => c.id === courseId);
-                        if (course) {
-                            showAlert(`Successfully enrolled in ${course.title}!`);
-                            
-                            // Update progress (example functionality)
-                            course.progress = 0;
-                            const progressInterval = setInterval(() => {
-                                course.progress += 25;
-                                if (course.progress >= 100) {
-                                    clearInterval(progressInterval);
-                                    showAlert('Enrollment process completed!');
-                                }
-                            }, 500);
-                        }
-                    }
-                }
-            });
-        });
- 
     </script>
     <!-- <a target="_blank" href="https://icons8.com/icon/17949/google">Google</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a> -->
 </body>

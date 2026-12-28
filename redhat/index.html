@@ -55,6 +55,8 @@
   
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
   <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2" data-skunkworks-page-contract="runtime"></script>
+<link rel="stylesheet" href="/assets/academy-live-catalogue.css">
+<script type="module" src="/assets/academy-live-catalogue.mjs"></script>
 </head>
 <body data-ad-inventory="ineligible" data-repo="www" data-domain="www.skunkworksacademy.com" data-page="redhat">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -77,6 +79,17 @@
         <div class="metric"><strong>Certification-focused</strong><span>Structured preparation mapped to role outcomes and practical exam objectives.</span></div>
       </aside>
     </section>
+<section id="live-catalogue" class="academy-live-catalogue shell" data-academy-live-catalogue="red-hat" aria-labelledby="academy-live-title">
+  <h2 id="academy-live-title">Red Hat live catalogue</h2>
+  <div class="alc-controls">
+    <label>Record type<select data-alc-resource><option value="catalogue">Courses</option><option value="tracks">Learning tracks</option><option value="certifications">Certifications</option></select></label>
+    <label>Search published records<input type="search" data-alc-search autocomplete="off" disabled></label>
+    <button type="button" data-alc-retry>Refresh</button>
+  </div>
+  <p data-alc-status role="status" aria-live="polite">Loading the live Dataverse catalogue…</p>
+  <div data-alc-records class="alc-grid" aria-busy="true"></div>
+  <noscript><p>Enable JavaScript to retrieve current catalogue records from Dataverse.</p></noscript>
+</section>
 
     <section class="section shell" aria-labelledby="portfolio-title">
       <div class="section-head"><div><span class="eyebrow">Training portfolio</span><h2 id="portfolio-title">Core Red Hat capability areas</h2></div><p>Programmes can be delivered as individual courses or assembled into role-based academies for enterprise teams, graduates and technical professionals.</p></div>

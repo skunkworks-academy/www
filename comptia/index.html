@@ -48,6 +48,8 @@
                                                           <script defer src="/assets/comptia-analytics.js?v=2026.08.26.1" data-skw-analytics="comptia-v1"></script>
                                                                                                                                                                                                                                                                                                                                                                                                                             <link rel="stylesheet" href="https://www.skunkworksacademy.com/assets/academy-brand-theme.css?v=2026.09.08.3&rev=2026.11.05.2" data-skunkworks-brand-theme="canonical" />
   <script defer src="https://www.skunkworksacademy.com/assets/academy-page-contract.js?v=2026.11.05.2" data-skunkworks-page-contract="runtime"></script>
+<link rel="stylesheet" href="/assets/academy-live-catalogue.css">
+<script type="module" src="/assets/academy-live-catalogue.mjs"></script>
 </head>
 <body data-ad-inventory="ineligible" data-skw-commerce-hub="comptia">
   <header class="partner-header">
@@ -62,102 +64,113 @@
         <p>Choose a certification path, then compare current exam-voucher and learning-bundle pricing available through the Skunkworks Academy Shopify catalogue. Prices below are shown in ZAR. Certification marks are served from Skunkworks Academy's GitHub-hosted CompTIA asset library to avoid third-party image hotlink failures.</p>
       </div>
       <aside class="hero-panel">
-        <strong>Current Shopify catalogue</strong>
-        <p>Pricing is sourced from the Academy store catalogue. Product availability, version numbers and prices can change; checkout pricing remains the final source of truth.</p>
+        <strong>Academy store references</strong>
+        <p>For exam-voucher purchases, check the current availability and price in the Academy store.</p>
       </aside>
     </section>
+<section id="live-catalogue" class="academy-live-catalogue " data-academy-live-catalogue="comptia" aria-labelledby="academy-live-title">
+  <h2 id="academy-live-title">CompTIA live catalogue</h2>
+  <div class="alc-controls">
+    <label>Record type<select data-alc-resource><option value="catalogue">Courses</option><option value="tracks">Learning tracks</option><option value="certifications">Certifications</option></select></label>
+    <label>Search published records<input type="search" data-alc-search autocomplete="off" disabled></label>
+    <button type="button" data-alc-retry>Refresh</button>
+  </div>
+  <p data-alc-status role="status" aria-live="polite">Loading the live Dataverse catalogue…</p>
+  <div data-alc-records class="alc-grid" aria-busy="true"></div>
+  <noscript><p>Enable JavaScript to retrieve current catalogue records from Dataverse.</p></noscript>
+</section>
 
-    <div class="section-head"><div><h2>Featured exam vouchers and bundles</h2><p>Certification logos and current catalogue prices.</p></div></div>
+    <div class="section-head"><div><h2>Store references: exam vouchers and bundles</h2><p>Certification and voucher references; confirm current prices at checkout.</p></div></div>
 
     <section class="cards">
       <article class="card">
         <div class="card-media"><img class="cert-logo" src="https://raw.githubusercontent.com/skunkworks-academy/.github/a1ae86b4c0692848334ede0185d83b6c10dc9cca/comptia/assets/Plus_A_Certification.svg" onerror="this.onerror=null;this.src='Comptia-logo.svg'" alt="CompTIA A+ certification logo"></div>
         <span class="badge">Exam voucher</span><h3>CompTIA A+</h3><p>Core IT support certification covering hardware, operating systems, networking, troubleshooting and security.</p>
-        <p class="price">R3,369.11<small>A+ Voucher</small></p><p class="sku">SKU 810182702940</p>
+        <p>Confirm the current price at checkout.</p><p class="sku">SKU 810182702940</p>
         <div class="actions"><a class="btn primary" href="https://www.skunkworksacademy.com/comptia/a-plus.html">View certification</a></div>
       </article>
 
       <article class="card">
         <div class="card-media"><img class="cert-logo" src="https://raw.githubusercontent.com/skunkworks-academy/.github/a1ae86b4c0692848334ede0185d83b6c10dc9cca/comptia/assets/a_Network_CompCert.svg" onerror="this.onerror=null;this.src='Comptia-logo.svg'" alt="CompTIA Network+ logo"></div>
         <span class="badge">Voucher + retake</span><h3>CompTIA Network+</h3><p>Vendor-neutral networking skills for connectivity, operations, troubleshooting and network security.</p>
-        <p class="price">R8,170.00<small>Voucher Plus Retake Assurance V9</small></p><p class="sku">SKU 810182702926</p>
+        <p>Confirm the current price at checkout.</p><p class="sku">SKU 810182702926</p>
         <div class="actions"><a class="btn primary" href="https://www.skunkworksacademy.com/comptia/network-plus.html">View certification</a></div>
       </article>
 
       <article class="card">
         <div class="card-media"><img class="cert-logo" src="https://raw.githubusercontent.com/skunkworks-academy/.github/a1ae86b4c0692848334ede0185d83b6c10dc9cca/comptia/assets/a_Cyber_CompCert.svg" onerror="this.onerror=null;this.src='Comptia-logo.svg'" alt="CompTIA Security+ logo"></div>
         <span class="badge">Complete bundle</span><h3>CompTIA Security+</h3><p>Core cybersecurity certification for threats, architecture, operations, governance and risk.</p>
-        <p class="price">R22,490.00<small>Complete Bundle with Retake V7</small></p><p class="sku">SKU 810182702612</p>
+        <p>Confirm the current price at checkout.</p><p class="sku">SKU 810182702612</p>
         <div class="actions"><a class="btn primary" href="https://www.skunkworksacademy.com/comptia/security-plus.html">View certification</a></div>
       </article>
 
       <article class="card">
         <div class="card-media"><img class="cert-logo" src="https://raw.githubusercontent.com/skunkworks-academy/.github/a1ae86b4c0692848334ede0185d83b6c10dc9cca/comptia/assets/Pro_CyberDefense_CompCert.svg" onerror="this.onerror=null;this.src='Comptia-logo.svg'" alt="CompTIA CySA+ logo"></div>
         <span class="badge">Complete bundle</span><h3>CompTIA CySA+</h3><p>Security analytics, incident detection, vulnerability management and response for defensive cyber roles.</p>
-        <p class="price">R21,230.00<small>Complete Bundle with Retake V4</small></p><p class="sku">SKU 810182708126</p>
+        <p>Confirm the current price at checkout.</p><p class="sku">SKU 810182708126</p>
         <div class="actions"><a class="btn primary" href="https://www.skunkworksacademy.com/comptia/cysa-plus.html">View certification</a></div>
       </article>
 
       <article class="card">
         <div class="card-media"><img class="cert-logo" src="https://raw.githubusercontent.com/skunkworks-academy/.github/a1ae86b4c0692848334ede0185d83b6c10dc9cca/comptia/assets/Plus_Server_Certification.svg" onerror="this.onerror=null;this.src='Comptia-logo.svg'" alt="CompTIA Linux+ logo"></div>
         <span class="badge">Voucher + retake</span><h3>CompTIA Linux+</h3><p>Linux administration, security, scripting, containers and operations across hybrid environments.</p>
-        <p class="price">R8,170.00<small>Voucher Plus Retake Assurance V8</small></p><p class="sku">SKU 810182703374</p>
+        <p>Confirm the current price at checkout.</p><p class="sku">SKU 810182703374</p>
         <div class="actions"><a class="btn primary" href="https://www.skunkworksacademy.com/comptia/linux-plus.html">View certification</a></div>
       </article>
 
       <article class="card">
         <div class="card-media"><img class="cert-logo" src="https://raw.githubusercontent.com/skunkworks-academy/.github/a1ae86b4c0692848334ede0185d83b6c10dc9cca/comptia/assets/Plus_DataSys_Certification.svg" onerror="this.onerror=null;this.src='Comptia-logo.svg'" alt="CompTIA Data+ logo"></div>
         <span class="badge">Voucher + retake</span><h3>CompTIA Data+</h3><p>Data analysis, governance, visualization and evidence-based decision support.</p>
-        <p class="price">R5,410.00<small>Voucher Plus Retake Assurance V2</small></p><p class="sku">SKU 810182703244</p>
+        <p>Confirm the current price at checkout.</p><p class="sku">SKU 810182703244</p>
         <div class="actions"><a class="btn primary" href="https://www.skunkworksacademy.com/comptia/data-plus.html">View certification</a></div>
       </article>
 
       <article class="card">
         <div class="card-media"><img class="cert-logo" src="https://raw.githubusercontent.com/skunkworks-academy/.github/a1ae86b4c0692848334ede0185d83b6c10dc9cca/comptia/assets/Plus_Tech_Certification.svg" onerror="this.onerror=null;this.src='Comptia-logo.svg'" alt="CompTIA Tech+ logo"></div>
         <span class="badge">Learning bundle</span><h3>CompTIA Tech+</h3><p>Foundational computing, infrastructure, software, data and security concepts for early-career learners.</p>
-        <p class="price">R5,380.00<small>Complete Learning Bundle with OnDemand Services</small></p><p class="sku">SKU 810182707952</p>
+        <p>Confirm the current price at checkout.</p><p class="sku">SKU 810182707952</p>
         <div class="actions"><a class="btn primary" href="https://www.skunkworksacademy.com/comptia/tech-plus.html">View certification</a></div>
       </article>
 
       <article class="card">
         <div class="card-media"><img class="cert-logo" src="https://raw.githubusercontent.com/skunkworks-academy/.github/a1ae86b4c0692848334ede0185d83b6c10dc9cca/comptia/assets/Pro_EthicalHacker_CompCert.svg" onerror="this.onerror=null;this.src='Comptia-logo.svg'" alt="CompTIA PenTest+ logo"></div>
         <span class="badge">Voucher + retake</span><h3>CompTIA PenTest+</h3><p>Hands-on penetration testing, vulnerability discovery, exploitation methodology and reporting.</p>
-        <p class="price">R9,110.00<small>Voucher Plus Retake Assurance V3</small></p><p class="sku">SKU 810182700205</p>
+        <p>Confirm the current price at checkout.</p><p class="sku">SKU 810182700205</p>
         <div class="actions"><a class="btn primary" href="https://www.skunkworksacademy.com/comptia/pentest-plus.html">View certification</a></div>
       </article>
 
       <article class="card">
         <div class="card-media"><img class="cert-logo" src="https://raw.githubusercontent.com/skunkworks-academy/.github/a1ae86b4c0692848334ede0185d83b6c10dc9cca/comptia/assets/Xpert_CloudNetX_Certification.svg" onerror="this.onerror=null;this.src='Comptia-logo.svg'" alt="CompTIA Cloud+ logo"></div>
         <span class="badge">Voucher + retake</span><h3>CompTIA Cloud+</h3><p>Cloud architecture, deployment, operations, security and troubleshooting across multi-cloud environments.</p>
-        <p class="price">R8,170.00<small>Voucher Plus Retake Assurance V4</small></p><p class="sku">SKU 810182701141</p>
+        <p>Confirm the current price at checkout.</p><p class="sku">SKU 810182701141</p>
         <div class="actions"><a class="btn primary" href="https://www.skunkworksacademy.com/comptia/cloud-plus.html">View certification</a></div>
       </article>
 
       <article class="card">
         <div class="card-media"><img class="cert-logo" src="https://raw.githubusercontent.com/skunkworks-academy/.github/a1ae86b4c0692848334ede0185d83b6c10dc9cca/comptia/assets/Pro_DigitalLiteracy_CompCert.svg" onerror="this.onerror=null;this.src='Comptia-logo.svg'" alt="CompTIA Project+ logo"></div>
         <span class="badge">Voucher + retake</span><h3>CompTIA Project+</h3><p>IT project planning, communication, governance, delivery and stakeholder management.</p>
-        <p class="price">R8,170.00<small>Voucher Plus Retake Assurance V5</small></p><p class="sku">SKU 810182702445</p>
+        <p>Confirm the current price at checkout.</p><p class="sku">SKU 810182702445</p>
         <div class="actions"><a class="btn primary" href="https://www.skunkworksacademy.com/comptia/project-plus.html">View certification</a></div>
       </article>
 
       <article class="card">
         <div class="card-media"><img class="cert-logo" src="https://raw.githubusercontent.com/skunkworks-academy/.github/a1ae86b4c0692848334ede0185d83b6c10dc9cca/comptia/assets/Plus_DataSys_Certification.svg" onerror="this.onerror=null;this.src='Comptia-logo.svg'" alt="CompTIA DataSys+ logo"></div>
         <span class="badge">Voucher + retake</span><h3>CompTIA DataSys+</h3><p>Database administration, deployment, maintenance, security and operational data management.</p>
-        <p class="price">R8,170.00<small>Voucher Plus Retake Assurance V1</small></p><p class="sku">SKU 810182701615</p>
+        <p>Confirm the current price at checkout.</p><p class="sku">SKU 810182701615</p>
         <div class="actions"><a class="btn" href="mailto:training@skunkworks.africa?subject=CompTIA%20DataSys%2B%20enquiry">Enquire</a></div>
       </article>
 
       <article class="card">
         <div class="card-media"><img class="cert-logo" src="Comptia-logo.svg" alt="CompTIA SecurityX logo"></div>
         <span class="badge">Voucher + retake</span><h3>CompTIA SecurityX</h3><p>Advanced enterprise security architecture and engineering for experienced cybersecurity professionals.</p>
-        <p class="price">R11,160.00<small>Voucher Plus Retake Assurance V5</small></p><p class="sku">SKU 810182700915</p>
+        <p>Confirm the current price at checkout.</p><p class="sku">SKU 810182700915</p>
         <div class="actions"><a class="btn" href="mailto:training@skunkworks.africa?subject=CompTIA%20SecurityX%20enquiry">Enquire</a></div>
       </article>
 
       <article class="card">
         <div class="card-media"><img class="cert-logo" src="Comptia-logo.svg" alt="CompTIA SecAI+ logo"></div>
         <span class="badge">Voucher + retake</span><h3>CompTIA SecAI+</h3><p>Security and AI-focused credential path for protecting and governing AI-enabled environments.</p>
-        <p class="price">R6,120.00<small>Voucher Plus Retake Assurance V1</small></p><p class="sku">SKU 810182709802</p>
+        <p>Confirm the current price at checkout.</p><p class="sku">SKU 810182709802</p>
         <div class="actions"><a class="btn" href="mailto:training@skunkworks.africa?subject=CompTIA%20SecAI%2B%20enquiry">Enquire</a></div>
       </article>
     </section>
