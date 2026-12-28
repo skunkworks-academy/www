@@ -37,6 +37,7 @@ for (const file of files) {
   if (/[ÂÃâ][\x80-\xBF]?/.test(html)) fail(file, 'contains likely mojibake/encoding corruption');
 
   if (file.endsWith('/index.html')) {
+    if (count(html, /<option\s+value=["']SWA-ESIM-COMP-101["']>GSMA eSIM Compliance Essentials \(SWA-ESIM-COMP-101\)<\/option>/gi) !== 1) fail(file, 'eSIM pilot course registration option must be present exactly once');
     if (!/<body\b[^>]*class=["'][^"']*\bcourse-registration-page\b[^"']*["']/i.test(html)) fail(file, 'missing course-registration page class');
     if (count(html, /data-course-registration-style=["']canonical["']/gi) !== 1) fail(file, 'missing canonical registration stylesheet');
     if (count(html, /data-course-registration-runtime=["']canonical["']/gi) !== 1) fail(file, 'missing registration interaction runtime');
