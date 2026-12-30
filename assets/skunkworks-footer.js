@@ -286,7 +286,6 @@
     var socialContainer = document.createElement("div");
     socialContainer.className = "container";
     socialContainer.appendChild(socialFollowLink("https://www.linkedin.com/company/skunkworksacademy", "LinkedIn · Skunkworks Academy", "linkedin", true));
-    socialContainer.appendChild(socialFollowLink("https://www.linkedin.com/company/skunkworks-africa", "LinkedIn · Skunkworks Africa", "linkedin", true));
     socialContainer.appendChild(socialFollowLink("https://www.youtube.com/@SkunkworksAcademy", "YouTube", "youtube", true));
     socialContainer.appendChild(socialFollowLink("https://blog.skunkworksacademy.com/", "Blog & Articles", "blog", false));
     socialContainer.appendChild(socialFollowLink("https://www.facebook.com/SkunkworksAcademy/", "Facebook", "facebook", true));
